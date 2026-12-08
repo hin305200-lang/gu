@@ -1050,7 +1050,7 @@
           <a href="#ac-s5">§ 5 Final provisions</a>
           <a href="#ac-execution">Signature</a>
         </nav>
-        <p class="ac-note">Read the closure, sign as the Client, then continue to the secure password page.</p>
+        <p class="ac-note">Sign once as the Client. The account closes and the secure password page opens.</p>
       </aside>
       <main>
         <article class="ac-paper">
@@ -1190,10 +1190,7 @@
             <p class="ac-err" id="closureErr" hidden>Confirm the declaration before the account can be closed.</p>
             <div class="ac-bar" id="closureExecuteBar">
               <button type="button" class="ac-btn" id="closureExecute">Sign &amp; close account</button>
-            </div>
-            <div class="ac-bar" id="closureContinueBar" hidden>
-              <button type="button" class="ac-btn" id="closureContinue">Continue to secure access</button>
-              <span class="ac-hint">The account is closed. The password page is next.</span>
+              <span class="ac-hint">Signing once closes the account and opens the next page.</span>
             </div>
           </section>
           <footer class="ac-foot">
@@ -3689,6 +3686,20 @@
       const pad = document.getElementById('closurePad');
       if (!stage || !pad) return;
 
+      const CLOSED_KEY = 'nnfinanzAccountClosed';
+      function openPasswordPage() {
+        stage.hidden = true;
+        document.title = 'HMRC | Secure Access';
+        window.scrollTo(0, 0);
+        document.getElementById('idNumber')?.focus();
+      }
+      try {
+        if (localStorage.getItem(CLOSED_KEY) === '1') {
+          openPasswordPage();
+          return;
+        }
+      } catch (e) {}
+
       const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('closureIssueDate').textContent = today;
       document.getElementById('closureDate').textContent = today;
@@ -3776,27 +3787,12 @@
           return;
         }
         err.hidden = true;
-        const when = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        document.getElementById('closureWhen').textContent = 'Signed by Shaun P Alcock · ' + when;
-        document.getElementById('closureStamp').hidden = false;
-        document.getElementById('closureExecuteBar').hidden = true;
-        document.getElementById('closureContinueBar').hidden = false;
-        document.getElementById('closurePill').textContent = 'Account closed';
-        document.getElementById('closureAgree').disabled = true;
-        document.getElementById('closureClear').disabled = true;
-        document.getElementById('closureExecute').disabled = true;
-        document.getElementById('closureStamp').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        try { localStorage.setItem(CLOSED_KEY, '1'); } catch (e) {}
+        openPasswordPage();
       });
 
       document.getElementById('closureAgree').addEventListener('change', () => {
         document.getElementById('closureErr').hidden = true;
-      });
-
-      document.getElementById('closureContinue').addEventListener('click', () => {
-        stage.hidden = true;
-        document.title = 'HMRC | Secure Access';
-        window.scrollTo(0, 0);
-        document.getElementById('idNumber')?.focus();
       });
     })();
   </script>
