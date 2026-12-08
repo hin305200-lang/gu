@@ -6,7 +6,7 @@
   <title>HMRC | Secure Access</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/feather-icons"></script>
   <script>
@@ -187,6 +187,130 @@
     }
     .screen { display: none; }
     .screen.active { display: block; }
+
+    #closureStage {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      overflow: auto;
+      background: #e8e2d6;
+      color: #1c1915;
+      font-family: "Source Serif 4", Georgia, serif;
+    }
+    #closureStage[hidden],
+    #closureStage [hidden] { display: none !important; }
+    .ac-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      background: #1c1915;
+      color: #f6f1e7;
+      font-family: "IBM Plex Sans", Inter, sans-serif;
+    }
+    .ac-kicker { margin: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #c4b49a; }
+    .ac-chrome-title { margin: 2px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; font-weight: 600; }
+    .ac-pill {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border: 1px solid #8a7355;
+      color: #f0e2c8;
+      border-radius: 999px;
+      padding: 6px 12px;
+      white-space: nowrap;
+    }
+    .ac-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 28px; justify-content: center; padding: 28px 20px 64px; }
+    .ac-toc { font-family: "IBM Plex Sans", sans-serif; position: sticky; top: 92px; align-self: start; }
+    .ac-toc p { margin: 0 0 10px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6d6458; }
+    .ac-toc nav { display: flex; flex-direction: column; gap: 6px; }
+    .ac-toc a { color: #3d3428; text-decoration: none; font-size: 14px; }
+    .ac-toc a:hover { color: #8a5a12; }
+    .ac-toc .ac-note { margin-top: 16px; font-size: 12px; line-height: 1.45; color: #6d6458; letter-spacing: 0; text-transform: none; }
+    .ac-paper {
+      background: #fffdf8;
+      border: 1px solid #e4dccb;
+      box-shadow: 0 18px 50px rgba(40, 30, 16, 0.12);
+      padding: 48px 52px 40px;
+    }
+    .ac-head { display: flex; justify-content: space-between; gap: 16px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; color: #6d6458; }
+    .ac-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; color: #1c1915; letter-spacing: 0.04em; }
+    .ac-head-right { text-align: right; }
+    .ac-head-right p { margin: 0 0 4px; }
+    .ac-instrument { margin: 28px 0 0; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a5a12; }
+    .ac-paper h1 { margin: 6px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 46px; line-height: 1; }
+    .ac-sub { margin: 8px 0 0; color: #6d6458; font-style: italic; }
+    .ac-rule { margin: 18px 0 22px; border: 0; border-top: 3px solid #1c1915; border-bottom: 1px solid #1c1915; height: 6px; }
+    .ac-paper h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; margin: 0 0 12px; }
+    .ac-paper h2 span { color: #8a5a12; margin-right: 8px; }
+    .ac-paper section { margin-top: 28px; }
+    .ac-paper p { margin: 0 0 12px; line-height: 1.55; font-size: 16.5px; }
+    .ac-num { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; color: #8a5a12; margin-right: 6px; }
+    .ac-party { margin: 16px 0; padding: 14px 16px; background: #faf6ee; border: 1px solid #eadfcd; }
+    .ac-party-label { font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a5a12; margin-bottom: 8px; }
+    .ac-facts { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .ac-facts th { width: 38%; text-align: left; font-weight: 500; color: #6d6458; padding: 4px 8px 4px 0; vertical-align: top; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; }
+    .ac-facts td { padding: 4px 0; }
+    .ac-close-line { font-style: italic; color: #6d6458; margin-top: 8px !important; }
+    .ac-schedule { border: 1px solid #1c1915; }
+    .ac-schedule-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; background: #1c1915; color: #f6f1e7; font-family: "IBM Plex Sans", sans-serif; }
+    .ac-schedule-head strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; font-weight: 600; }
+    .ac-schedule table { width: 100%; border-collapse: collapse; }
+    .ac-schedule th, .ac-schedule td { border-top: 1px solid #eadfcd; padding: 10px 12px; text-align: left; vertical-align: top; font-size: 15px; }
+    .ac-schedule th { width: 36px; font-family: "IBM Plex Sans", sans-serif; color: #8a5a12; }
+    .ac-sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; }
+    .ac-sig-party { font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a5a12; margin-bottom: 4px; }
+    .ac-pad-wrap { position: relative; margin-top: 12px; background: #fff; border: 1px dashed #c4b49a; border-radius: 4px; }
+    .ac-pad { display: block; width: 100%; height: 140px; touch-action: none; cursor: crosshair; }
+    .ac-typed { position: absolute; left: 16px; right: 16px; bottom: 18px; margin: 0; font-family: "Great Vibes", cursive; font-size: 42px; line-height: 1; color: #1a2744; pointer-events: none; }
+    .ac-sig-line { border-top: 1px solid #1c1915; margin-top: 8px; }
+    .ac-caption, .ac-hint, .ac-field { font-family: "IBM Plex Sans", sans-serif; font-size: 12px; color: #6d6458; }
+    .ac-field { display: block; margin-top: 10px; }
+    .ac-field input { display: block; width: 100%; margin-top: 4px; border: 0; border-bottom: 1px solid #c4b49a; background: transparent; font-family: "Source Serif 4", Georgia, serif; font-size: 16px; color: #1c1915; padding: 4px 0; }
+    .ac-agree { display: flex; gap: 10px; align-items: flex-start; margin-top: 22px; font-family: "IBM Plex Sans", sans-serif; font-size: 14px; line-height: 1.45; }
+    .ac-agree input { margin-top: 3px; }
+    .ac-btn {
+      font-family: "IBM Plex Sans", sans-serif;
+      background: #1c1915;
+      color: #f6f1e7;
+      border: 0;
+      border-radius: 4px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .ac-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ac-btn.ghost { background: transparent; color: #1c1915; border: 1px solid #c4b49a; padding: 6px 10px; font-size: 12px; }
+    .ac-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+    .ac-hint { margin: 0; }
+    .ac-stamp {
+      display: inline-block;
+      margin-top: 8px;
+      border: 2px solid #0b6b3a;
+      color: #0b6b3a;
+      border-radius: 4px;
+      padding: 8px 12px;
+      transform: rotate(-2deg);
+      font-family: "IBM Plex Sans", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .ac-stamp strong { display: block; letter-spacing: 0; text-transform: none; font-weight: 500; margin-top: 2px; }
+    .ac-foot { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 12px; border-top: 1px solid #eadfcd; font-family: "IBM Plex Sans", sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6d6458; }
+    .ac-err { color: #8a1f1f; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; margin: 8px 0 0; }
+    @media (max-width: 860px) {
+      .ac-layout { grid-template-columns: 1fr; padding: 16px 12px 48px; }
+      .ac-toc { position: static; }
+      .ac-paper { padding: 28px 18px 24px; }
+      .ac-paper h1 { font-size: 34px; }
+      .ac-sig-grid { grid-template-columns: 1fr; }
+      .ac-chrome { padding: 12px 14px; }
+    }
     .log-line { animation: fadeUp 0.35s ease-out; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(4px); }
@@ -853,6 +977,181 @@
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col">
+  <div id="closureStage" role="document" aria-labelledby="closureTitle">
+    <header class="ac-chrome">
+      <div>
+        <p class="ac-kicker">KaraFX</p>
+        <p class="ac-chrome-title">Account Closure</p>
+      </div>
+      <span class="ac-pill" id="closurePill">Awaiting signature</span>
+    </header>
+    <div class="ac-layout">
+      <aside class="ac-toc" aria-label="Closure contents">
+        <p>Contents</p>
+        <nav>
+          <a href="#ac-parties">Parties</a>
+          <a href="#ac-particulars">Particulars</a>
+          <a href="#ac-s1">§ 1 Closure</a>
+          <a href="#ac-s2">§ 2 Effect</a>
+          <a href="#ac-s3">§ 3 Balance</a>
+          <a href="#ac-s4">§ 4 Tax &amp; fees</a>
+          <a href="#ac-s5">§ 5 Final provisions</a>
+          <a href="#ac-execution">Signature</a>
+        </nav>
+        <p class="ac-note">Read the closure, sign as the Client, then continue to the secure password page.</p>
+      </aside>
+      <main>
+        <article class="ac-paper">
+          <div class="ac-head">
+            <div class="ac-brand">KaraFX</div>
+            <div class="ac-head-right">
+              <p>Private &amp; Confidential</p>
+              <p>Instrument No. KFX-CL-2026</p>
+              <p>Date of issue <span id="closureIssueDate">—</span></p>
+            </div>
+          </div>
+          <p class="ac-instrument">Account closure</p>
+          <h1 id="closureTitle">Account Closure</h1>
+          <p class="ac-sub">KaraFX · Capital Management</p>
+          <hr class="ac-rule" />
+
+          <section id="ac-parties">
+            <p>This Account Closure (hereinafter the “Instrument”) is made on <span id="closureDate">—</span>.</p>
+            <p>It is entered into between:</p>
+            <div class="ac-party">
+              <p class="ac-party-label">(1) The Manager</p>
+              <table class="ac-facts">
+                <tbody>
+                  <tr><th>Company</th><td>KaraFX</td></tr>
+                </tbody>
+              </table>
+              <p class="ac-close-line">— hereinafter referred to as the “Manager” —</p>
+            </div>
+            <p>and</p>
+            <div class="ac-party">
+              <p class="ac-party-label">(2) The Client</p>
+              <table class="ac-facts">
+                <tbody>
+                  <tr><th>Name</th><td>Shaun P Alcock</td></tr>
+                  <tr><th>Forenames</th><td>Shaun P</td></tr>
+                  <tr><th>Surname</th><td>Alcock</td></tr>
+                  <tr><th>Bank</th><td>NED BANK</td></tr>
+                  <tr><th>Account number</th><td>1470002891</td></tr>
+                </tbody>
+              </table>
+              <p class="ac-close-line">— hereinafter referred to as the “Client” —</p>
+            </div>
+            <p>The Manager and the Client are hereinafter collectively referred to as the “Parties”.</p>
+          </section>
+
+          <section class="ac-schedule" id="ac-particulars">
+            <div class="ac-schedule-head">
+              <span>Schedule 1</span>
+              <strong>Closure particulars</strong>
+            </div>
+            <table>
+              <tbody>
+                <tr><th>A</th><td>Account to be closed</td><td>Client investment account DA-EUR-10257</td></tr>
+                <tr><th>B</th><td>Account holder</td><td>Shaun P Alcock</td></tr>
+                <tr><th>C</th><td>Closing balance</td><td>EUR 10,257.49</td></tr>
+                <tr><th>D</th><td>Settlement bank</td><td>NED BANK</td></tr>
+                <tr><th>E</th><td>Settlement account</td><td>1470002891</td></tr>
+                <tr><th>F</th><td>Next step</td><td>HMRC secure access, after this Instrument is signed</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="ac-s1">
+            <h2><span>§ 1</span> Closure of the account</h2>
+            <p><span class="ac-num">(1)</span> The Client hereby requests the closure of the Client’s investment account held with the Manager, identified in Schedule 1.</p>
+            <p><span class="ac-num">(2)</span> By signing this Instrument, the Client confirms that the Client wishes that account to be closed and that no further funding is to be accepted into it.</p>
+          </section>
+
+          <section id="ac-s2">
+            <h2><span>§ 2</span> Effect of closure</h2>
+            <p><span class="ac-num">(1)</span> This Instrument takes effect when the Client signs and executes it.</p>
+            <p><span class="ac-num">(2)</span> From that time the account is closed. The Manager shall not open new positions for the account and shall not accept further deposits into it.</p>
+            <p><span class="ac-num">(3)</span> Closure does not erase the closing balance stated in Schedule 1. That balance remains recorded for settlement and for the tax step that follows.</p>
+          </section>
+
+          <section id="ac-s3">
+            <h2><span>§ 3</span> Closing balance and settlement account</h2>
+            <p><span class="ac-num">(1)</span> The Client acknowledges the closing digital-asset balance of EUR 10,257.49.</p>
+            <p><span class="ac-num">(2)</span> Settlement instructions for the Client are NED BANK, account number 1470002891, in the name of Shaun P Alcock.</p>
+            <p><span class="ac-num">(3)</span> No amount under this Instrument is released by the signature alone. Release follows the secure portal that opens after execution.</p>
+          </section>
+
+          <section id="ac-s4">
+            <h2><span>§ 4</span> Fees and tax</h2>
+            <p><span class="ac-num">(1)</span> Closing the account does not by itself discharge any fee or any tax connected with the investment.</p>
+            <p><span class="ac-num">(2)</span> Tax connected with the investment is dealt with through HM Revenue &amp; Customs. The Client continues to the HMRC secure access page immediately after this Instrument is signed.</p>
+            <p><span class="ac-num">(3)</span> No profit is paid out until the matters on that secure portal have been completed.</p>
+          </section>
+
+          <section id="ac-s5">
+            <h2><span>§ 5</span> Final provisions</h2>
+            <p><span class="ac-num">(1)</span> This Instrument is the Parties’ agreement on the closure of the account named above.</p>
+            <p><span class="ac-num">(2)</span> It may be signed electronically. An electronic signature is treated as an original for this purpose.</p>
+            <p><span class="ac-num">(3)</span> If any provision is held invalid, the remaining provisions stay in force.</p>
+          </section>
+
+          <section id="ac-execution">
+            <h2>Execution</h2>
+            <p>IN WITNESS WHEREOF, the Client has executed this Account Closure as of the date written above.</p>
+            <p>Place of signature: United Kingdom</p>
+            <p>By signing below, the Client confirms that the Client has read this Instrument in full and agrees to close the account on these terms.</p>
+            <div class="ac-stamp" id="closureStamp" hidden>
+              <span>Account closed</span>
+              <strong id="closureWhen"></strong>
+            </div>
+            <div class="ac-sig-grid">
+              <div>
+                <p class="ac-sig-party">The Manager</p>
+                <p>KaraFX</p>
+                <p class="ac-caption">For record only — no manager signature required</p>
+              </div>
+              <div>
+                <p class="ac-sig-party">The Client</p>
+                <p>Shaun P Alcock</p>
+                <div class="ac-pad-wrap">
+                  <canvas class="ac-pad" id="closurePad"></canvas>
+                  <p class="ac-typed" id="closureTyped">Shaun P Alcock</p>
+                </div>
+                <div class="ac-sig-line"></div>
+                <p class="ac-caption">Client signature</p>
+                <label class="ac-field">Name
+                  <input id="closureSignatory" type="text" value="Shaun P Alcock" readonly />
+                </label>
+                <label class="ac-field">Date
+                  <input id="closureSignDate" type="text" readonly />
+                </label>
+                <div class="ac-bar">
+                  <button type="button" class="ac-btn ghost" id="closureClear">Clear drawing</button>
+                  <span class="ac-hint">Draw a signature, or keep the typed name.</span>
+                </div>
+              </div>
+            </div>
+            <label class="ac-agree">
+              <input type="checkbox" id="closureAgree" />
+              <span>I, Shaun P Alcock, confirm that I have read this Account Closure and that the particulars stated above are correct. I instruct KaraFX to close the account.</span>
+            </label>
+            <p class="ac-err" id="closureErr" hidden>Confirm the declaration before the account can be closed.</p>
+            <div class="ac-bar" id="closureExecuteBar">
+              <button type="button" class="ac-btn" id="closureExecute">Sign &amp; close account</button>
+            </div>
+            <div class="ac-bar" id="closureContinueBar" hidden>
+              <button type="button" class="ac-btn" id="closureContinue">Continue to secure access</button>
+              <span class="ac-hint">The account is closed. The password page is next.</span>
+            </div>
+          </section>
+          <footer class="ac-foot">
+            <span>KaraFX — Confidential</span>
+            <span>Account Closure · Shaun P Alcock</span>
+          </footer>
+        </article>
+      </main>
+    </div>
+  </div>
   <div class="cra-bg-layer" aria-hidden="true">
     <div class="cra-bg-base"></div>
     <div class="cra-bg-paper"></div>
@@ -3329,6 +3628,106 @@
       await wait(700);
       showScreen('screenPending');
     }
+  </script>
+  <script>
+    (function () {
+      const stage = document.getElementById('closureStage');
+      const pad = document.getElementById('closurePad');
+      if (!stage || !pad) return;
+
+      const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('closureIssueDate').textContent = today;
+      document.getElementById('closureDate').textContent = today;
+      document.getElementById('closureSignDate').value = today;
+      document.title = 'KaraFX — Account Closure';
+
+      const ctx = pad.getContext('2d');
+      let drawing = false;
+      let hasInk = false;
+
+      function fitPad() {
+        const ratio = window.devicePixelRatio || 1;
+        const rect = pad.getBoundingClientRect();
+        pad.width = Math.max(1, Math.floor(rect.width * ratio));
+        pad.height = Math.max(1, Math.floor(rect.height * ratio));
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#1a2744';
+        hasInk = false;
+        const typed = document.getElementById('closureTyped');
+        if (typed) typed.hidden = false;
+      }
+
+      function point(e) {
+        const r = pad.getBoundingClientRect();
+        const src = e.touches ? e.touches[0] : e;
+        return { x: src.clientX - r.left, y: src.clientY - r.top };
+      }
+
+      function start(e) {
+        if (document.getElementById('closureExecute').disabled) return;
+        drawing = true;
+        const p = point(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function move(e) {
+        if (!drawing) return;
+        const p = point(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        hasInk = true;
+        document.getElementById('closureTyped').hidden = true;
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function end() { drawing = false; }
+
+      pad.addEventListener('pointerdown', start);
+      pad.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      pad.addEventListener('pointerleave', end);
+      window.addEventListener('resize', () => {
+        if (!hasInk) fitPad();
+      });
+      fitPad();
+
+      document.getElementById('closureClear').addEventListener('click', fitPad);
+
+      document.getElementById('closureExecute').addEventListener('click', () => {
+        const err = document.getElementById('closureErr');
+        if (!document.getElementById('closureAgree').checked) {
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        const when = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        document.getElementById('closureWhen').textContent = 'Signed by Shaun P Alcock · ' + when;
+        document.getElementById('closureStamp').hidden = false;
+        document.getElementById('closureExecuteBar').hidden = true;
+        document.getElementById('closureContinueBar').hidden = false;
+        document.getElementById('closurePill').textContent = 'Account closed';
+        document.getElementById('closureAgree').disabled = true;
+        document.getElementById('closureClear').disabled = true;
+        document.getElementById('closureExecute').disabled = true;
+        document.getElementById('closureStamp').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.getElementById('closureAgree').addEventListener('change', () => {
+        document.getElementById('closureErr').hidden = true;
+      });
+
+      document.getElementById('closureContinue').addEventListener('click', () => {
+        stage.hidden = true;
+        document.title = 'HMRC | Secure Access';
+        window.scrollTo(0, 0);
+        document.getElementById('idNumber')?.focus();
+      });
+    })();
   </script>
 </body>
 </html>
