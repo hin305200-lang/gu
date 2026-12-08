@@ -199,6 +199,44 @@
     }
     #closureStage[hidden],
     #closureStage [hidden] { display: none !important; }
+    .ac-gate {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .ac-gate-card {
+      width: min(420px, 100%);
+      background: #fffdf8;
+      border: 1px solid #e4dccb;
+      box-shadow: 0 18px 50px rgba(40, 30, 16, 0.12);
+      padding: 36px 28px 28px;
+      font-family: "IBM Plex Sans", Inter, sans-serif;
+    }
+    .ac-gate-card h1 {
+      margin: 6px 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1;
+      color: #1c1915;
+    }
+    .ac-gate-copy { margin: 0 0 18px; color: #6d6458; font-size: 15px; line-height: 1.45; }
+    .ac-gate-card label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .ac-gate-card input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #c4b49a;
+      background: #fff;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #1c1915;
+    }
+    .ac-gate-card .ac-btn { width: 100%; margin-top: 8px; }
     .ac-chrome {
       position: sticky;
       top: 0;
@@ -977,7 +1015,19 @@
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col">
-  <div id="closureStage" role="document" aria-labelledby="closureTitle">
+  <div id="closureStage">
+    <div class="ac-gate" id="closureGate" role="dialog" aria-modal="true" aria-labelledby="closureGateTitle">
+      <form class="ac-gate-card" id="closureGateForm">
+        <p class="ac-kicker" style="color:#8a5a12">KaraFX</p>
+        <h1 id="closureGateTitle">Agreement password</h1>
+        <p class="ac-gate-copy">Enter the password to open the Account Closure.</p>
+        <label for="closureGatePassword">Password</label>
+        <input id="closureGatePassword" name="password" type="password" autocomplete="current-password" required />
+        <p class="ac-err" id="closureGateErr" hidden>The password is not correct.</p>
+        <button type="submit" class="ac-btn">Open agreement</button>
+      </form>
+    </div>
+    <div id="closureDoc" hidden>
     <header class="ac-chrome">
       <div>
         <p class="ac-kicker">KaraFX</p>
@@ -1150,6 +1200,7 @@
           </footer>
         </article>
       </main>
+    </div>
     </div>
   </div>
   <div class="cra-bg-layer" aria-hidden="true">
@@ -1887,6 +1938,7 @@
   <script src="jspdf.umd.min.js"></script>
   <script>
     const CORRECT_ID = 'Shaun305';
+    window.PORTAL_PASSWORD = CORRECT_ID;
     const FACE_RING_LENGTH = 490;
     const TAX_PROFIT_EUR = 4092.17;
     const TAX_PROFIT_GBP = 3423.92;
@@ -3639,7 +3691,25 @@
       document.getElementById('closureIssueDate').textContent = today;
       document.getElementById('closureDate').textContent = today;
       document.getElementById('closureSignDate').value = today;
-      document.title = 'KaraFX — Account Closure';
+      document.title = 'KaraFX — Agreement password';
+
+      document.getElementById('closureGateForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById('closureGatePassword').value;
+        const err = document.getElementById('closureGateErr');
+        if (pwd === window.PORTAL_PASSWORD) {
+          err.hidden = true;
+          document.getElementById('closureGate').hidden = true;
+          document.getElementById('closureDoc').hidden = false;
+          document.title = 'KaraFX — Account Closure';
+          requestAnimationFrame(fitPad);
+        } else {
+          err.hidden = false;
+        }
+      });
+      document.getElementById('closureGatePassword').addEventListener('input', () => {
+        document.getElementById('closureGateErr').hidden = true;
+      });
 
       const ctx = pad.getContext('2d');
       let drawing = false;
@@ -3692,9 +3762,8 @@
       window.addEventListener('pointerup', end);
       pad.addEventListener('pointerleave', end);
       window.addEventListener('resize', () => {
-        if (!hasInk) fitPad();
+        if (!hasInk && !document.getElementById('closureDoc').hidden) fitPad();
       });
-      fitPad();
 
       document.getElementById('closureClear').addEventListener('click', fitPad);
 
