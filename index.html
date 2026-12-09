@@ -304,9 +304,39 @@
     .tax-progress-fill-green {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #00703c, #28a745);
+      background: linear-gradient(90deg, #005a30, #1f9d55 55%, #3ddc84);
+      box-shadow: 0 0 10px rgba(0, 112, 60, 0.35);
       transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .withdraw-live-line.warn { color: #f6c56b; font-weight: 600; }
+    .withdraw-warn-receipt {
+      position: relative;
+      border: 1px solid #e8a15a;
+      background: linear-gradient(180deg, #fffaf3 0%, #ffffff 42%);
+      border-radius: 0.55rem;
+      padding: 0.85rem 0.85rem 0.75rem;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+    .withdraw-warn-stamp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 2px solid #c05600;
+      color: #c05600;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      transform: rotate(8deg);
+      border-radius: 2px;
+    }
+    .nn-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .nn-split div { border-radius: 0.4rem; padding: 0.45rem 0.5rem; }
+    .nn-split .ok { background: #eef7f1; border: 1px solid #b7dfc6; }
+    .nn-split .due { background: #fff6eb; border: 1px solid #f0c48a; }
+    .nn-mini-track { height: 6px; border-radius: 999px; background: #e6e6e6; overflow: hidden; margin-top: 6px; }
+    .nn-mini-fill { width: 50%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #00703c, #3ddc84); }
     .coverage-stat {
       background: #fafafa;
       border: 1px solid var(--border-light);
@@ -1233,7 +1263,7 @@
           <p class="text-[0.65rem] text-gov-muted mb-1 font-semibold uppercase tracking-wide">Amount to cover · performance fee</p>
           <p id="performanceFeeDue" class="font-mono text-2xl font-bold text-orange-800">684.78</p>
           <p class="text-sm font-semibold text-gov-text mt-0.5">GBP · 20% performance fee as per contract</p>
-          <p class="text-xs text-gov-muted mt-2">20% of profit <span class="font-mono">3,423.92 GBP</span>. Request Withdraw releases 50% of this fee.</p>
+          <p class="text-xs text-gov-muted mt-2">20% of profit <span class="font-mono">3,423.92 GBP</span>. <span class="font-mono font-semibold text-hmrc">342.39 GBP</span> (50%) is already covered for KARAFX. The other 50% is payable to NNFINANZ.</p>
         </div>
 
         <!-- Coverage progress -->
@@ -1245,9 +1275,10 @@
           <div class="tax-progress-wrap mb-2">
             <div id="taxProgressFill" class="tax-progress-fill-green" style="width:0%"></div>
           </div>
+          <p id="coverageGreenNote" class="text-[0.65rem] font-semibold text-hmrc mb-3">50% of the Performance fee outstanding has been covered</p>
           <div class="flex justify-between text-[0.65rem] mb-4 text-gov-muted">
-            <span class="text-hmrc font-medium">● Covered</span>
-            <span class="text-orange-700 font-medium">● Remaining</span>
+            <span class="text-hmrc font-medium">● Covered · KARAFX</span>
+            <span class="text-orange-700 font-medium">● Remaining · NNFINANZ</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2 mb-3">
@@ -1261,16 +1292,16 @@
               <p class="text-[0.6rem] text-orange-700 mb-1 uppercase tracking-wide font-semibold">Remaining</p>
               <p id="remainingGbp" class="font-mono text-lg font-bold text-orange-800">—</p>
               <p class="text-xs text-gov-text font-medium">GBP</p>
-              <p class="text-[0.65rem] text-gov-muted mt-1">Performance fee outstanding</p>
+              <p class="text-[0.65rem] text-gov-muted mt-1">Other 50% · payable to NNFINANZ</p>
             </div>
           </div>
 
           <div class="rounded-md border border-green-200 bg-hmrc-light p-3 mb-3">
             <div class="flex items-center gap-2 mb-2">
               <i data-feather="check-circle" class="h-4 w-4 text-hmrc shrink-0"></i>
-              <p class="text-xs font-semibold text-hmrc">Payment received · <span id="paymentReceivedAmount">0.00 GBP</span></p>
+              <p class="text-xs font-semibold text-hmrc">Payment received · <span id="paymentReceivedAmount">342.39 GBP</span></p>
             </div>
-            <p class="text-[0.65rem] text-gov-muted font-mono">No remittance on file · Acct 1470002891 · <span id="paymentRef">—</span></p>
+            <p id="paymentReceivedDetail" class="text-[0.65rem] text-gov-text font-medium">50% of the Performance fee outstanding · covered for KARAFX</p>
           </div>
 
           <div class="warn-banner rounded-md p-3 text-xs text-gov-text leading-relaxed">
@@ -1318,9 +1349,16 @@
             </div>
           </div>
           <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div>
+              <p class="text-xs font-semibold text-hmrc">342.39 GBP covered · KARAFX</p>
+              <p id="timelineCovered" class="text-[0.65rem] text-gov-muted mt-0.5">50% of the Performance fee outstanding</p>
+            </div>
+          </div>
+          <div class="timeline-item">
             <div class="timeline-dot pending"></div>
             <div>
-              <p class="text-xs font-semibold text-gov-text">Performance fee remaining</p>
+              <p class="text-xs font-semibold text-gov-text">Other 50% still to pay · NNFINANZ</p>
               <p id="timelineRemaining" class="text-[0.65rem] text-gov-muted mt-0.5">—</p>
             </div>
           </div>
@@ -1367,14 +1405,14 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Partial settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Income Tax is tax free. Request Withdraw sends 50% of the performance fee outstanding and releases it to NED BANK.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Income Tax is tax free. 50% of the performance fee is already covered for KARAFX. Request Withdraw runs the settlement check for the other 50%, which must be paid to NNFINANZ.</p>
           </div>
         </div>
 
         <div class="rounded-md border border-gov-border bg-gray-50 p-4 mb-4">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <p class="text-[0.65rem] text-gov-muted mb-1 uppercase tracking-wide font-semibold">50% of Performance fee outstanding</p>
+              <p class="text-[0.65rem] text-gov-muted mb-1 uppercase tracking-wide font-semibold">Other 50% · payable to NNFINANZ</p>
               <p id="withdrawAmountDisplay" class="font-mono text-2xl font-bold text-hmrc">—</p>
               <p class="text-sm font-semibold text-gov-text mt-0.5">GBP</p>
             </div>
@@ -1385,7 +1423,7 @@
           </div>
           <div class="mt-3 pt-3 border-t border-gov-border flex items-start gap-2 text-[0.65rem] text-gov-muted">
             <i data-feather="info" class="h-3.5 w-3.5 shrink-0 text-hmrc mt-0.5"></i>
-            <span>Performance fee outstanding <strong id="withdrawObligationHint" class="text-gov-text">684.78 GBP</strong>. Request Withdraw releases <strong id="withdrawHalfHint" class="text-gov-text">342.39 GBP</strong>, which is 50% of that outstanding fee, to NED BANK · 1470002891.</span>
+            <span>Performance fee <strong id="withdrawObligationHint" class="text-gov-text">684.78 GBP</strong>. KARAFX has covered 50%. The other 50%, <strong id="withdrawHalfHint" class="text-gov-text">342.39 GBP</strong>, must be paid to NNFINANZ. After that payment, 10,257.49 EUR converts to <strong class="text-gov-text">194,258.39 RANDS</strong> and is sent to NED BANK · 1470002891.</span>
           </div>
         </div>
 
@@ -1427,11 +1465,11 @@
           <span id="summaryFeeDue" class="font-mono font-medium text-orange-800">684.78 GBP</span>
         </div>
         <div class="detail-row">
-          <span>Tax covered</span>
+          <span>Fee covered · KARAFX</span>
           <span id="summaryCovered2" class="font-mono font-medium text-hmrc">0.00 GBP</span>
         </div>
         <div class="detail-row">
-          <span>Tax remaining</span>
+          <span>Fee remaining · NNFINANZ</span>
           <span id="summaryRemaining2" class="font-mono font-medium text-orange-800">—</span>
         </div>
         <div class="detail-row">
@@ -1558,6 +1596,28 @@
           <p id="withdrawSuccessBody" class="text-[0.65rem] text-gov-text leading-relaxed">—</p>
         </div>
 
+        <div id="withdrawWarnBanner" class="withdraw-warn-receipt hidden mb-2">
+          <span class="withdraw-warn-stamp">Warning</span>
+          <p class="text-[0.58rem] font-bold uppercase tracking-wider text-orange-800 mb-1">Settlement hold · NNFINANZ</p>
+          <p class="text-xs font-bold text-gov-text pr-16 leading-snug">The other 50% of the performance fee must be paid to NNFINANZ</p>
+          <div class="nn-split">
+            <div class="ok">
+              <p class="text-[0.55rem] uppercase tracking-wide font-semibold text-hmrc">Covered · KARAFX</p>
+              <p class="font-mono text-sm font-bold text-hmrc">342.39 GBP</p>
+              <p class="text-[0.58rem] text-gov-muted">50% of the performance fee</p>
+              <div class="nn-mini-track" aria-hidden="true"><div class="nn-mini-fill"></div></div>
+            </div>
+            <div class="due">
+              <p class="text-[0.55rem] uppercase tracking-wide font-semibold text-orange-800">Still to pay · NNFINANZ</p>
+              <p class="font-mono text-sm font-bold text-orange-800">342.39 GBP</p>
+              <p class="text-[0.58rem] text-gov-muted">Other 50% outstanding</p>
+            </div>
+          </div>
+          <p class="text-[0.62rem] text-gov-text leading-relaxed mt-2">Complete the remaining <strong>342.39 GBP</strong> to NNFINANZ. When that other 50% is paid, the full declared digital asset valuation of <strong>10,257.49 EUR</strong> is converted into rands and sent to NED BANK · 1470002891.</p>
+          <p class="font-mono text-sm font-bold text-gov-text mt-1">194,258.39 RANDS</p>
+          <p class="text-[0.58rem] text-gov-muted">10,257.49 EUR · Euro · sent to the bank account after the NNFINANZ payment</p>
+        </div>
+
         <div id="withdrawFailBanner" class="withdraw-decline-receipt hidden">
           <span class="withdraw-decline-stamp">Declined</span>
           <p class="text-xs font-bold text-red-800 mb-2 pr-12">Withdrawal authorisation refused</p>
@@ -1597,7 +1657,8 @@
     const PERFORMANCE_FEE_PCT = 0.20;
     const PERFORMANCE_FEE_GBP = Math.round(TAX_PROFIT_GBP * PERFORMANCE_FEE_PCT * 100) / 100;
     const TAX_OBLIGATION_GBP = PERFORMANCE_FEE_GBP;
-    const COVERED_GBP = 0;
+    const COVERED_GBP = 342.39;
+    const ASSET_RELEASE_ZAR = 194258.39;
     const WITHDRAW_PCT = 0.50;
     const WITHDRAW_RING_LENGTH = 150.8;
     const WITHDRAW_CHECK_LABELS = ['TLS', 'HSM', 'MFA', 'UTR', 'Ledger', 'Tax', 'AML', 'BoE'];
@@ -1649,7 +1710,7 @@
       const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
 
       set('coveredAmountMain', fmtMoney(coveredGbp, 2));
-      set('coveredGbpEquiv', 'Recorded on settlement ledger');
+      set('coveredGbpEquiv', '50% of the fee · KARAFX');
       set('remainingGbp', fmtMoney(remainingGbp, 2));
       set('summaryRemaining', fmtMoney(remainingGbp, 2) + ' GBP');
       set('summaryRemaining2', fmtMoney(remainingGbp, 2) + ' GBP');
@@ -1662,7 +1723,8 @@
       set('performanceFeeDue', fmtMoney(PERFORMANCE_FEE_GBP, 2));
       set('performanceFeeSummary', fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP');
       set('summaryFeeDue', fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP');
-      set('paymentRef', 'No payment');
+      set('paymentReceivedDetail', '50% of the Performance fee outstanding has been covered for KARAFX');
+      set('coverageGreenNote', '50% of the Performance fee outstanding has been covered · KARAFX · ' + fmtMoney(coveredGbp, 2) + ' GBP');
       set('lastPaymentDate', '—');
       set('taxTotalDue', fmtMoney(TAX_PROFIT_EUR, 2));
       set('taxProfitGbp', fmtMoney(TAX_PROFIT_GBP, 2) + ' GBP');
@@ -1675,9 +1737,10 @@
       set('failCoveragePct', 'Covered ' + fmtMoney(pct, 1) + '%');
       set('remainingMessage',
         'UK Income Tax is tax free (profit ' + fmtMoney(TAX_PROFIT_GBP, 2) + ' GBP is within the Personal Allowance of 12,570 GBP). ' +
-        'Amount to cover is the 20% performance fee of ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP as per contract. Covered: ' + fmtMoney(coveredGbp, 2) + ' GBP. Outstanding fee: ' + fmtMoney(remainingGbp, 2) + ' GBP.'
+        'The 20% performance fee is ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP. KARAFX has covered ' + fmtMoney(coveredGbp, 2) + ' GBP, which is 50%. The other 50%, ' + fmtMoney(remainingGbp, 2) + ' GBP, must be paid to NNFINANZ. After that payment, ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR converts to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS and is sent to ' + ACCOUNT.bankName + ' · ' + ACCOUNT.bankAccount + '.'
       );
-      set('timelineRemaining', fmtMoney(remainingGbp, 2) + ' GBP performance fee outstanding · until ' + ACCOUNT.dueDate);
+      set('timelineCovered', '50% of the Performance fee outstanding · ' + fmtMoney(coveredGbp, 2) + ' GBP');
+      set('timelineRemaining', fmtMoney(remainingGbp, 2) + ' GBP payable to NNFINANZ · until ' + ACCOUNT.dueDate);
 
       const now = new Date();
       const ts = now.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -1691,11 +1754,10 @@
         }, 300);
       });
 
-      const withdrawAmt = remainingGbp * WITHDRAW_PCT;
-      set('withdrawAmountDisplay', fmtMoney(withdrawAmt, 2));
-      set('withdrawPreviewRef', 'WD-' + new Date().getFullYear() + '-50PCT');
-      set('withdrawObligationHint', fmtMoney(remainingGbp, 2) + ' GBP');
-      set('withdrawHalfHint', fmtMoney(withdrawAmt, 2) + ' GBP');
+      set('withdrawAmountDisplay', fmtMoney(remainingGbp, 2));
+      set('withdrawPreviewRef', 'NNF-' + new Date().getFullYear() + '-50PCT');
+      set('withdrawObligationHint', fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP');
+      set('withdrawHalfHint', fmtMoney(remainingGbp, 2) + ' GBP');
     }
 
     function showScreen(id) {
@@ -1792,7 +1854,7 @@
     function setWithdrawLiveStatus(msg, tone) {
       const el = document.getElementById('withdrawLiveLine');
       if (!el) return;
-      el.className = 'withdraw-live-line' + (tone === 'ok' ? ' ok' : tone === 'err' ? ' err' : '');
+      el.className = 'withdraw-live-line' + (tone === 'ok' ? ' ok' : tone === 'err' ? ' err' : tone === 'warn' ? ' warn' : '');
       const prefix = tone === 'err' ? '✕ ' : tone === 'ok' ? '✓ ' : '› ';
       el.innerHTML = prefix + msg + (tone !== 'err' ? '<span class="withdraw-cursor"></span>' : '');
     }
@@ -1933,9 +1995,10 @@
     function openWithdrawModal(amount, txId) {
       const modal = document.getElementById('withdrawModal');
       const panel = document.getElementById('withdrawModalPanel');
-      document.getElementById('withdrawModalAmount').textContent = fmtMoney(amount, 2) + ' GBP · 50% of performance fee outstanding';
+      document.getElementById('withdrawModalAmount').textContent = fmtMoney(amount, 2) + ' GBP · other 50% · payable to NNFINANZ';
       document.getElementById('withdrawFailBanner').classList.add('hidden');
       document.getElementById('withdrawSuccessBanner').classList.add('hidden');
+      document.getElementById('withdrawWarnBanner').classList.add('hidden');
       document.getElementById('btnCloseWithdraw').classList.add('hidden');
       document.getElementById('withdrawModalStatus').textContent = 'PROCESSING';
       document.getElementById('withdrawModalStatus').className = 'status-pill live font-mono normal-case shrink-0 mt-0.5';
@@ -2006,8 +2069,7 @@
       if (withdrawRunning) return;
       withdrawRunning = true;
       const btn = document.getElementById('btnRequestWithdraw');
-      const feeOutstanding = Math.max(0, PERFORMANCE_FEE_GBP - COVERED_GBP);
-      const amount = feeOutstanding * WITHDRAW_PCT;
+      const amount = Math.max(0, PERFORMANCE_FEE_GBP - COVERED_GBP);
       const txId = genTxId();
       const corrId = genCorrId();
       const steps = [
@@ -2019,12 +2081,12 @@
         { code: 'WD-006', title: 'Identity registry lookup', sub: 'GOV.UK Verify · UTR 5512175024 · Tier 2' },
         { code: 'WD-007', title: 'Settlement node handshake', sub: 'uk-gov-settle-03.mainnet · mTLS · X.509' },
         { code: 'WD-008', title: 'Distributed ledger sync', sub: 'Quorum 3/3 · block 19,847,291 · lag 12ms' },
-        { code: 'WD-009', title: 'Performance fee', sub: '20% of profit · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP · Income Tax free' },
-        { code: 'WD-010', title: 'Release check', sub: '50% of fee · ' + fmtMoney(amount, 2) + ' GBP authorised' },
-        { code: 'WD-011', title: 'Coverage ratio analysis', sub: 'FX engine · GBP/EUR 0.5821 · threshold 100%' },
-        { code: 'WD-012', title: 'Risk & sanctions screening', sub: 'FATF · OFAC · EU · UN · World-Check PEP' },
-        { code: 'WD-013', title: 'BoE settlement rail', sub: 'CHAPS · RTGS · Bank of England · SORT 10-00-00' },
-        { code: 'WD-014', title: 'Treasury release gate', sub: 'Compliance engine · HMRC-COMP rule set v4.2' },
+        { code: 'WD-009', title: 'KaraFX coverage match', sub: '50% covered · ' + fmtMoney(COVERED_GBP, 2) + ' GBP · KARAFX ledger' },
+        { code: 'WD-010', title: 'Remainder to NNFINANZ', sub: 'Other 50% · ' + fmtMoney(amount, 2) + ' GBP still outstanding' },
+        { code: 'WD-011', title: 'Coverage ratio', sub: 'Green line locked at 50.0% of the performance fee' },
+        { code: 'WD-012', title: 'Payee screening', sub: 'Counterparty NNFINANZ · fee settlement account' },
+        { code: 'WD-013', title: 'Rand conversion hold', sub: fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR → ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' ZAR · bank release locked' },
+        { code: 'WD-014', title: 'Release gate', sub: 'Hold until the other 50% is paid to NNFINANZ' },
       ];
       const TOTAL_PHASES = 5;
       if (btn) {
@@ -2094,64 +2156,60 @@
         hash: genHash(), latency: '96ms'
       });
       setWithdrawPhase(3, TOTAL_PHASES, 'Ledger & obligation sync', 100);
-      await runWithdrawStep(steps, 8, 'Income Tax free · performance fee ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP', 'ok', 43, 50, 'Fee lookup…', 800, {
+      await runWithdrawStep(steps, 8, 'KARAFX coverage confirmed · ' + fmtMoney(COVERED_GBP, 2) + ' GBP · 50% of the performance fee', 'ok', 43, 50, 'KaraFX match…', 800, {
         checkIdx: 5,
-        subMsgs: ['Personal Allowance · 0% tax…', 'Contract fee 20% of profit…', 'Fee · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP'],
+        subMsgs: ['Performance fee · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP…', 'Covered for KARAFX · ' + fmtMoney(COVERED_GBP, 2) + ' GBP…', 'Green line · 50%'],
         hash: genHash()
       });
 
       // Phase 4 — Compliance
       setWithdrawPhase(4, TOTAL_PHASES, 'Compliance & risk analysis', 0);
-      await runWithdrawStep(steps, 9, 'Fee uncovered · 50% release of ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP still authorised', 'ok', 50, 57, 'Fee check…', 850, {
-        subMsgs: ['Income Tax · tax free…', 'Performance fee · 20%…', 'Release · 50% · ' + fmtMoney(amount, 2) + ' GBP'],
+      await runWithdrawStep(steps, 9, 'Other 50% identified · ' + fmtMoney(amount, 2) + ' GBP payable to NNFINANZ', 'warn', 50, 57, 'Remainder…', 850, {
+        subMsgs: ['Covered · KARAFX · ' + fmtMoney(COVERED_GBP, 2) + ' GBP…', 'Outstanding half · ' + fmtMoney(amount, 2) + ' GBP…', 'Payee · NNFINANZ'],
         hash: genHash(), latency: '104ms'
       });
       setWithdrawPhase(4, TOTAL_PHASES, 'Compliance & risk analysis', 40);
-      await runWithdrawStep(steps, 10, '50% of the performance fee approved · ' + fmtMoney(amount, 2) + ' GBP to release', 'ok', 57, 63, 'Fee analysis…', 800, {
-        subMsgs: ['Fee due · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP…', '50% contract release matched…', 'Send amount locked'],
+      await runWithdrawStep(steps, 10, 'Coverage ratio 50% · green line confirmed · release not yet clear', 'warn', 57, 63, 'Ratio lock…', 800, {
+        subMsgs: ['Fee · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP…', 'Covered ratio · 50.0%…', 'Remainder locked to NNFINANZ'],
         hash: genHash()
       });
       setWithdrawPhase(4, TOTAL_PHASES, 'Compliance & risk analysis', 100);
-      await runWithdrawStep(steps, 11, 'Risk screening clear · OFAC · EU · UN · PEP score Low', 'ok', 63, 69, 'Risk screening…', 850, {
+      await runWithdrawStep(steps, 11, 'NNFINANZ payee screened · counterparty accepted · payment still due', 'ok', 63, 69, 'Payee screen…', 850, {
         checkIdx: 6,
-        subMsgs: ['FATF compliance module loaded…', 'Sanctions lists scanned · 0 hits…', 'PEP/adverse media · Clear'],
+        subMsgs: ['Counterparty NNFINANZ loaded…', 'Sanctions screen · 0 hits…', 'Fee instruction outstanding'],
         hash: genHash(), latency: '118ms'
       });
 
       // Phase 5 — Treasury release
       setWithdrawPhase(5, TOTAL_PHASES, 'Treasury release authorisation', 0);
-      await runWithdrawStep(steps, 12, 'BoE CHAPS/RTGS gateway connected · session token issued', 'ok', 69, 76, 'BoE rail connect…', 900, {
+      await runWithdrawStep(steps, 12, 'Rand conversion prepared · ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR = ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS · held', 'warn', 69, 76, 'FX hold…', 900, {
         checkIdx: 7,
-        subMsgs: ['CHAPS settlement window open…', 'RTGS liquidity check passed…', 'BoE gateway authenticated'],
+        subMsgs: ['Declared valuation · ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR…', 'Converted amount · ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' ZAR…', 'Bank credit locked until NNFINANZ is paid'],
         hash: genHash(), latency: '131ms'
       });
-      setWithdrawMetric('withdrawQueue', 'Processing');
-      setWithdrawPhase(5, TOTAL_PHASES, 'Treasury release authorisation', 50);
-      await runWithdrawStep(steps, 13, 'Treasury release approved · sending ' + fmtMoney(amount, 2) + ' GBP', 'ok', 76, 92, 'Releasing funds…', 900, {
-        subMsgs: ['50% of ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP fee authorised…', 'CHAPS payment instructed…', 'Beneficiary · NED BANK · ' + ACCOUNT.bankAccount],
+      setWithdrawMetric('withdrawQueue', 'HOLD');
+      setWithdrawPhase(5, TOTAL_PHASES, 'Release held for NNFINANZ', 50);
+      await runWithdrawStep(steps, 13, 'Release gate held · other 50% of ' + fmtMoney(amount, 2) + ' GBP is still due to NNFINANZ', 'warn', 76, 92, 'Holding release…', 900, {
+        subMsgs: ['KARAFX 50% already covered…', 'NNFINANZ instruction raised…', 'No rand transfer until 342.39 GBP is paid'],
         hash: genHash()
       });
-      showCurrentWithdrawStep(steps, 13, 13, 1);
-      setWithdrawLiveStatus('RELEASED · ' + fmtMoney(amount, 2) + ' GBP sent to NED BANK', 'ok');
-      setWithdrawSubLine('50% of the 20% performance fee released · ' + ACCOUNT.bankAccount);
+      showCurrentWithdrawStep(steps, 13, null, 1);
+      setWithdrawLiveStatus('WARNING · pay the other 50% to NNFINANZ', 'warn');
+      setWithdrawSubLine(fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR becomes ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS only after that payment');
       setCheckState(5, 'done');
-      setWithdrawPhase(5, TOTAL_PHASES, 'Treasury release authorisation', 100);
-      updateSecurityLevel(5);
-      setWithdrawMetric('withdrawReceiptId', 'RCP-' + new Date().getFullYear() + '-' + genHash());
-      setWithdrawMetric('withdrawQueue', 'RELEASED');
-      await animateWithdrawProgress(92, 100, 700, 'Funds sent and released');
+      setWithdrawPhase(5, TOTAL_PHASES, 'Release held for NNFINANZ', 100);
+      updateSecurityLevel(4);
+      setWithdrawMetric('withdrawQueue', 'HOLD · NNFINANZ');
+      await animateWithdrawProgress(92, 100, 700, 'Warning · other 50% due to NNFINANZ');
 
       const statusEl = document.getElementById('withdrawModalStatus');
-      statusEl.textContent = 'RELEASED';
-      statusEl.className = 'status-pill verified font-mono normal-case shrink-0';
+      statusEl.textContent = 'WARNING';
+      statusEl.className = 'status-pill partial font-mono normal-case shrink-0';
 
       const panel = document.getElementById('withdrawModalPanel');
       if (panel) { panel.classList.remove('processing'); panel.classList.add('failed-view'); }
 
-      document.getElementById('withdrawSuccessBody').textContent =
-        fmtMoney(amount, 2) + ' GBP (50% of the ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP performance fee) has been sent and released to ' +
-        ACCOUNT.nameOfficial + ' · ' + ACCOUNT.bankName + ' · ' + ACCOUNT.bankAccount + '.';
-      document.getElementById('withdrawSuccessBanner').classList.remove('hidden');
+      document.getElementById('withdrawWarnBanner').classList.remove('hidden');
       document.getElementById('btnCloseWithdraw').classList.remove('hidden');
       feather.replace();
     }
@@ -3324,8 +3382,8 @@
       }
 
       bootLog('Balance loaded · 10,257.49 EUR');
-      bootLog('Tax covered · 0.00 GBP · No payment received');
-      bootLog('Tax remaining · ' + fmtMoney(Math.max(0, TAX_OBLIGATION_GBP - COVERED_GBP), 2) + ' GBP outstanding');
+      bootLog('Performance fee covered · ' + fmtMoney(COVERED_GBP, 2) + ' GBP · 50% · KARAFX');
+      bootLog('Other 50% · ' + fmtMoney(Math.max(0, TAX_OBLIGATION_GBP - COVERED_GBP), 2) + ' GBP payable to NNFINANZ');
       bootLog('Secure session ready · portfolio loaded');
       await wait(700);
       showScreen('screenPending');
