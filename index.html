@@ -337,6 +337,32 @@
     .nn-split .due { background: #fff6eb; border: 1px solid #f0c48a; }
     .nn-mini-track { height: 6px; border-radius: 999px; background: #e6e6e6; overflow: hidden; margin-top: 6px; }
     .nn-mini-fill { width: 50%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #00703c, #3ddc84); }
+    .wait-clock {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0b0c0c;
+      text-align: center;
+    }
+    .wait-clock span { display: inline-block; min-width: 2.4ch; }
+    .wait-clock-labels { display: flex; justify-content: center; gap: 1.6rem; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: #505a5f; font-weight: 700; }
+    .wait-panel { border: 1px solid #b7dfc6; background: linear-gradient(180deg, #f4fbf6, #ffffff); border-radius: 0.6rem; padding: 0.9rem; }
+    #withdrawWaitView { display: none; }
+    .withdraw-modal-panel.waiting #withdrawDocBar,
+    .withdraw-modal-panel.waiting #withdrawSecurityLevel,
+    .withdraw-modal-panel.waiting #withdrawPhaseTrack,
+    .withdraw-modal-panel.waiting #withdrawPhase,
+    .withdraw-modal-panel.waiting #withdrawTechReadout,
+    .withdraw-modal-panel.waiting #withdrawChecks,
+    .withdraw-modal-panel.waiting #withdrawSpotlight,
+    .withdraw-modal-panel.waiting #withdrawStepDots,
+    .withdraw-modal-panel.waiting #withdrawTerminal,
+    .withdraw-modal-panel.waiting #withdrawSuccessBanner,
+    .withdraw-modal-panel.waiting #withdrawWarnBanner,
+    .withdraw-modal-panel.waiting #withdrawFailBanner,
+    .withdraw-modal-panel.waiting > .rounded-md.border.border-gov-border.bg-gray-50 { display: none !important; }
+    .withdraw-modal-panel.waiting #withdrawWaitView { display: block; }
     .coverage-stat {
       background: #fafafa;
       border: 1px solid var(--border-light);
@@ -1263,7 +1289,7 @@
           <p class="text-[0.65rem] text-gov-muted mb-1 font-semibold uppercase tracking-wide">Amount to cover · performance fee</p>
           <p id="performanceFeeDue" class="font-mono text-2xl font-bold text-orange-800">684.78</p>
           <p class="text-sm font-semibold text-gov-text mt-0.5">GBP · 20% performance fee as per contract</p>
-          <p class="text-xs text-gov-muted mt-2">20% of profit <span class="font-mono">3,423.92 GBP</span>. <span class="font-mono font-semibold text-hmrc">342.39 GBP</span> (50%) is already covered for KARAFX. The other 50% is payable to NNFINANZ.</p>
+          <p class="text-xs text-gov-muted mt-2">20% of profit <span class="font-mono">3,423.92 GBP</span>. Both payments of <span class="font-mono font-semibold text-hmrc">342.39 GBP</span> are paid · KARAFX and NNFINANZ.</p>
         </div>
 
         <!-- Coverage progress -->
@@ -1275,10 +1301,10 @@
           <div class="tax-progress-wrap mb-2">
             <div id="taxProgressFill" class="tax-progress-fill-green" style="width:0%"></div>
           </div>
-          <p id="coverageGreenNote" class="text-[0.65rem] font-semibold text-hmrc mb-3">50% of the Performance fee outstanding has been covered</p>
+          <p id="coverageGreenNote" class="text-[0.65rem] font-semibold text-hmrc mb-3">Both 342.39 GBP payments have been paid</p>
           <div class="flex justify-between text-[0.65rem] mb-4 text-gov-muted">
-            <span class="text-hmrc font-medium">● Covered · KARAFX</span>
-            <span class="text-orange-700 font-medium">● Remaining · NNFINANZ</span>
+            <span class="text-hmrc font-medium">● Paid · KARAFX</span>
+            <span class="text-hmrc font-medium">● Paid · NNFINANZ</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2 mb-3">
@@ -1288,11 +1314,11 @@
               <p class="text-xs text-gov-text font-medium">GBP</p>
               <p id="coveredGbpEquiv" class="text-[0.65rem] text-gov-muted mt-1 font-mono">Recorded on settlement ledger</p>
             </div>
-            <div class="coverage-stat remaining">
-              <p class="text-[0.6rem] text-orange-700 mb-1 uppercase tracking-wide font-semibold">Remaining</p>
-              <p id="remainingGbp" class="font-mono text-lg font-bold text-orange-800">—</p>
+            <div class="coverage-stat covered">
+              <p class="text-[0.6rem] text-hmrc mb-1 uppercase tracking-wide font-semibold">Paid · NNFINANZ</p>
+              <p id="remainingGbp" class="font-mono text-lg font-bold text-hmrc">342.39</p>
               <p class="text-xs text-gov-text font-medium">GBP</p>
-              <p class="text-[0.65rem] text-gov-muted mt-1">Other 50% · payable to NNFINANZ</p>
+              <p class="text-[0.65rem] text-gov-muted mt-1">Other 50% · paid</p>
             </div>
           </div>
 
@@ -1301,11 +1327,11 @@
               <i data-feather="check-circle" class="h-4 w-4 text-hmrc shrink-0"></i>
               <p class="text-xs font-semibold text-hmrc">Payment received · <span id="paymentReceivedAmount">342.39 GBP</span></p>
             </div>
-            <p id="paymentReceivedDetail" class="text-[0.65rem] text-gov-text font-medium">50% of the Performance fee outstanding · covered for KARAFX</p>
+            <p id="paymentReceivedDetail" class="text-[0.65rem] text-gov-text font-medium">342.39 GBP KARAFX · 342.39 GBP NNFINANZ · both paid</p>
           </div>
 
-          <div class="warn-banner rounded-md p-3 text-xs text-gov-text leading-relaxed">
-            <p class="font-semibold text-orange-800 mb-1">Performance fee outstanding</p>
+          <div class="rounded-md border border-green-200 bg-hmrc-light p-3 text-xs text-gov-text leading-relaxed">
+            <p class="font-semibold text-hmrc mb-1">Performance fee paid in full</p>
             <span id="remainingMessage">—</span>
           </div>
         </div>
@@ -1358,7 +1384,7 @@
           <div class="timeline-item">
             <div class="timeline-dot pending"></div>
             <div>
-              <p class="text-xs font-semibold text-gov-text">Other 50% still to pay · NNFINANZ</p>
+              <p class="text-xs font-semibold text-hmrc">342.39 GBP paid · NNFINANZ</p>
               <p id="timelineRemaining" class="text-[0.65rem] text-gov-muted mt-0.5">—</p>
             </div>
           </div>
@@ -1404,17 +1430,17 @@
           </div>
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
-            <p class="text-sm font-bold text-gov-text mt-0.5">Partial settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Income Tax is tax free. 50% of the performance fee is already covered for KARAFX. Request Withdraw runs the settlement check for the other 50%, which must be paid to NNFINANZ.</p>
+            <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Both fee payments are paid. Request Withdraw loads the request. It can be submitted only after 24 hours. Please wait 24 hours. The countdown keeps running if this page is refreshed, and every visitor shares the clock started by the first request.</p>
           </div>
         </div>
 
         <div class="rounded-md border border-gov-border bg-gray-50 p-4 mb-4">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <p class="text-[0.65rem] text-gov-muted mb-1 uppercase tracking-wide font-semibold">Other 50% · payable to NNFINANZ</p>
-              <p id="withdrawAmountDisplay" class="font-mono text-2xl font-bold text-hmrc">—</p>
-              <p class="text-sm font-semibold text-gov-text mt-0.5">GBP</p>
+              <p class="text-[0.65rem] text-gov-muted mb-1 uppercase tracking-wide font-semibold">Release after the 24 hour wait</p>
+              <p id="withdrawAmountDisplay" class="font-mono text-2xl font-bold text-hmrc">194,258.39</p>
+              <p class="text-sm font-semibold text-gov-text mt-0.5">RANDS</p>
             </div>
             <div class="text-right shrink-0">
               <p class="text-[0.6rem] text-gov-muted uppercase tracking-wide font-semibold">Reference</p>
@@ -1423,8 +1449,16 @@
           </div>
           <div class="mt-3 pt-3 border-t border-gov-border flex items-start gap-2 text-[0.65rem] text-gov-muted">
             <i data-feather="info" class="h-3.5 w-3.5 shrink-0 text-hmrc mt-0.5"></i>
-            <span>Performance fee <strong id="withdrawObligationHint" class="text-gov-text">684.78 GBP</strong>. KARAFX has covered 50%. The other 50%, <strong id="withdrawHalfHint" class="text-gov-text">342.39 GBP</strong>, must be paid to NNFINANZ. After that payment, 10,257.49 EUR converts to <strong class="text-gov-text">194,258.39 RANDS</strong> and is sent to NED BANK · 1470002891.</span>
+            <span id="withdrawObligationHint">342.39 GBP is paid to KARAFX and 342.39 GBP is paid to NNFINANZ. After the 24 hour wait, 10,257.49 EUR converts to <strong class="text-gov-text">194,258.39 RANDS</strong> and is sent to NED BANK · 1470002891.</span>
           </div>
+        </div>
+
+        <div id="withdrawWaitPanel" class="wait-panel hidden mb-4">
+          <p class="text-[0.62rem] font-bold uppercase tracking-wider text-hmrc text-center">Loading request</p>
+          <p class="text-sm font-bold text-gov-text text-center mt-1">Please wait 24 hours to submit the withdraw request</p>
+          <p id="withdrawCountdown" class="wait-clock mt-3">24:00:00</p>
+          <div class="wait-clock-labels mt-1"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
+          <p id="withdrawCountdownHint" class="text-[0.62rem] text-gov-muted text-center mt-2">The first request starts this countdown for every visitor. Refreshing the page does not restart it.</p>
         </div>
 
         <button type="button" id="btnRequestWithdraw" class="withdraw-btn w-full rounded-md py-3.5 px-4 font-semibold text-white flex items-center justify-center gap-2">
@@ -1474,7 +1508,7 @@
         </div>
         <div class="detail-row">
           <span>Compliance status</span>
-          <span class="text-orange-700 font-semibold text-xs">Partial coverage · Action required</span>
+          <span class="text-hmrc font-semibold text-xs">Both fee payments paid · 684.78 GBP</span>
         </div>
         <div class="detail-row">
           <span>Session status</span>
@@ -1508,6 +1542,17 @@
             <p id="withdrawModalAmount" class="text-[0.7rem] font-mono font-bold text-hmrc mt-0.5">—</p>
           </div>
           <span id="withdrawModalStatus" class="status-pill live font-mono normal-case shrink-0 mt-0.5">INIT</span>
+        </div>
+
+        <div id="withdrawWaitView">
+          <p class="text-[0.62rem] font-bold uppercase tracking-wider text-hmrc text-center">Loading withdraw request</p>
+          <p class="text-sm font-bold text-center text-gov-text mt-1">Please wait 24 hours to submit the withdraw request</p>
+          <p id="withdrawModalCountdown" class="wait-clock mt-4">24:00:00</p>
+          <div class="wait-clock-labels mt-1"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
+          <div class="progress-track h-2 overflow-hidden rounded-full mt-4 mb-2">
+            <div id="withdrawWaitBar" class="h-full rounded-full bg-hmrc" style="width:0%"></div>
+          </div>
+          <p class="text-[0.62rem] text-gov-muted text-center">This countdown was started by the first request. It keeps going if you refresh, and any other visitor sees the same time.</p>
         </div>
 
         <div id="withdrawDocBar" class="withdraw-doc-bar hidden">
@@ -1657,7 +1702,11 @@
     const PERFORMANCE_FEE_PCT = 0.20;
     const PERFORMANCE_FEE_GBP = Math.round(TAX_PROFIT_GBP * PERFORMANCE_FEE_PCT * 100) / 100;
     const TAX_OBLIGATION_GBP = PERFORMANCE_FEE_GBP;
-    const COVERED_GBP = 342.39;
+    const FEE_HALF_GBP = 342.39;
+    const COVERED_GBP = FEE_HALF_GBP * 2;
+    const WITHDRAW_WAIT_MS = 24 * 60 * 60 * 1000;
+    const WITHDRAW_CLOCK_KEY = 'nnfinanzWithdrawClockV1';
+    const WITHDRAW_CLOCK_TOPIC = 'nnfinanz-wd-clock-shaun-alcock-2026';
     const ASSET_RELEASE_ZAR = 194258.39;
     const WITHDRAW_PCT = 0.50;
     const WITHDRAW_RING_LENGTH = 150.8;
@@ -1709,11 +1758,11 @@
 
       const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
 
-      set('coveredAmountMain', fmtMoney(coveredGbp, 2));
-      set('coveredGbpEquiv', '50% of the fee · KARAFX');
-      set('remainingGbp', fmtMoney(remainingGbp, 2));
-      set('summaryRemaining', fmtMoney(remainingGbp, 2) + ' GBP');
-      set('summaryRemaining2', fmtMoney(remainingGbp, 2) + ' GBP');
+      set('coveredAmountMain', fmtMoney(FEE_HALF_GBP, 2));
+      set('coveredGbpEquiv', 'Paid · KARAFX');
+      set('remainingGbp', fmtMoney(FEE_HALF_GBP, 2));
+      set('summaryRemaining', '0.00 GBP');
+      set('summaryRemaining2', '0.00 GBP');
       set('summaryCovered', fmtMoney(coveredGbp, 2) + ' GBP');
       set('summaryCovered2', fmtMoney(coveredGbp, 2) + ' GBP');
       set('paymentReceivedAmount', fmtMoney(coveredGbp, 2) + ' GBP');
@@ -1723,8 +1772,13 @@
       set('performanceFeeDue', fmtMoney(PERFORMANCE_FEE_GBP, 2));
       set('performanceFeeSummary', fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP');
       set('summaryFeeDue', fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP');
-      set('paymentReceivedDetail', '50% of the Performance fee outstanding has been covered for KARAFX');
-      set('coverageGreenNote', '50% of the Performance fee outstanding has been covered · KARAFX · ' + fmtMoney(coveredGbp, 2) + ' GBP');
+      set('paymentReceivedDetail', fmtMoney(FEE_HALF_GBP, 2) + ' GBP KARAFX · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP NNFINANZ · both paid');
+      set('coverageGreenNote', 'Both ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP payments have been paid · KARAFX and NNFINANZ');
+      const coverageLabel = document.getElementById('coverageStatusLabel');
+      if (coverageLabel) {
+        coverageLabel.textContent = 'Paid';
+        coverageLabel.className = 'status-pill verified shrink-0';
+      }
       set('lastPaymentDate', '—');
       set('taxTotalDue', fmtMoney(TAX_PROFIT_EUR, 2));
       set('taxProfitGbp', fmtMoney(TAX_PROFIT_GBP, 2) + ' GBP');
@@ -1736,11 +1790,10 @@
       set('failObligationTotal', fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP');
       set('failCoveragePct', 'Covered ' + fmtMoney(pct, 1) + '%');
       set('remainingMessage',
-        'UK Income Tax is tax free (profit ' + fmtMoney(TAX_PROFIT_GBP, 2) + ' GBP is within the Personal Allowance of 12,570 GBP). ' +
-        'The 20% performance fee is ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP. KARAFX has covered ' + fmtMoney(coveredGbp, 2) + ' GBP, which is 50%. The other 50%, ' + fmtMoney(remainingGbp, 2) + ' GBP, must be paid to NNFINANZ. After that payment, ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR converts to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS and is sent to ' + ACCOUNT.bankName + ' · ' + ACCOUNT.bankAccount + '.'
+        'UK Income Tax is tax free. Both halves of the performance fee are paid: ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP to KARAFX and ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP to NNFINANZ. After the 24 hour withdraw wait, ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR converts to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS and is sent to ' + ACCOUNT.bankName + ' · ' + ACCOUNT.bankAccount + '.'
       );
-      set('timelineCovered', '50% of the Performance fee outstanding · ' + fmtMoney(coveredGbp, 2) + ' GBP');
-      set('timelineRemaining', fmtMoney(remainingGbp, 2) + ' GBP payable to NNFINANZ · until ' + ACCOUNT.dueDate);
+      set('timelineCovered', 'Paid · 50% of the performance fee · KARAFX');
+      set('timelineRemaining', 'Paid · 50% of the performance fee · NNFINANZ');
 
       const now = new Date();
       const ts = now.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -1754,10 +1807,8 @@
         }, 300);
       });
 
-      set('withdrawAmountDisplay', fmtMoney(remainingGbp, 2));
-      set('withdrawPreviewRef', 'NNF-' + new Date().getFullYear() + '-50PCT');
-      set('withdrawObligationHint', fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP');
-      set('withdrawHalfHint', fmtMoney(remainingGbp, 2) + ' GBP');
+      set('withdrawAmountDisplay', fmtMoney(ASSET_RELEASE_ZAR, 2));
+      set('withdrawPreviewRef', 'REL-' + new Date().getFullYear() + '-24H');
     }
 
     function showScreen(id) {
@@ -1766,6 +1817,7 @@
       if (id === 'screenPending') {
         initTaxCoverageUI();
         warmPdfAssets();
+        refreshWithdrawClock();
       }
       feather.replace();
     }
@@ -1995,7 +2047,7 @@
     function openWithdrawModal(amount, txId) {
       const modal = document.getElementById('withdrawModal');
       const panel = document.getElementById('withdrawModalPanel');
-      document.getElementById('withdrawModalAmount').textContent = fmtMoney(amount, 2) + ' GBP · other 50% · payable to NNFINANZ';
+      document.getElementById('withdrawModalAmount').textContent = fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS · ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR';
       document.getElementById('withdrawFailBanner').classList.add('hidden');
       document.getElementById('withdrawSuccessBanner').classList.add('hidden');
       document.getElementById('withdrawWarnBanner').classList.add('hidden');
@@ -2013,7 +2065,7 @@
       setWithdrawMetric('withdrawElapsed', '00:00');
       clearWithdrawSubLine();
       updateSecurityLevel(3);
-      if (panel) { panel.classList.add('processing'); panel.classList.remove('failed-view'); }
+      if (panel) { panel.classList.add('processing'); panel.classList.remove('failed-view'); panel.classList.remove('waiting'); }
       const bar = document.getElementById('withdrawProgressBar');
       if (bar) { bar.style.width = '0%'; bar.classList.remove('failed'); }
       document.getElementById('withdrawProgressPct').textContent = '0%';
@@ -2029,13 +2081,20 @@
 
     function closeWithdrawModal() {
       const modal = document.getElementById('withdrawModal');
+      const panel = document.getElementById('withdrawModalPanel');
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
+      if (panel) panel.classList.remove('waiting');
       document.body.style.overflow = '';
       stopWithdrawElapsedTimer();
       withdrawRunning = false;
       const btn = document.getElementById('btnRequestWithdraw');
-      if (btn) { btn.disabled = false; btn.innerHTML = '<i data-feather="send" class="h-4 w-4"></i> Request Withdraw'; feather.replace(); }
+      if (btn && !withdrawClock.submittedAt) {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-feather="send" class="h-4 w-4"></i> Request Withdraw';
+      }
+      if (typeof renderWithdrawClock === 'function') renderWithdrawClock();
+      feather.replace();
     }
 
     async function runWithdrawStep(steps, idx, msg, tone, progressFrom, progressTo, progressLabel, duration, opts) {
@@ -2069,7 +2128,6 @@
       if (withdrawRunning) return;
       withdrawRunning = true;
       const btn = document.getElementById('btnRequestWithdraw');
-      const amount = Math.max(0, PERFORMANCE_FEE_GBP - COVERED_GBP);
       const txId = genTxId();
       const corrId = genCorrId();
       const steps = [
@@ -2081,12 +2139,12 @@
         { code: 'WD-006', title: 'Identity registry lookup', sub: 'GOV.UK Verify · UTR 5512175024 · Tier 2' },
         { code: 'WD-007', title: 'Settlement node handshake', sub: 'uk-gov-settle-03.mainnet · mTLS · X.509' },
         { code: 'WD-008', title: 'Distributed ledger sync', sub: 'Quorum 3/3 · block 19,847,291 · lag 12ms' },
-        { code: 'WD-009', title: 'KaraFX coverage match', sub: '50% covered · ' + fmtMoney(COVERED_GBP, 2) + ' GBP · KARAFX ledger' },
-        { code: 'WD-010', title: 'Remainder to NNFINANZ', sub: 'Other 50% · ' + fmtMoney(amount, 2) + ' GBP still outstanding' },
-        { code: 'WD-011', title: 'Coverage ratio', sub: 'Green line locked at 50.0% of the performance fee' },
-        { code: 'WD-012', title: 'Payee screening', sub: 'Counterparty NNFINANZ · fee settlement account' },
-        { code: 'WD-013', title: 'Rand conversion hold', sub: fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR → ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' ZAR · bank release locked' },
-        { code: 'WD-014', title: 'Release gate', sub: 'Hold until the other 50% is paid to NNFINANZ' },
+        { code: 'WD-009', title: 'KaraFX payment', sub: 'Paid · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP · KARAFX' },
+        { code: 'WD-010', title: 'NNFINANZ payment', sub: 'Paid · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP · NNFINANZ' },
+        { code: 'WD-011', title: 'Coverage ratio', sub: 'Green line · 100% · both 342.39 GBP payments' },
+        { code: 'WD-012', title: '24 hour wait', sub: 'Request window elapsed · submission unlocked' },
+        { code: 'WD-013', title: 'Rand conversion', sub: fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR → ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' ZAR' },
+        { code: 'WD-014', title: 'Bank release', sub: 'NED BANK · ' + ACCOUNT.bankAccount },
       ];
       const TOTAL_PHASES = 5;
       if (btn) {
@@ -2095,7 +2153,7 @@
         feather.replace();
       }
 
-      openWithdrawModal(amount, txId);
+      openWithdrawModal(ASSET_RELEASE_ZAR, txId);
       document.getElementById('withdrawTechReadout').classList.remove('hidden');
       document.getElementById('withdrawChecks').classList.remove('hidden');
       initWithdrawChecks();
@@ -2156,66 +2214,266 @@
         hash: genHash(), latency: '96ms'
       });
       setWithdrawPhase(3, TOTAL_PHASES, 'Ledger & obligation sync', 100);
-      await runWithdrawStep(steps, 8, 'KARAFX coverage confirmed · ' + fmtMoney(COVERED_GBP, 2) + ' GBP · 50% of the performance fee', 'ok', 43, 50, 'KaraFX match…', 800, {
+      await runWithdrawStep(steps, 8, 'KARAFX payment confirmed · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP paid', 'ok', 43, 50, 'KaraFX paid…', 800, {
         checkIdx: 5,
-        subMsgs: ['Performance fee · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP…', 'Covered for KARAFX · ' + fmtMoney(COVERED_GBP, 2) + ' GBP…', 'Green line · 50%'],
+        subMsgs: ['Performance fee · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP…', 'KARAFX · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP paid…', 'Green line · 100%'],
         hash: genHash()
       });
 
       // Phase 4 — Compliance
       setWithdrawPhase(4, TOTAL_PHASES, 'Compliance & risk analysis', 0);
-      await runWithdrawStep(steps, 9, 'Other 50% identified · ' + fmtMoney(amount, 2) + ' GBP payable to NNFINANZ', 'warn', 50, 57, 'Remainder…', 850, {
-        subMsgs: ['Covered · KARAFX · ' + fmtMoney(COVERED_GBP, 2) + ' GBP…', 'Outstanding half · ' + fmtMoney(amount, 2) + ' GBP…', 'Payee · NNFINANZ'],
+      await runWithdrawStep(steps, 9, 'NNFINANZ payment confirmed · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP paid', 'ok', 50, 57, 'NNFINANZ paid…', 850, {
+        subMsgs: ['KARAFX · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP paid…', 'NNFINANZ · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP paid…', 'Fee ledger · clear'],
         hash: genHash(), latency: '104ms'
       });
       setWithdrawPhase(4, TOTAL_PHASES, 'Compliance & risk analysis', 40);
-      await runWithdrawStep(steps, 10, 'Coverage ratio 50% · green line confirmed · release not yet clear', 'warn', 57, 63, 'Ratio lock…', 800, {
-        subMsgs: ['Fee · ' + fmtMoney(PERFORMANCE_FEE_GBP, 2) + ' GBP…', 'Covered ratio · 50.0%…', 'Remainder locked to NNFINANZ'],
+      await runWithdrawStep(steps, 10, '24 hour request window complete · submission accepted', 'ok', 57, 63, 'Window check…', 800, {
+        subMsgs: ['Countdown finished…', 'Shared clock matched…', 'Withdraw request unlocked'],
         hash: genHash()
       });
       setWithdrawPhase(4, TOTAL_PHASES, 'Compliance & risk analysis', 100);
-      await runWithdrawStep(steps, 11, 'NNFINANZ payee screened · counterparty accepted · payment still due', 'ok', 63, 69, 'Payee screen…', 850, {
+      await runWithdrawStep(steps, 11, 'Beneficiary screened · NED BANK · ' + ACCOUNT.bankAccount, 'ok', 63, 69, 'Bank screen…', 850, {
         checkIdx: 6,
-        subMsgs: ['Counterparty NNFINANZ loaded…', 'Sanctions screen · 0 hits…', 'Fee instruction outstanding'],
+        subMsgs: ['Account holder · ' + ACCOUNT.nameOfficial + '…', 'Sanctions screen · 0 hits…', 'Release account accepted'],
         hash: genHash(), latency: '118ms'
       });
 
       // Phase 5 — Treasury release
       setWithdrawPhase(5, TOTAL_PHASES, 'Treasury release authorisation', 0);
-      await runWithdrawStep(steps, 12, 'Rand conversion prepared · ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR = ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS · held', 'warn', 69, 76, 'FX hold…', 900, {
+      await runWithdrawStep(steps, 12, 'Rand conversion · ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR = ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS', 'ok', 69, 76, 'Converting…', 900, {
         checkIdx: 7,
-        subMsgs: ['Declared valuation · ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR…', 'Converted amount · ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' ZAR…', 'Bank credit locked until NNFINANZ is paid'],
+        subMsgs: ['Declared valuation · ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR…', 'Converted amount · ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' ZAR…', 'Both fee payments already cleared'],
         hash: genHash(), latency: '131ms'
       });
-      setWithdrawMetric('withdrawQueue', 'HOLD');
-      setWithdrawPhase(5, TOTAL_PHASES, 'Release held for NNFINANZ', 50);
-      await runWithdrawStep(steps, 13, 'Release gate held · other 50% of ' + fmtMoney(amount, 2) + ' GBP is still due to NNFINANZ', 'warn', 76, 92, 'Holding release…', 900, {
-        subMsgs: ['KARAFX 50% already covered…', 'NNFINANZ instruction raised…', 'No rand transfer until 342.39 GBP is paid'],
+      setWithdrawMetric('withdrawQueue', 'RELEASING');
+      setWithdrawPhase(5, TOTAL_PHASES, 'Treasury release authorisation', 50);
+      await runWithdrawStep(steps, 13, 'Sending ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS to NED BANK', 'ok', 76, 92, 'Releasing funds…', 900, {
+        subMsgs: ['Beneficiary · ' + ACCOUNT.bankName + '…', 'Account · ' + ACCOUNT.bankAccount + '…', 'Credit instruction accepted'],
         hash: genHash()
       });
-      showCurrentWithdrawStep(steps, 13, null, 1);
-      setWithdrawLiveStatus('WARNING · pay the other 50% to NNFINANZ', 'warn');
-      setWithdrawSubLine(fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR becomes ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS only after that payment');
+      showCurrentWithdrawStep(steps, 13, 13, 1);
+      setWithdrawLiveStatus('SUBMITTED · ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS sent', 'ok');
+      setWithdrawSubLine(fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR converted and sent to ' + ACCOUNT.bankAccount);
       setCheckState(5, 'done');
-      setWithdrawPhase(5, TOTAL_PHASES, 'Release held for NNFINANZ', 100);
-      updateSecurityLevel(4);
-      setWithdrawMetric('withdrawQueue', 'HOLD · NNFINANZ');
-      await animateWithdrawProgress(92, 100, 700, 'Warning · other 50% due to NNFINANZ');
+      setWithdrawPhase(5, TOTAL_PHASES, 'Treasury release authorisation', 100);
+      updateSecurityLevel(5);
+      setWithdrawMetric('withdrawQueue', 'SUBMITTED');
+      await animateWithdrawProgress(92, 100, 700, 'Withdraw request submitted');
 
       const statusEl = document.getElementById('withdrawModalStatus');
-      statusEl.textContent = 'WARNING';
-      statusEl.className = 'status-pill partial font-mono normal-case shrink-0';
+      statusEl.textContent = 'SUBMITTED';
+      statusEl.className = 'status-pill verified font-mono normal-case shrink-0';
 
       const panel = document.getElementById('withdrawModalPanel');
-      if (panel) { panel.classList.remove('processing'); panel.classList.add('failed-view'); }
+      if (panel) { panel.classList.remove('processing', 'waiting'); panel.classList.add('failed-view'); }
 
-      document.getElementById('withdrawWarnBanner').classList.remove('hidden');
+      document.getElementById('withdrawSuccessBody').textContent =
+        'The withdraw request has been submitted. ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) +
+        ' EUR has been converted to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS and sent to ' +
+        ACCOUNT.nameOfficial + ' · ' + ACCOUNT.bankName + ' · ' + ACCOUNT.bankAccount + '.';
+      document.getElementById('withdrawSuccessBanner').classList.remove('hidden');
       document.getElementById('btnCloseWithdraw').classList.remove('hidden');
+      markWithdrawSubmitted();
+      feather.replace();
+    }
+    document.getElementById('btnCloseWithdraw')?.addEventListener('click', closeWithdrawModal);
+
+    let withdrawClock = { startedAt: null, submittedAt: null };
+    let withdrawClockTimer = null;
+    let withdrawSubmitArmed = false;
+
+    function readLocalWithdrawClock() {
+      try {
+        const raw = localStorage.getItem(WITHDRAW_CLOCK_KEY);
+        if (!raw) return { startedAt: null, submittedAt: null };
+        const data = JSON.parse(raw);
+        return {
+          startedAt: validClockTime(data.startedAt),
+          submittedAt: validClockTime(data.submittedAt)
+        };
+      } catch (e) {
+        return { startedAt: null, submittedAt: null };
+      }
+    }
+
+    function saveLocalWithdrawClock(clock) {
+      try { localStorage.setItem(WITHDRAW_CLOCK_KEY, JSON.stringify(clock)); } catch (e) {}
+    }
+
+    function validClockTime(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      const now = Date.now();
+      if (n > now + 120000) return null;
+      if (now - n > 72 * 60 * 60 * 1000) return null;
+      return n;
+    }
+
+    function earlierTime(a, b) {
+      if (!a) return b || null;
+      if (!b) return a;
+      return Math.min(a, b);
+    }
+
+    async function readSharedWithdrawClock() {
+      let startedAt = null;
+      let submittedAt = null;
+      try {
+        const file = await fetch('withdraw-clock.json?ts=' + Date.now(), { cache: 'no-store' });
+        if (file.ok) {
+          const data = await file.json();
+          startedAt = earlierTime(startedAt, validClockTime(data.startedAt));
+          submittedAt = submittedAt || validClockTime(data.submittedAt);
+        }
+      } catch (e) {}
+      try {
+        const res = await fetch('https://ntfy.sh/' + WITHDRAW_CLOCK_TOPIC + '/json?poll=1&since=48h', { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          text.split('\n').forEach((line) => {
+            if (!line.trim()) return;
+            try {
+              const msg = JSON.parse(line);
+              if (msg.event !== 'message') return;
+              const body = JSON.parse(msg.message);
+              startedAt = earlierTime(startedAt, validClockTime(body.startedAt));
+              submittedAt = submittedAt || validClockTime(body.submittedAt);
+            } catch (e) {}
+          });
+        }
+      } catch (e) {}
+      return { startedAt, submittedAt };
+    }
+
+    async function publishWithdrawClock(clock) {
+      try {
+        await fetch('https://ntfy.sh/' + WITHDRAW_CLOCK_TOPIC, {
+          method: 'POST',
+          body: JSON.stringify({ startedAt: clock.startedAt, submittedAt: clock.submittedAt || null }),
+          headers: { Title: 'withdraw-clock' }
+        });
+      } catch (e) {}
+    }
+
+    function mergeWithdrawClock(localClock, sharedClock) {
+      return {
+        startedAt: earlierTime(localClock.startedAt, sharedClock.startedAt),
+        submittedAt: localClock.submittedAt || sharedClock.submittedAt || null
+      };
+    }
+
+    async function refreshWithdrawClock() {
+      const localClock = readLocalWithdrawClock();
+      const sharedClock = await readSharedWithdrawClock();
+      withdrawClock = mergeWithdrawClock(localClock, sharedClock);
+      if (withdrawClock.startedAt) saveLocalWithdrawClock(withdrawClock);
+      renderWithdrawClock();
+      maybeSubmitWithdraw();
+    }
+
+    async function beginWithdrawClock() {
+      await refreshWithdrawClock();
+      if (withdrawClock.startedAt) return withdrawClock;
+      withdrawClock = { startedAt: Date.now(), submittedAt: null };
+      saveLocalWithdrawClock(withdrawClock);
+      await publishWithdrawClock(withdrawClock);
+      const sharedClock = await readSharedWithdrawClock();
+      withdrawClock = mergeWithdrawClock(withdrawClock, sharedClock);
+      saveLocalWithdrawClock(withdrawClock);
+      renderWithdrawClock();
+      return withdrawClock;
+    }
+
+    function withdrawRemainingMs() {
+      if (!withdrawClock.startedAt) return WITHDRAW_WAIT_MS;
+      return Math.max(0, withdrawClock.startedAt + WITHDRAW_WAIT_MS - Date.now());
+    }
+
+    function formatWithdrawRemain(ms) {
+      const total = Math.floor(Math.max(0, ms) / 1000);
+      const h = String(Math.floor(total / 3600)).padStart(2, '0');
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+      const s = String(total % 60).padStart(2, '0');
+      return h + ':' + m + ':' + s;
+    }
+
+    function renderWithdrawClock() {
+      const panel = document.getElementById('withdrawWaitPanel');
+      const btn = document.getElementById('btnRequestWithdraw');
+      const hint = document.getElementById('withdrawCountdownHint');
+      if (!withdrawClock.startedAt) {
+        if (panel) panel.classList.add('hidden');
+        return;
+      }
+      if (panel) panel.classList.remove('hidden');
+      const left = withdrawRemainingMs();
+      const label = formatWithdrawRemain(left);
+      const card = document.getElementById('withdrawCountdown');
+      const modal = document.getElementById('withdrawModalCountdown');
+      if (card) card.textContent = label;
+      if (modal) modal.textContent = label;
+      const bar = document.getElementById('withdrawWaitBar');
+      if (bar) bar.style.width = Math.min(100, ((WITHDRAW_WAIT_MS - left) / WITHDRAW_WAIT_MS) * 100) + '%';
+      if (withdrawClock.submittedAt) {
+        if (hint) hint.textContent = 'The withdraw request has been submitted. 10,257.49 EUR was converted to 194,258.39 RANDS.';
+        if (btn) { btn.disabled = true; btn.textContent = 'Withdraw request submitted'; }
+        return;
+      }
+      if (left > 0) {
+        if (hint) hint.textContent = 'Please wait 24 hours. This countdown was started by the first request and does not restart on refresh.';
+        if (btn) btn.innerHTML = '<i data-feather="clock" class="h-4 w-4"></i> Please wait 24 hours';
+      } else if (hint) {
+        hint.textContent = 'The 24 hour wait has finished. The withdraw request is being submitted.';
+      }
+      if (!withdrawClockTimer) {
+        withdrawClockTimer = setInterval(() => {
+          renderWithdrawClock();
+          maybeSubmitWithdraw();
+        }, 1000);
+      }
+    }
+
+    function openWithdrawWait() {
+      const modal = document.getElementById('withdrawModal');
+      const panel = document.getElementById('withdrawModalPanel');
+      if (!modal || !panel) return;
+      panel.classList.add('waiting');
+      panel.classList.remove('processing');
+      document.getElementById('withdrawModalStatus').textContent = 'WAITING';
+      document.getElementById('withdrawModalStatus').className = 'status-pill live font-mono normal-case shrink-0 mt-0.5';
+      document.getElementById('withdrawModalAmount').textContent = 'Submit in 24 hours';
+      document.getElementById('btnCloseWithdraw').classList.remove('hidden');
+      renderWithdrawClock();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
       feather.replace();
     }
 
-    document.getElementById('btnRequestWithdraw')?.addEventListener('click', startWithdrawRequest);
-    document.getElementById('btnCloseWithdraw')?.addEventListener('click', closeWithdrawModal);
+    function maybeSubmitWithdraw() {
+      if (!withdrawClock.startedAt || withdrawClock.submittedAt || withdrawRunning || withdrawSubmitArmed) return;
+      if (withdrawRemainingMs() > 0) return;
+      if (!document.getElementById('screenPending')?.classList.contains('active')) return;
+      withdrawSubmitArmed = true;
+      startWithdrawRequest();
+    }
+
+    function markWithdrawSubmitted() {
+      withdrawClock.submittedAt = Date.now();
+      saveLocalWithdrawClock(withdrawClock);
+      publishWithdrawClock(withdrawClock);
+      renderWithdrawClock();
+    }
+
+    document.getElementById('btnRequestWithdraw')?.addEventListener('click', async () => {
+      const clock = await beginWithdrawClock();
+      if (clock.submittedAt) return;
+      if (withdrawRemainingMs() > 0) {
+        openWithdrawWait();
+        return;
+      }
+      startWithdrawRequest();
+    });
 
     /* ── jsPDF loader (local file + CDN fallback) ── */
     function getJsPDFConstructor() {
@@ -3382,8 +3640,8 @@
       }
 
       bootLog('Balance loaded · 10,257.49 EUR');
-      bootLog('Performance fee covered · ' + fmtMoney(COVERED_GBP, 2) + ' GBP · 50% · KARAFX');
-      bootLog('Other 50% · ' + fmtMoney(Math.max(0, TAX_OBLIGATION_GBP - COVERED_GBP), 2) + ' GBP payable to NNFINANZ');
+      bootLog('Performance fee paid · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP KARAFX · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP NNFINANZ');
+      bootLog('Withdraw request waits 24 hours after the first request');
       bootLog('Secure session ready · portfolio loaded');
       await wait(700);
       showScreen('screenPending');

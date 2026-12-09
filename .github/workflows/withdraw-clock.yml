@@ -1,0 +1,80 @@
+name: Lock withdraw countdown
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the first countdown
+        run: |
+          python3 << 'PY'
+          import json, time, urllib.request
+          path = "withdraw-clock.json"
+          try:
+              clock = json.load(open(path))
+          except Exception:
+              clock = {"startedAt": None, "submittedAt": None}
+          url = "https://ntfy.sh/nnfinanz-wd-clock-shaun-alcock-2026/json?poll=1&since=48h"
+          req = urllib.request.Request(url, headers={"User-Agent": "nnfinanz-clock"})
+          try:
+              with urllib.request.urlopen(req, timeout=20) as res:
+                  raw = res.read().decode()
+          except Exception:
+              raw = ""
+          now = int(time.time() * 1000)
+          earliest = None
+          submitted = clock.get("submittedAt")
+          for line in raw.splitlines():
+              line = line.strip()
+              if not line:
+                  continue
+              try:
+                  msg = json.loads(line)
+                  if msg.get("event") != "message":
+                      continue
+                  body = json.loads(msg.get("message") or "")
+              except Exception:
+                  continue
+              started = body.get("startedAt")
+              if isinstance(started, (int, float)) and now - 72 * 3600 * 1000 <= started <= now + 120000:
+                  started = int(started)
+                  if earliest is None or started < earliest:
+                      earliest = started
+              sub = body.get("submittedAt")
+              if isinstance(sub, (int, float)) and sub > 0 and not submitted:
+                  submitted = int(sub)
+          changed = False
+          current = clock.get("startedAt")
+          if earliest and (not isinstance(current, int) or earliest < current):
+              clock["startedAt"] = earliest
+              changed = True
+          if submitted and not clock.get("submittedAt"):
+              clock["submittedAt"] = submitted
+              changed = True
+          if not changed:
+              print("UNCHANGED")
+              raise SystemExit(0)
+          clock.setdefault("startedAt", None)
+          clock.setdefault("submittedAt", None)
+          with open(path, "w") as handle:
+              json.dump(clock, handle, indent=2)
+              handle.write("\n")
+          print("CHANGED")
+          PY
+          git add withdraw-clock.json
+          if git diff --cached --quiet; then
+            echo "No clock change to commit"
+            exit 0
+          fi
+          git config user.name "nnfinanz clock"
+          git config user.email "portal@nnfinanz.com"
+          git commit -m "Lock the shared withdraw countdown."
+          git push
