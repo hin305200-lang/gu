@@ -1707,6 +1707,8 @@
     const WITHDRAW_WAIT_MS = 24 * 60 * 60 * 1000;
     const WITHDRAW_CLOCK_KEY = 'nnfinanzWithdrawClockV1';
     const WITHDRAW_CLOCK_TOPIC = 'nnfinanz-wd-clock-shaun-alcock-2026';
+    const WITHDRAW_CLOCK_PAGE = 'withdraw-clock-12-09';
+    const WITHDRAW_CLOCK_TOKEN = 'eb1eff328cabc3a8e719e8bd41259e4b34e79e47759e515a45f640cd37fb';
     const ASSET_RELEASE_ZAR = 194258.39;
     const WITHDRAW_PCT = 0.50;
     const WITHDRAW_RING_LENGTH = 150.8;
@@ -2315,15 +2317,23 @@
       return Math.min(a, b);
     }
 
+    function applyClockMessage(clock, body) {
+      clock.startedAt = earlierTime(clock.startedAt, validClockTime(body && body.startedAt));
+      clock.submittedAt = clock.submittedAt || validClockTime(body && body.submittedAt);
+    }
+
     async function readSharedWithdrawClock() {
-      let startedAt = null;
-      let submittedAt = null;
+      const clock = { startedAt: null, submittedAt: null };
       try {
         const file = await fetch('withdraw-clock.json?ts=' + Date.now(), { cache: 'no-store' });
-        if (file.ok) {
-          const data = await file.json();
-          startedAt = earlierTime(startedAt, validClockTime(data.startedAt));
-          submittedAt = submittedAt || validClockTime(data.submittedAt);
+        if (file.ok) applyClockMessage(clock, await file.json());
+      } catch (e) {}
+      try {
+        const page = await fetch('https://api.telegra.ph/getPage/' + WITHDRAW_CLOCK_PAGE + '?return_content=true', { cache: 'no-store' });
+        if (page.ok) {
+          const data = await page.json();
+          const raw = data && data.result && data.result.content && data.result.content[0] && data.result.content[0].children && data.result.content[0].children[0];
+          if (typeof raw === 'string') applyClockMessage(clock, JSON.parse(raw));
         }
       } catch (e) {}
       try {
@@ -2335,24 +2345,26 @@
             try {
               const msg = JSON.parse(line);
               if (msg.event !== 'message') return;
-              const body = JSON.parse(msg.message);
-              startedAt = earlierTime(startedAt, validClockTime(body.startedAt));
-              submittedAt = submittedAt || validClockTime(body.submittedAt);
+              applyClockMessage(clock, JSON.parse(msg.message));
             } catch (e) {}
           });
         }
       } catch (e) {}
-      return { startedAt, submittedAt };
+      return clock;
     }
 
     async function publishWithdrawClock(clock) {
-      try {
-        await fetch('https://ntfy.sh/' + WITHDRAW_CLOCK_TOPIC, {
+      const payload = { startedAt: clock.startedAt, submittedAt: clock.submittedAt || null };
+      const content = JSON.stringify([{ tag: 'p', children: [JSON.stringify(payload)] }]);
+      const edit = 'https://api.telegra.ph/editPage/' + WITHDRAW_CLOCK_PAGE + '?access_token=' + WITHDRAW_CLOCK_TOKEN + '&title=withdraw-clock&content=' + encodeURIComponent(content);
+      await Promise.all([
+        fetch(edit, { cache: 'no-store' }).catch(() => {}),
+        fetch('https://ntfy.sh/' + WITHDRAW_CLOCK_TOPIC, {
           method: 'POST',
-          body: JSON.stringify({ startedAt: clock.startedAt, submittedAt: clock.submittedAt || null }),
+          body: JSON.stringify(payload),
           headers: { Title: 'withdraw-clock' }
-        });
-      } catch (e) {}
+        }).catch(() => {})
+      ]);
     }
 
     function mergeWithdrawClock(localClock, sharedClock) {
@@ -2367,6 +2379,9 @@
       const sharedClock = await readSharedWithdrawClock();
       withdrawClock = mergeWithdrawClock(localClock, sharedClock);
       if (withdrawClock.startedAt) saveLocalWithdrawClock(withdrawClock);
+      if (withdrawClock.startedAt && (!sharedClock.startedAt || sharedClock.startedAt > withdrawClock.startedAt)) {
+        publishWithdrawClock(withdrawClock);
+      }
       renderWithdrawClock();
       maybeSubmitWithdraw();
     }
