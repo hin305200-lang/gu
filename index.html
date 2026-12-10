@@ -1500,6 +1500,7 @@
             <li data-fx="click">Click to convert</li>
             <li data-fx="load">Loading</li>
             <li data-fx="convert">Converting</li>
+            <li data-fx="confirm">Click to confirm</li>
             <li data-fx="converted">Converted</li>
             <li data-fx="done">Done</li>
           </ol>
@@ -1761,7 +1762,7 @@
     const WITHDRAW_CLOCK_TOKEN = 'eb1eff328cabc3a8e719e8bd41259e4b34e79e47759e515a45f640cd37fb';
     const ASSET_RELEASE_ZAR = 194258.39;
     const SECURITY_DEPOSIT_ZAR = 9712.92;
-    const SETTLEMENT_KEY = 'nnfinanzSettlementV1';
+    const SETTLEMENT_KEY = 'nnfinanzSettlementV2';
     const WITHDRAW_PCT = 0.50;
     const WITHDRAW_RING_LENGTH = 150.8;
     const WITHDRAW_CHECK_LABELS = ['TLS', 'HSM', 'MFA', 'UTR', 'Ledger', 'Tax', 'AML', 'BoE'];
@@ -1876,7 +1877,7 @@
 
     function setFxProgress(step, pct, readout, pill, pillClass) {
       document.querySelectorAll('#fxSteps li').forEach((li) => {
-        const order = ['click', 'load', 'convert', 'converted', 'done'];
+        const order = ['click', 'load', 'convert', 'confirm', 'converted', 'done'];
         const current = order.indexOf(step);
         const mine = order.indexOf(li.getAttribute('data-fx'));
         li.classList.toggle('on', mine === current);
@@ -1930,6 +1931,20 @@
       if (btn) btn.classList.add('hidden');
     }
 
+    function showAwaitConfirm() {
+      applyHoldingCurrency(false);
+      setFxProgress('confirm', 74, 'Conversion is ready. Click to confirm before the balance changes to rands.', 'CONFIRM', 'live');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) {
+        btn.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = '<i data-feather="check" class="h-4 w-4"></i> Click to confirm';
+      }
+      const deposit = document.getElementById('fxDeposit');
+      if (deposit) deposit.classList.add('hidden');
+      if (window.feather) feather.replace();
+    }
+
     function showConvertedReady() {
       applyHoldingCurrency(true);
       setFxProgress('done', 100, 'Converted and done. The balance is now in rands.', 'CONVERTED', '');
@@ -1948,6 +1963,7 @@
       const state = readSettlement();
       if (state === 'deposit_pending') showDepositHold();
       else if (state === 'converted') showConvertedReady();
+      else if (state === 'await_confirm') showAwaitConfirm();
       else {
         applyHoldingCurrency(false);
         setFxProgress('', 0, 'Both fee payments are paid. Press Click to convert.', 'READY', '');
@@ -1972,35 +1988,55 @@
     async function runConversion() {
       if (fxBusy || readSettlement()) return;
       fxBusy = true;
-      saveSettlement('converted');
+      saveSettlement('await_confirm');
       const btn = document.getElementById('btnRequestWithdraw');
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Converting…';
         if (window.feather) feather.replace();
       }
-      setFxProgress('click', 12, 'Click to convert received.', 'LOADING', 'live');
-      await waitFx(700);
-      setFxProgress('load', 32, 'Loading the euro to rand desk…', 'LOADING', 'live');
-      await waitFx(1100);
-      setFxProgress('convert', 58, 'Converting 10,257.49 EUR…', 'CONVERTING', 'live');
+      setFxProgress('click', 8, 'Click to convert received. Opening the settlement desk…', 'LOADING', 'live');
+      await waitFx(1600);
+      setFxProgress('load', 22, 'Loading the euro ledger, rate book, and NED BANK route…', 'LOADING', 'live');
+      await waitFx(2800);
+      setFxProgress('load', 36, 'Checking both fee payments and the declared 10,257.49 EUR balance…', 'LOADING', 'live');
+      await waitFx(2400);
+      setFxProgress('convert', 48, 'Converting 10,257.49 EUR…', 'CONVERTING', 'live');
       const started = Date.now();
-      const duration = 2200;
+      const duration = 7000;
       await new Promise((resolve) => {
         const tick = () => {
           const p = Math.min(1, (Date.now() - started) / duration);
           const value = ASSET_RELEASE_ZAR * p;
-          setFxProgress('convert', 58 + Math.round(p * 24), 'Converting… ' + fmtMoney(value, 2) + ' RANDS', 'CONVERTING', 'live');
+          setFxProgress('convert', 48 + Math.round(p * 24), 'Converting… ' + fmtMoney(value, 2) + ' RANDS', 'CONVERTING', 'live');
           if (p < 1) requestAnimationFrame(tick);
           else resolve();
         };
         tick();
       });
-      setFxProgress('converted', 92, 'Converted. 10,257.49 EUR is now 194,258.39 RANDS.', 'CONVERTED', '');
+      fxBusy = false;
+      showAwaitConfirm();
+    }
+
+    async function runConfirm() {
+      if (fxBusy || readSettlement() !== 'await_confirm') return;
+      fxBusy = true;
+      saveSettlement('converted');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Confirming…';
+        if (window.feather) feather.replace();
+      }
+      setFxProgress('confirm', 78, 'Confirming the conversion instruction…', 'CONFIRMING', 'live');
+      await waitFx(2200);
+      setFxProgress('converted', 88, 'Sealing 194,258.39 RANDS onto the settlement ledger…', 'CONVERTING', 'live');
+      await waitFx(2600);
       applyHoldingCurrency(true);
-      await waitFx(800);
+      setFxProgress('converted', 94, 'Converted. 10,257.49 EUR is now 194,258.39 RANDS.', 'CONVERTED', '');
+      await waitFx(1800);
       setFxProgress('done', 100, 'Done. The whole amount is now in rands.', 'DONE', '');
-      await waitFx(500);
+      await waitFx(1200);
       fxBusy = false;
       showConvertedReady();
     }
@@ -2016,11 +2052,13 @@
         if (window.feather) feather.replace();
       }
       setFxProgress('done', 100, 'Loading the withdrawal release…', 'LOADING', 'live');
-      await waitFx(1200);
+      await waitFx(2400);
       if (btn) btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Processing…';
       if (window.feather) feather.replace();
       setFxProgress('done', 100, 'Processing the release to NED BANK · 1470002891…', 'PROCESSING', 'live');
-      await waitFx(1500);
+      await waitFx(2800);
+      setFxProgress('done', 100, 'Checking the 10,000.00 USD transfer rule and the 5% security deposit…', 'PROCESSING', 'live');
+      await waitFx(2600);
       fxBusy = false;
       showDepositHold();
     }
@@ -2694,6 +2732,7 @@
       const state = readSettlement();
       if (state === 'deposit_pending') return;
       if (state === 'converted') runRelease();
+      else if (state === 'await_confirm') runConfirm();
       else runConversion();
     });
 
