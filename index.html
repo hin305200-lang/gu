@@ -1431,6 +1431,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Both fee payments are paid. Request Withdraw loads the request. It can be submitted only after 24 hours. Please wait 24 hours.</p>
           </div>
         </div>
 
@@ -1450,14 +1451,6 @@
             <i data-feather="info" class="h-3.5 w-3.5 shrink-0 text-hmrc mt-0.5"></i>
             <span id="withdrawObligationHint">342.39 GBP is paid to KARAFX and 342.39 GBP is paid to NNFINANZ. After the 24 hour wait, 10,257.49 EUR converts to <strong class="text-gov-text">194,258.39 RANDS</strong> and is sent to NED BANK · 1470002891.</span>
           </div>
-        </div>
-
-        <div id="withdrawWaitPanel" class="wait-panel hidden mb-4">
-          <p class="text-[0.62rem] font-bold uppercase tracking-wider text-hmrc text-center">Loading request</p>
-          <p class="text-sm font-bold text-gov-text text-center mt-1">Please wait 24 hours to submit the withdraw request</p>
-          <p id="withdrawCountdown" class="wait-clock mt-3">24:00:00</p>
-          <div class="wait-clock-labels mt-1"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
-          <p id="withdrawCountdownHint" class="text-[0.62rem] text-gov-muted text-center mt-2">The first request starts this countdown for every visitor. Refreshing the page does not restart it.</p>
         </div>
 
         <button type="button" id="btnRequestWithdraw" class="withdraw-btn w-full rounded-md py-3.5 px-4 font-semibold text-white flex items-center justify-center gap-2">
@@ -1544,14 +1537,8 @@
         </div>
 
         <div id="withdrawWaitView">
-          <p class="text-[0.62rem] font-bold uppercase tracking-wider text-hmrc text-center">Loading withdraw request</p>
-          <p class="text-sm font-bold text-center text-gov-text mt-1">Please wait 24 hours to submit the withdraw request</p>
-          <p id="withdrawModalCountdown" class="wait-clock mt-4">24:00:00</p>
-          <div class="wait-clock-labels mt-1"><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
-          <div class="progress-track h-2 overflow-hidden rounded-full mt-4 mb-2">
-            <div id="withdrawWaitBar" class="h-full rounded-full bg-hmrc" style="width:0%"></div>
-          </div>
-          <p class="text-[0.62rem] text-gov-muted text-center">This countdown was started by the first request. It keeps going if you refresh, and any other visitor sees the same time.</p>
+          <p class="text-[0.62rem] font-bold uppercase tracking-wider text-hmrc text-center">Loading request</p>
+          <p class="text-sm font-bold text-center text-gov-text mt-3 leading-relaxed">Both fee payments are paid. Request Withdraw loads the request. It can be submitted only after 24 hours. Please wait 24 hours.</p>
         </div>
 
         <div id="withdrawDocBar" class="withdraw-doc-bar hidden">
@@ -1818,7 +1805,6 @@
       if (id === 'screenPending') {
         initTaxCoverageUI();
         warmPdfAssets();
-        refreshWithdrawClock();
       }
       feather.replace();
     }
@@ -2457,7 +2443,6 @@
       document.getElementById('withdrawModalStatus').className = 'status-pill live font-mono normal-case shrink-0 mt-0.5';
       document.getElementById('withdrawModalAmount').textContent = 'Submit in 24 hours';
       document.getElementById('btnCloseWithdraw').classList.remove('hidden');
-      renderWithdrawClock();
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -2479,14 +2464,8 @@
       renderWithdrawClock();
     }
 
-    document.getElementById('btnRequestWithdraw')?.addEventListener('click', async () => {
-      const clock = await beginWithdrawClock();
-      if (clock.submittedAt) return;
-      if (withdrawRemainingMs() > 0) {
-        openWithdrawWait();
-        return;
-      }
-      startWithdrawRequest();
+    document.getElementById('btnRequestWithdraw')?.addEventListener('click', () => {
+      openWithdrawWait();
     });
 
     /* ── jsPDF loader (local file + CDN fallback) ── */
