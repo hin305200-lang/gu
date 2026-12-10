@@ -348,6 +348,51 @@
     .wait-clock span { display: inline-block; min-width: 2.4ch; }
     .wait-clock-labels { display: flex; justify-content: center; gap: 1.6rem; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: #505a5f; font-weight: 700; }
     .wait-panel { border: 1px solid #b7dfc6; background: linear-gradient(180deg, #f4fbf6, #ffffff); border-radius: 0.6rem; padding: 0.9rem; }
+    .fx-console {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      padding: 0.95rem;
+      color: #e7fff2;
+      background:
+        radial-gradient(120% 80% at 100% 0%, rgba(61, 220, 132, 0.18), transparent 46%),
+        linear-gradient(165deg, #062117 0%, #0a1c16 48%, #07110e 100%);
+      border: 1px solid rgba(125, 232, 176, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 12px 30px rgba(6, 33, 23, 0.18);
+    }
+    .fx-console::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(125,232,176,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(125,232,176,0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(180deg, #000, transparent 88%);
+      pointer-events: none;
+    }
+    .fx-console > * { position: relative; z-index: 1; }
+    .fx-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 0.75rem; }
+    .fx-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.14em; font-weight: 700; border: 1px solid rgba(125,232,176,0.45); color: #b8ffd6; border-radius: 999px; padding: 0.2rem 0.5rem; }
+    .fx-pill.live { color: #ffe7a3; border-color: rgba(255, 214, 102, 0.7); }
+    .fx-pill.hold { color: #ffd7a8; border-color: rgba(255, 176, 92, 0.75); }
+    .fx-ref { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; color: rgba(231,255,242,0.62); }
+    .fx-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: center; }
+    .fx-pair p:first-child { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(231,255,242,0.55); font-weight: 700; }
+    .fx-pair strong { display: block; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; color: #fff; }
+    .fx-arrow { color: #7de8b0; font-size: 1.1rem; }
+    .fx-steps { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.85rem 0 0.7rem; padding: 0; list-style: none; }
+    .fx-steps li { font-size: 0.58rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; color: rgba(231,255,242,0.45); border: 1px solid rgba(231,255,242,0.12); border-radius: 999px; padding: 0.22rem 0.45rem; }
+    .fx-steps li.on { color: #062117; background: #7de8b0; border-color: #7de8b0; }
+    .fx-steps li.done { color: #b8ffd6; border-color: rgba(125,232,176,0.45); }
+    .fx-readout { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; min-height: 1.2rem; color: #d9ffe9; }
+    .fx-track { height: 4px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 0.55rem; }
+    .fx-track > div { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #7de8b0, #fff4c2); transition: width 0.45s ease; }
+    .fx-deposit { margin-top: 0.85rem; border-radius: 0.65rem; padding: 0.85rem; background: linear-gradient(180deg, rgba(255,244,214,0.08), rgba(255,255,255,0.03)); border: 1px solid rgba(255, 205, 120, 0.45); }
+    .fx-deposit h3 { font-size: 0.78rem; font-weight: 800; color: #ffe7a3; letter-spacing: 0.04em; text-transform: uppercase; }
+    .fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.65rem; }
+    .fx-grid div { border-radius: 0.45rem; padding: 0.45rem 0.5rem; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.06); }
+    .fx-grid span { display: block; font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(231,255,242,0.55); }
+    .fx-grid strong { display: block; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #fff; }
+    .fx-deposit p { margin-top: 0.65rem; font-size: 0.68rem; line-height: 1.45; color: rgba(255,244,220,0.88); }
     #withdrawWaitView { display: none; }
     .withdraw-modal-panel.waiting #withdrawDocBar,
     .withdraw-modal-panel.waiting #withdrawSecurityLevel,
@@ -1196,17 +1241,17 @@
       <div class="balance-hero mb-4 rounded-lg p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="section-label">Digital asset balance</p>
-          <span class="inline-flex items-center gap-1.5 rounded border border-gov-border bg-gray-50 px-2 py-0.5 text-[0.6rem] font-mono text-gov-muted">
+          <span id="balanceUnitBadge" class="inline-flex items-center gap-1.5 rounded border border-gov-border bg-gray-50 px-2 py-0.5 text-[0.6rem] font-mono text-gov-muted">
             <span class="h-1.5 w-1.5 rounded-full bg-hmrc"></span>
             EUR · Settlement
           </span>
         </div>
         <p id="digitalAssetBalance" class="font-mono text-3xl font-bold tracking-tight text-gov-text mb-1">10,257.49</p>
-        <p class="text-sm font-semibold text-hmrc">EUR <span class="text-gov-muted font-normal">· Euro · Declared digital asset valuation</span></p>
+        <p id="balanceUnitLine" class="text-sm font-semibold text-hmrc">EUR <span class="text-gov-muted font-normal">· Euro · Declared digital asset valuation</span></p>
         <div class="mt-4 pt-4 border-t border-gov-border space-y-0">
           <div class="detail-row">
             <span>Currency</span>
-            <span class="font-medium text-gov-text">Euro (EUR)</span>
+            <span id="balanceCurrencyName" class="font-medium text-gov-text">Euro (EUR)</span>
           </div>
           <div class="detail-row">
             <span>Valuation basis</span>
@@ -1214,11 +1259,11 @@
           </div>
           <div class="detail-row">
             <span>Reference ID</span>
-            <span class="font-mono text-xs text-gov-muted">DA-EUR-10257</span>
+            <span id="balanceReference" class="font-mono text-xs text-gov-muted">DA-EUR-10257</span>
           </div>
           <div class="detail-row">
-            <span>Valuation (EUR)</span>
-            <span class="font-mono font-medium text-gov-text">10,257.49 EUR</span>
+            <span id="balanceValuationLabel">Valuation (EUR)</span>
+            <span id="balanceValuationValue" class="font-mono font-medium text-gov-text">10,257.49 EUR</span>
           </div>
           <div class="detail-row">
             <span>Last synced</span>
@@ -1431,31 +1476,50 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Both fee payments are paid. Request Withdraw loads the request. It can be submitted only after 24 hours. Please wait 24 hours.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Both fee payments are paid. Request Withdraw converts the euro balance into rands. The conversion runs once and stays in place if this page is refreshed.</p>
           </div>
         </div>
 
-        <div class="rounded-md border border-gov-border bg-gray-50 p-4 mb-4">
-          <div class="flex items-center justify-between gap-3">
+        <div id="fxConsole" class="fx-console mb-4">
+          <div class="fx-top">
+            <span id="fxStatusPill" class="fx-pill">READY</span>
+            <span id="withdrawPreviewRef" class="fx-ref">FX-EUR-ZAR</span>
+          </div>
+          <div class="fx-pair">
             <div>
-              <p class="text-[0.65rem] text-gov-muted mb-1 uppercase tracking-wide font-semibold">Release after the 24 hour wait</p>
-              <p id="withdrawAmountDisplay" class="font-mono text-2xl font-bold text-hmrc">194,258.39</p>
-              <p class="text-sm font-semibold text-gov-text mt-0.5">RANDS</p>
+              <p>From</p>
+              <strong id="fxFromAmount">10,257.49 EUR</strong>
             </div>
-            <div class="text-right shrink-0">
-              <p class="text-[0.6rem] text-gov-muted uppercase tracking-wide font-semibold">Reference</p>
-              <p id="withdrawPreviewRef" class="font-mono text-[0.65rem] text-gov-text mt-0.5 font-semibold">—</p>
+            <div class="fx-arrow" aria-hidden="true">→</div>
+            <div class="text-right">
+              <p>To</p>
+              <strong id="withdrawAmountDisplay">194,258.39 RANDS</strong>
             </div>
           </div>
-          <div class="mt-3 pt-3 border-t border-gov-border flex items-start gap-2 text-[0.65rem] text-gov-muted">
-            <i data-feather="info" class="h-3.5 w-3.5 shrink-0 text-hmrc mt-0.5"></i>
-            <span id="withdrawObligationHint">342.39 GBP is paid to KARAFX and 342.39 GBP is paid to NNFINANZ. After the 24 hour wait, 10,257.49 EUR converts to <strong class="text-gov-text">194,258.39 RANDS</strong> and is sent to NED BANK · 1470002891.</span>
+          <ol id="fxSteps" class="fx-steps">
+            <li data-fx="click">Click to convert</li>
+            <li data-fx="load">Loading</li>
+            <li data-fx="convert">Converting</li>
+            <li data-fx="converted">Converted</li>
+            <li data-fx="done">Done</li>
+          </ol>
+          <p id="fxReadout" class="fx-readout">Both fee payments are paid. Press Click to convert.</p>
+          <div class="fx-track" aria-hidden="true"><div id="fxBar"></div></div>
+          <div id="fxDeposit" class="fx-deposit hidden">
+            <h3>Transfer pending · security deposit</h3>
+            <div class="fx-grid">
+              <div><span>Release</span><strong>194,258.39 RANDS</strong></div>
+              <div><span>Security deposit · 5%</span><strong>9,712.92 RANDS</strong></div>
+              <div><span>Rule</span><strong>Above 10,000.00 USD</strong></div>
+              <div><span>Destination</span><strong>NED BANK · 1470002891</strong></div>
+            </div>
+            <p>Transfers above 10,000.00 USD require a security deposit of 5% of the total amount, 194,258.39 RANDS. The transfer is pending and is waiting for the security deposit of 9,712.92 RANDS to be in your account. Once that security deposit is done, the transfer will be successful. The security deposit will be sent back to NED BANK after the transfer arrives in your NED BANK account.</p>
           </div>
         </div>
 
         <button type="button" id="btnRequestWithdraw" class="withdraw-btn w-full rounded-md py-3.5 px-4 font-semibold text-white flex items-center justify-center gap-2">
-          <i data-feather="send" class="h-4 w-4"></i>
-          Request Withdraw
+          <i data-feather="repeat" class="h-4 w-4"></i>
+          Click to convert
         </button>
       </div>
 
@@ -1476,7 +1540,7 @@
         </div>
         <div class="detail-row">
           <span>Digital asset balance</span>
-          <span class="font-mono font-medium text-gov-text">10,257.49 EUR</span>
+          <span id="summaryAssetBalance" class="font-mono font-medium text-gov-text">10,257.49 EUR</span>
         </div>
         <div class="detail-row">
           <span>Profit</span>
@@ -1696,6 +1760,8 @@
     const WITHDRAW_CLOCK_PAGE = 'withdraw-clock-12-09-2';
     const WITHDRAW_CLOCK_TOKEN = 'eb1eff328cabc3a8e719e8bd41259e4b34e79e47759e515a45f640cd37fb';
     const ASSET_RELEASE_ZAR = 194258.39;
+    const SECURITY_DEPOSIT_ZAR = 9712.92;
+    const SETTLEMENT_KEY = 'nnfinanzSettlementV1';
     const WITHDRAW_PCT = 0.50;
     const WITHDRAW_RING_LENGTH = 150.8;
     const WITHDRAW_CHECK_LABELS = ['TLS', 'HSM', 'MFA', 'UTR', 'Ledger', 'Tax', 'AML', 'BoE'];
@@ -1795,8 +1861,168 @@
         }, 300);
       });
 
-      set('withdrawAmountDisplay', fmtMoney(ASSET_RELEASE_ZAR, 2));
-      set('withdrawPreviewRef', 'REL-' + new Date().getFullYear() + '-24H');
+      set('withdrawAmountDisplay', fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS');
+      set('withdrawPreviewRef', 'FX-EUR-ZAR · REL-' + new Date().getFullYear());
+      renderSettlement();
+    }
+
+    function readSettlement() {
+      try { return localStorage.getItem(SETTLEMENT_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveSettlement(state) {
+      try { localStorage.setItem(SETTLEMENT_KEY, state); } catch (e) {}
+    }
+
+    function setFxProgress(step, pct, readout, pill, pillClass) {
+      document.querySelectorAll('#fxSteps li').forEach((li) => {
+        const order = ['click', 'load', 'convert', 'converted', 'done'];
+        const current = order.indexOf(step);
+        const mine = order.indexOf(li.getAttribute('data-fx'));
+        li.classList.toggle('on', mine === current);
+        li.classList.toggle('done', mine > -1 && mine < current);
+      });
+      const bar = document.getElementById('fxBar');
+      if (bar) bar.style.width = pct + '%';
+      const line = document.getElementById('fxReadout');
+      if (line) line.textContent = readout;
+      const badge = document.getElementById('fxStatusPill');
+      if (badge) {
+        badge.textContent = pill;
+        badge.className = 'fx-pill' + (pillClass ? ' ' + pillClass : '');
+      }
+    }
+
+    function applyHoldingCurrency(inRands) {
+      const amount = inRands ? fmtMoney(ASSET_RELEASE_ZAR, 2) : fmtMoney(ACCOUNT.assetBalanceEur, 2);
+      const unit = inRands ? 'RANDS' : 'EUR';
+      const balance = document.getElementById('digitalAssetBalance');
+      if (balance) balance.textContent = amount;
+      const badge = document.getElementById('balanceUnitBadge');
+      if (badge) badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-hmrc"></span> ' + (inRands ? 'ZAR · Settlement' : 'EUR · Settlement');
+      const line = document.getElementById('balanceUnitLine');
+      if (line) line.innerHTML = unit + ' <span class="text-gov-muted font-normal">' + (inRands ? '· South African rand · Converted settlement valuation' : '· Euro · Declared digital asset valuation') + '</span>';
+      const currency = document.getElementById('balanceCurrencyName');
+      if (currency) currency.textContent = inRands ? 'Rand (ZAR)' : 'Euro (EUR)';
+      const ref = document.getElementById('balanceReference');
+      if (ref) ref.textContent = inRands ? 'DA-ZAR-194258' : 'DA-EUR-10257';
+      const valLabel = document.getElementById('balanceValuationLabel');
+      if (valLabel) valLabel.textContent = inRands ? 'Valuation (ZAR)' : 'Valuation (EUR)';
+      const val = document.getElementById('balanceValuationValue');
+      if (val) val.textContent = amount + ' ' + unit;
+      const summary = document.getElementById('summaryAssetBalance');
+      if (summary) summary.textContent = amount + ' ' + unit;
+      const note = document.getElementById('remainingMessage');
+      if (note) {
+        note.textContent = inRands
+          ? 'Digital asset balance converted to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS. Withdraw sends it to NED BANK · 1470002891 after the security deposit.'
+          : 'Both fee payments are paid. Click to convert ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR into ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS.';
+      }
+    }
+
+    function showDepositHold() {
+      applyHoldingCurrency(true);
+      setFxProgress('done', 100, 'Transfer pending. Waiting for the security deposit.', 'PENDING', 'hold');
+      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      const deposit = document.getElementById('fxDeposit');
+      if (deposit) deposit.classList.remove('hidden');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) btn.classList.add('hidden');
+    }
+
+    function showConvertedReady() {
+      applyHoldingCurrency(true);
+      setFxProgress('done', 100, 'Converted and done. The balance is now in rands.', 'CONVERTED', '');
+      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) {
+        btn.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = '<i data-feather="send" class="h-4 w-4"></i> Withdraw';
+      }
+      const deposit = document.getElementById('fxDeposit');
+      if (deposit) deposit.classList.add('hidden');
+    }
+
+    function renderSettlement() {
+      const state = readSettlement();
+      if (state === 'deposit_pending') showDepositHold();
+      else if (state === 'converted') showConvertedReady();
+      else {
+        applyHoldingCurrency(false);
+        setFxProgress('', 0, 'Both fee payments are paid. Press Click to convert.', 'READY', '');
+        const btn = document.getElementById('btnRequestWithdraw');
+        if (btn) {
+          btn.classList.remove('hidden');
+          btn.disabled = false;
+          btn.innerHTML = '<i data-feather="repeat" class="h-4 w-4"></i> Click to convert';
+        }
+        const deposit = document.getElementById('fxDeposit');
+        if (deposit) deposit.classList.add('hidden');
+      }
+      if (window.feather) feather.replace();
+    }
+
+    function waitFx(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    let fxBusy = false;
+
+    async function runConversion() {
+      if (fxBusy || readSettlement()) return;
+      fxBusy = true;
+      saveSettlement('converted');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Converting…';
+        if (window.feather) feather.replace();
+      }
+      setFxProgress('click', 12, 'Click to convert received.', 'LOADING', 'live');
+      await waitFx(700);
+      setFxProgress('load', 32, 'Loading the euro to rand desk…', 'LOADING', 'live');
+      await waitFx(1100);
+      setFxProgress('convert', 58, 'Converting 10,257.49 EUR…', 'CONVERTING', 'live');
+      const started = Date.now();
+      const duration = 2200;
+      await new Promise((resolve) => {
+        const tick = () => {
+          const p = Math.min(1, (Date.now() - started) / duration);
+          const value = ASSET_RELEASE_ZAR * p;
+          setFxProgress('convert', 58 + Math.round(p * 24), 'Converting… ' + fmtMoney(value, 2) + ' RANDS', 'CONVERTING', 'live');
+          if (p < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        tick();
+      });
+      setFxProgress('converted', 92, 'Converted. 10,257.49 EUR is now 194,258.39 RANDS.', 'CONVERTED', '');
+      applyHoldingCurrency(true);
+      await waitFx(800);
+      setFxProgress('done', 100, 'Done. The whole amount is now in rands.', 'DONE', '');
+      await waitFx(500);
+      fxBusy = false;
+      showConvertedReady();
+    }
+
+    async function runRelease() {
+      if (fxBusy || readSettlement() !== 'converted') return;
+      fxBusy = true;
+      saveSettlement('deposit_pending');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Loading…';
+        if (window.feather) feather.replace();
+      }
+      setFxProgress('done', 100, 'Loading the withdrawal release…', 'LOADING', 'live');
+      await waitFx(1200);
+      if (btn) btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Processing…';
+      if (window.feather) feather.replace();
+      setFxProgress('done', 100, 'Processing the release to NED BANK · 1470002891…', 'PROCESSING', 'live');
+      await waitFx(1500);
+      fxBusy = false;
+      showDepositHold();
     }
 
     function showScreen(id) {
@@ -2465,7 +2691,10 @@
     }
 
     document.getElementById('btnRequestWithdraw')?.addEventListener('click', () => {
-      openWithdrawWait();
+      const state = readSettlement();
+      if (state === 'deposit_pending') return;
+      if (state === 'converted') runRelease();
+      else runConversion();
     });
 
     /* ── jsPDF loader (local file + CDN fallback) ── */
