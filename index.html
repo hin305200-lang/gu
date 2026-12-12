@@ -453,9 +453,8 @@
     .ledger-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-light); }
     .ledger-sub { margin-top: 0.15rem; font-size: 0.62rem; color: var(--text-muted); }
     .ledger-seal { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; color: var(--hmrc-green); border: 1px solid #b7dfc6; border-radius: 999px; padding: 0.2rem 0.45rem; }
-    .ledger-row { display: grid; grid-template-columns: 78px 1fr auto; gap: 0.55rem; align-items: start; padding: 0.65rem 0; border-bottom: 1px solid var(--border-light); }
+    .ledger-row { display: grid; grid-template-columns: 1fr auto; gap: 0.55rem; align-items: start; padding: 0.65rem 0; border-bottom: 1px solid var(--border-light); }
     .ledger-row:last-child { border-bottom: none; }
-    .ledger-date { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.02em; }
     .ledger-title { font-size: 0.75rem; font-weight: 700; color: var(--text); }
     .ledger-meta { margin-top: 0.12rem; font-size: 0.62rem; line-height: 1.35; color: var(--text-muted); }
     .ledger-amt { text-align: right; }
@@ -1415,7 +1414,6 @@
             <span class="ledger-seal">OFFICIAL</span>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">07 DEC 2026</div>
             <div>
               <p class="ledger-title">Deposit received</p>
               <p class="ledger-meta">Shaun P Alcock · NED BANK · 1470002891 · Ref DP-69000 · ≈ 3,650.65 EUR</p>
@@ -1423,7 +1421,6 @@
             <div class="ledger-amt"><strong>69,000.00 ZAR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">07 DEC 2026</div>
             <div>
               <p class="ledger-title">Deposit received</p>
               <p class="ledger-meta">Shaun P Alcock · NED BANK · 1470002891 · Ref DP-20000 · ≈ 1,058.16 EUR</p>
@@ -1431,7 +1428,6 @@
             <div class="ledger-amt"><strong>20,000.00 ZAR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">07 DEC 2026</div>
             <div>
               <p class="ledger-title">Deposit received</p>
               <p class="ledger-meta">Shaun P Alcock · NED BANK · 1470002891 · Ref DP-27529 · ≈ 1,456.51 EUR</p>
@@ -1439,7 +1435,6 @@
             <div class="ledger-amt"><strong>27,529.00 ZAR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">07 DEC 2026</div>
             <div>
               <p class="ledger-title">Deposits total</p>
               <p class="ledger-meta">116,529.00 ZAR · 6,165.32 EUR · ECB 1 EUR = 18.9007 ZAR</p>
@@ -1447,7 +1442,6 @@
             <div class="ledger-amt"><strong>6,165.32 EUR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">07 DEC 2026</div>
             <div>
               <p class="ledger-title">Declared digital asset balance</p>
               <p class="ledger-meta">Profit remainder 10,257.49 − 6,165.32 = 4,092.17 EUR · 3,423.92 GBP</p>
@@ -1455,7 +1449,6 @@
             <div class="ledger-amt"><strong>10,257.49 EUR</strong><span class="ledger-flag">RECORDED</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">10 DEC 2026</div>
             <div>
               <p class="ledger-title">UK Income Tax</p>
               <p class="ledger-meta">Personal Allowance · profit under £12,570 · tax due nil</p>
@@ -1463,7 +1456,6 @@
             <div class="ledger-amt"><strong>0.00 GBP</strong><span class="ledger-flag">TAX FREE</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">10 DEC 2026</div>
             <div>
               <p class="ledger-title">Performance fee · 20%</p>
               <p class="ledger-meta">Assessed on 3,423.92 GBP profit · total fee 684.78 GBP</p>
@@ -1471,7 +1463,6 @@
             <div class="ledger-amt"><strong>684.78 GBP</strong><span class="ledger-flag">ASSESSED</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">10 DEC 2026</div>
             <div>
               <p class="ledger-title">Performance fee paid · KARAFX</p>
               <p class="ledger-meta">50% of the performance fee · Ref PF-KARAFX-34239</p>
@@ -1479,7 +1470,6 @@
             <div class="ledger-amt"><strong>342.39 GBP</strong><span class="ledger-flag">PAID</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">10 DEC 2026</div>
             <div>
               <p class="ledger-title">Performance fee paid · NNFINANZ</p>
               <p class="ledger-meta">50% of the performance fee · Ref PF-NNFINANZ-34239</p>
@@ -1487,7 +1477,6 @@
             <div class="ledger-amt"><strong>342.39 GBP</strong><span class="ledger-flag">PAID</span></div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-date">11 DEC 2026</div>
             <div>
               <p class="ledger-title">Security deposit</p>
               <p class="ledger-meta">5% of 194,258.39 RANDS · transfers above 10,000.00 USD · returned to NED BANK after arrival · Ref SD-971292</p>
@@ -1495,7 +1484,6 @@
             <div class="ledger-amt"><strong>9,712.92 RANDS</strong><span class="ledger-flag">SECURED</span></div>
           </div>
           <div id="ledgerFx" class="ledger-row">
-            <div class="ledger-date">12 DEC 2026</div>
             <div>
               <p class="ledger-title">Euro converted to rands</p>
               <p class="ledger-meta">10,257.49 EUR converted for release to NED BANK · 1470002891</p>
@@ -1503,12 +1491,11 @@
             <div class="ledger-amt"><strong>194,258.39 RANDS</strong><span class="ledger-flag">CONVERTED</span></div>
           </div>
           <div id="ledgerWindow" class="ledger-row hidden">
-            <div class="ledger-date" id="ledgerWindowDate">14 DEC 2026</div>
             <div>
               <p class="ledger-title">Withdrawal request</p>
               <p class="ledger-meta" id="ledgerWindowMeta">Accepted on working days only</p>
             </div>
-            <div class="ledger-amt"><strong id="ledgerWindowAmt">MONDAY</strong><span class="ledger-flag queued">QUEUED</span></div>
+            <div class="ledger-amt"><strong id="ledgerWindowAmt">HELD</strong><span class="ledger-flag queued">QUEUED</span></div>
           </div>
         </div>
 
@@ -2009,12 +1996,10 @@
     function fillWorkingDayNotice() {
       const decision = document.getElementById('fxWindowDecision');
       if (decision) decision.textContent = 'A withdrawal request is allowed on working days. The withdrawal request can be placed on Monday, 14 December 2026.';
-      const rowDate = document.getElementById('ledgerWindowDate');
       const rowMeta = document.getElementById('ledgerWindowMeta');
       const rowAmt = document.getElementById('ledgerWindowAmt');
-      if (rowDate) rowDate.textContent = '14 DEC 2026';
-      if (rowMeta) rowMeta.textContent = 'Working days · Monday, 14 December 2026 · NED BANK · 1470002891';
-      if (rowAmt) rowAmt.textContent = 'MONDAY';
+      if (rowMeta) rowMeta.textContent = 'Working days · NED BANK · 1470002891';
+      if (rowAmt) rowAmt.textContent = 'HELD';
     }
 
     function syncLedger() {
