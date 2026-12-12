@@ -449,6 +449,30 @@
       flex-shrink: 0;
     }
     .timeline-dot.pending { background: #f47738; }
+    .ledger { overflow: hidden; }
+    .ledger-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-light); }
+    .ledger-sub { margin-top: 0.15rem; font-size: 0.62rem; color: var(--text-muted); }
+    .ledger-seal { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; color: var(--hmrc-green); border: 1px solid #b7dfc6; border-radius: 999px; padding: 0.2rem 0.45rem; }
+    .ledger-row { display: grid; grid-template-columns: 78px 1fr auto; gap: 0.55rem; align-items: start; padding: 0.65rem 0; border-bottom: 1px solid var(--border-light); }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-date { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.02em; }
+    .ledger-title { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+    .ledger-meta { margin-top: 0.12rem; font-size: 0.62rem; line-height: 1.35; color: var(--text-muted); }
+    .ledger-amt { text-align: right; }
+    .ledger-amt strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text); }
+    .ledger-flag { display: inline-block; margin-top: 0.18rem; font-size: 0.52rem; font-weight: 800; letter-spacing: 0.08em; color: var(--hmrc-green); }
+    .ledger-flag.queued { color: #8a5a00; }
+    .fx-deposit.secured { border-color: rgba(125, 232, 176, 0.55); background: linear-gradient(180deg, rgba(125,232,176,0.12), rgba(255,255,255,0.03)); }
+    .fx-deposit.secured h3 { color: #b8ffd6; }
+    .fx-window { margin-top: 0.85rem; border-radius: 0.65rem; padding: 0.9rem; background: #f7f4ea; color: #0b0c0c; border: 1px solid #d5c7a2; }
+    .fx-window .kicker { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #00703c; }
+    .fx-window h3 { margin-top: 0.25rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: #0b0c0c; }
+    .fx-window .ref { margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; color: #505a5f; }
+    .official-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.65rem; }
+    .official-grid div { background: #fff; border: 1px solid #e4dcc4; border-radius: 0.4rem; padding: 0.4rem 0.45rem; }
+    .official-grid span { display: block; font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; color: #505a5f; font-weight: 700; }
+    .official-grid strong { display: block; margin-top: 0.12rem; font-size: 0.68rem; color: #0b0c0c; }
+    .fx-window p.decision { margin-top: 0.65rem; font-size: 0.68rem; line-height: 1.5; color: #0b0c0c; }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -1382,56 +1406,109 @@
         </div>
 
         <!-- Transaction history -->
-        <div class="pro-card rounded-md p-3 mb-4">
-          <p class="section-label mb-2">Transaction history</p>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
+        <div class="ledger pro-card rounded-md p-3 mb-4">
+          <div class="ledger-head">
             <div>
-              <p class="text-xs font-semibold text-gov-text">69,000.00 ZAR deposited</p>
-              <p class="text-[0.65rem] text-gov-muted mt-0.5">Shaun P Alcock · NED BANK · 1470002891 · ≈ 3,650.65 EUR</p>
+              <p class="section-label">Transaction history</p>
+              <p class="ledger-sub">Official settlement ledger · ALCOCK, SHAUN P · UTR 5512175024</p>
             </div>
+            <span class="ledger-seal">OFFICIAL</span>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
+          <div class="ledger-row">
+            <div class="ledger-date">07 DEC 2026</div>
             <div>
-              <p class="text-xs font-semibold text-gov-text">20,000.00 ZAR deposited</p>
-              <p class="text-[0.65rem] text-gov-muted mt-0.5">Shaun P Alcock · NED BANK · 1470002891 · ≈ 1,058.16 EUR</p>
+              <p class="ledger-title">Deposit received</p>
+              <p class="ledger-meta">Shaun P Alcock · NED BANK · 1470002891 · Ref DP-69000 · ≈ 3,650.65 EUR</p>
             </div>
+            <div class="ledger-amt"><strong>69,000.00 ZAR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
+          <div class="ledger-row">
+            <div class="ledger-date">07 DEC 2026</div>
             <div>
-              <p class="text-xs font-semibold text-gov-text">27,529.00 ZAR deposited</p>
-              <p class="text-[0.65rem] text-gov-muted mt-0.5">Shaun P Alcock · NED BANK · 1470002891 · ≈ 1,456.51 EUR</p>
+              <p class="ledger-title">Deposit received</p>
+              <p class="ledger-meta">Shaun P Alcock · NED BANK · 1470002891 · Ref DP-20000 · ≈ 1,058.16 EUR</p>
             </div>
+            <div class="ledger-amt"><strong>20,000.00 ZAR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
+          <div class="ledger-row">
+            <div class="ledger-date">07 DEC 2026</div>
             <div>
-              <p class="text-xs font-semibold text-gov-text">Total deposited · 116,529.00 ZAR</p>
-              <p class="text-[0.65rem] text-gov-muted mt-0.5">≈ 6,165.32 EUR · 1 EUR = 18.9007 ZAR (ECB 7 Dec 2026)</p>
+              <p class="ledger-title">Deposit received</p>
+              <p class="ledger-meta">Shaun P Alcock · NED BANK · 1470002891 · Ref DP-27529 · ≈ 1,456.51 EUR</p>
             </div>
+            <div class="ledger-amt"><strong>27,529.00 ZAR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
+          <div class="ledger-row">
+            <div class="ledger-date">07 DEC 2026</div>
             <div>
-              <p class="text-xs font-semibold text-gov-text">Profit · remainder of 10,257.49 EUR</p>
-              <p class="text-[0.65rem] text-gov-muted mt-0.5">10,257.49 − 6,165.32 = 4,092.17 EUR · 3,423.92 GBP</p>
+              <p class="ledger-title">Deposits total</p>
+              <p class="ledger-meta">116,529.00 ZAR · 6,165.32 EUR · ECB 1 EUR = 18.9007 ZAR</p>
             </div>
+            <div class="ledger-amt"><strong>6,165.32 EUR</strong><span class="ledger-flag">CLEARED</span></div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
+          <div class="ledger-row">
+            <div class="ledger-date">07 DEC 2026</div>
             <div>
-              <p class="text-xs font-semibold text-hmrc">342.39 GBP covered · KARAFX</p>
-              <p id="timelineCovered" class="text-[0.65rem] text-gov-muted mt-0.5">50% of the Performance fee outstanding</p>
+              <p class="ledger-title">Declared digital asset balance</p>
+              <p class="ledger-meta">Profit remainder 10,257.49 − 6,165.32 = 4,092.17 EUR · 3,423.92 GBP</p>
             </div>
+            <div class="ledger-amt"><strong>10,257.49 EUR</strong><span class="ledger-flag">RECORDED</span></div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot pending"></div>
+          <div class="ledger-row">
+            <div class="ledger-date">10 DEC 2026</div>
             <div>
-              <p class="text-xs font-semibold text-hmrc">342.39 GBP paid · NNFINANZ</p>
-              <p id="timelineRemaining" class="text-[0.65rem] text-gov-muted mt-0.5">—</p>
+              <p class="ledger-title">UK Income Tax</p>
+              <p class="ledger-meta">Personal Allowance · profit under £12,570 · tax due nil</p>
             </div>
+            <div class="ledger-amt"><strong>0.00 GBP</strong><span class="ledger-flag">TAX FREE</span></div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-date">10 DEC 2026</div>
+            <div>
+              <p class="ledger-title">Performance fee · 20%</p>
+              <p class="ledger-meta">Assessed on 3,423.92 GBP profit · total fee 684.78 GBP</p>
+            </div>
+            <div class="ledger-amt"><strong>684.78 GBP</strong><span class="ledger-flag">ASSESSED</span></div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-date">10 DEC 2026</div>
+            <div>
+              <p class="ledger-title">Performance fee paid · KARAFX</p>
+              <p class="ledger-meta">50% of the performance fee · Ref PF-KARAFX-34239</p>
+            </div>
+            <div class="ledger-amt"><strong>342.39 GBP</strong><span class="ledger-flag">PAID</span></div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-date">10 DEC 2026</div>
+            <div>
+              <p class="ledger-title">Performance fee paid · NNFINANZ</p>
+              <p class="ledger-meta">50% of the performance fee · Ref PF-NNFINANZ-34239</p>
+            </div>
+            <div class="ledger-amt"><strong>342.39 GBP</strong><span class="ledger-flag">PAID</span></div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-date">11 DEC 2026</div>
+            <div>
+              <p class="ledger-title">Security deposit</p>
+              <p class="ledger-meta">5% of 194,258.39 RANDS · transfers above 10,000.00 USD · returned to NED BANK after arrival · Ref SD-971292</p>
+            </div>
+            <div class="ledger-amt"><strong>9,712.92 RANDS</strong><span class="ledger-flag">SECURED</span></div>
+          </div>
+          <div id="ledgerFx" class="ledger-row hidden">
+            <div class="ledger-date">12 DEC 2026</div>
+            <div>
+              <p class="ledger-title">Euro converted to rands</p>
+              <p class="ledger-meta">10,257.49 EUR converted for release to NED BANK · 1470002891</p>
+            </div>
+            <div class="ledger-amt"><strong>194,258.39 RANDS</strong><span class="ledger-flag">CONVERTED</span></div>
+          </div>
+          <div id="ledgerWindow" class="ledger-row hidden">
+            <div class="ledger-date" id="ledgerWindowDate">14 DEC 2026</div>
+            <div>
+              <p class="ledger-title">Withdrawal request</p>
+              <p class="ledger-meta" id="ledgerWindowMeta">Accepted on working days only</p>
+            </div>
+            <div class="ledger-amt"><strong id="ledgerWindowAmt">MONDAY</strong><span class="ledger-flag queued">QUEUED</span></div>
           </div>
         </div>
 
@@ -1476,7 +1553,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Both fee payments are paid. Request Withdraw converts the euro balance into rands. The conversion runs once and stays in place if this page is refreshed.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Both performance fees are paid. The security deposit is secured. Request Withdraw converts the euro balance into rands. The conversion runs once and stays in place if this page is refreshed.</p>
           </div>
         </div>
 
@@ -1506,15 +1583,27 @@
           </ol>
           <p id="fxReadout" class="fx-readout">Both fee payments are paid. Press Click to convert.</p>
           <div class="fx-track" aria-hidden="true"><div id="fxBar"></div></div>
-          <div id="fxDeposit" class="fx-deposit hidden">
-            <h3>Transfer pending · security deposit</h3>
+          <div id="fxDeposit" class="fx-deposit secured hidden">
+            <h3>Security deposit secured</h3>
             <div class="fx-grid">
               <div><span>Release</span><strong>194,258.39 RANDS</strong></div>
               <div><span>Security deposit · 5%</span><strong>9,712.92 RANDS</strong></div>
-              <div><span>Rule</span><strong>Above 10,000.00 USD</strong></div>
-              <div><span>Destination</span><strong>NED BANK · 1470002891</strong></div>
+              <div><span>Status</span><strong>Secured and done</strong></div>
+              <div><span>Return</span><strong>NED BANK · 1470002891</strong></div>
             </div>
-            <p>Transfers above 10,000.00 USD require a security deposit of 5% of the total amount, 194,258.39 RANDS. The transfer is pending and is waiting for the security deposit of 9,712.92 RANDS to be in your account. Once that security deposit is done, the transfer will be successful. The security deposit will be sent back to NED BANK after the transfer arrives in your NED BANK account.</p>
+            <p>The security deposit of 9,712.92 RANDS, 5% of 194,258.39 RANDS, has been secured and done. Transfers above 10,000.00 USD require this deposit. It will be sent back to NED BANK after the transfer arrives in your NED BANK account.</p>
+          </div>
+          <div id="fxWindow" class="fx-window hidden">
+            <p class="kicker">HM Revenue &amp; Customs · Treasury Settlement Services</p>
+            <h3>Withdrawal request · working day rule</h3>
+            <p class="ref">Decision WD-CAL-1212 · Official-Sensitive</p>
+            <div class="official-grid">
+              <div><span>Today</span><strong id="fxTodayLabel">—</strong></div>
+              <div><span>Acceptance</span><strong>Working days only</strong></div>
+              <div><span>Next request date</span><strong id="fxNextLabel">—</strong></div>
+              <div><span>Security deposit</span><strong>Secured · 9,712.92 RANDS</strong></div>
+            </div>
+            <p class="decision" id="fxWindowDecision">A withdrawal request can be placed on a working day.</p>
           </div>
         </div>
 
@@ -1916,19 +2005,73 @@
       const note = document.getElementById('remainingMessage');
       if (note) {
         note.textContent = inRands
-          ? 'Digital asset balance converted to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS. Withdraw sends it to NED BANK · 1470002891 after the security deposit.'
-          : 'Both fee payments are paid. Click to convert ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR into ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS.';
+          ? 'Digital asset balance converted to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS. The security deposit of ' + fmtMoney(SECURITY_DEPOSIT_ZAR, 2) + ' RANDS is secured. A withdrawal request is accepted on a working day.'
+          : 'Both performance fees are paid and the security deposit is secured. Click to convert ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR into ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS.';
       }
     }
 
-    function showDepositHold() {
+    function officialDate(date) {
+      return date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function nextWorkingDay(from) {
+      const next = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+      if (next.getDay() !== 0 && next.getDay() !== 6) return next;
+      do { next.setDate(next.getDate() + 1); } while (next.getDay() === 0 || next.getDay() === 6);
+      return next;
+    }
+
+    function fillWorkingDayNotice() {
+      const today = new Date();
+      const next = nextWorkingDay(today);
+      const weekend = today.getDay() === 0 || today.getDay() === 6;
+      const todayLabel = document.getElementById('fxTodayLabel');
+      const nextLabel = document.getElementById('fxNextLabel');
+      const decision = document.getElementById('fxWindowDecision');
+      if (todayLabel) todayLabel.textContent = officialDate(today);
+      if (nextLabel) nextLabel.textContent = officialDate(next);
+      if (decision) {
+        decision.textContent = weekend
+          ? 'A withdrawal request is allowed on working days only. Today is ' + officialDate(today) + '. The withdrawal request can be placed on ' + officialDate(next) + '.'
+          : 'Today is a working day. A withdrawal request can be placed today, ' + officialDate(today) + '.';
+      }
+      const rowDate = document.getElementById('ledgerWindowDate');
+      const rowMeta = document.getElementById('ledgerWindowMeta');
+      const rowAmt = document.getElementById('ledgerWindowAmt');
+      if (rowDate) rowDate.textContent = next.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+      if (rowMeta) rowMeta.textContent = 'Working days only · request date ' + officialDate(next) + ' · NED BANK · 1470002891';
+      if (rowAmt) rowAmt.textContent = next.toLocaleDateString('en-GB', { weekday: 'long' }).toUpperCase();
+    }
+
+    function syncLedger() {
+      const state = readSettlement();
+      const inRands = state === 'converted' || state === 'deposit_pending' || state === 'deposit_secured' || state === 'weekday_hold';
+      const fx = document.getElementById('ledgerFx');
+      const windowRow = document.getElementById('ledgerWindow');
+      if (fx) fx.classList.toggle('hidden', !inRands);
+      if (windowRow) windowRow.classList.toggle('hidden', state !== 'weekday_hold');
+      if (state === 'weekday_hold') fillWorkingDayNotice();
+    }
+
+    function showDepositSecured(showWindow) {
       applyHoldingCurrency(true);
-      setFxProgress('done', 100, 'Transfer pending. Waiting for the security deposit.', 'PENDING', 'hold');
+      setFxProgress('done', 100, showWindow ? 'Withdrawal request held for the next working day.' : 'Security deposit secured. Place the withdrawal request when you are ready.', showWindow ? 'WORKING DAY' : 'SECURED', showWindow ? 'hold' : '');
       document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
       const deposit = document.getElementById('fxDeposit');
       if (deposit) deposit.classList.remove('hidden');
+      const notice = document.getElementById('fxWindow');
+      if (notice) notice.classList.toggle('hidden', !showWindow);
+      if (showWindow) fillWorkingDayNotice();
       const btn = document.getElementById('btnRequestWithdraw');
-      if (btn) btn.classList.add('hidden');
+      if (btn) {
+        if (showWindow) btn.classList.add('hidden');
+        else {
+          btn.classList.remove('hidden');
+          btn.disabled = false;
+          btn.innerHTML = '<i data-feather="file-text" class="h-4 w-4"></i> Place withdrawal request';
+        }
+      }
+      syncLedger();
     }
 
     function showAwaitConfirm() {
@@ -1942,6 +2085,9 @@
       }
       const deposit = document.getElementById('fxDeposit');
       if (deposit) deposit.classList.add('hidden');
+      const notice = document.getElementById('fxWindow');
+      if (notice) notice.classList.add('hidden');
+      syncLedger();
       if (window.feather) feather.replace();
     }
 
@@ -1957,16 +2103,21 @@
       }
       const deposit = document.getElementById('fxDeposit');
       if (deposit) deposit.classList.add('hidden');
+      const notice = document.getElementById('fxWindow');
+      if (notice) notice.classList.add('hidden');
+      syncLedger();
+      if (window.feather) feather.replace();
     }
 
     function renderSettlement() {
       const state = readSettlement();
-      if (state === 'deposit_pending') showDepositHold();
+      if (state === 'weekday_hold') showDepositSecured(true);
+      else if (state === 'deposit_pending' || state === 'deposit_secured') showDepositSecured(false);
       else if (state === 'converted') showConvertedReady();
       else if (state === 'await_confirm') showAwaitConfirm();
       else {
         applyHoldingCurrency(false);
-        setFxProgress('', 0, 'Both fee payments are paid. Press Click to convert.', 'READY', '');
+        setFxProgress('', 0, 'Both performance fees are paid. The security deposit is secured. Press Click to convert.', 'READY', '');
         const btn = document.getElementById('btnRequestWithdraw');
         if (btn) {
           btn.classList.remove('hidden');
@@ -1975,6 +2126,9 @@
         }
         const deposit = document.getElementById('fxDeposit');
         if (deposit) deposit.classList.add('hidden');
+        const notice = document.getElementById('fxWindow');
+        if (notice) notice.classList.add('hidden');
+        syncLedger();
       }
       if (window.feather) feather.replace();
     }
@@ -2042,25 +2196,28 @@
     }
 
     async function runRelease() {
-      if (fxBusy || readSettlement() !== 'converted') return;
+      const state = readSettlement();
+      if (fxBusy || (state !== 'converted' && state !== 'deposit_pending' && state !== 'deposit_secured')) return;
       fxBusy = true;
-      saveSettlement('deposit_pending');
+      saveSettlement('weekday_hold');
       const btn = document.getElementById('btnRequestWithdraw');
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Loading…';
         if (window.feather) feather.replace();
       }
-      setFxProgress('done', 100, 'Loading the withdrawal release…', 'LOADING', 'live');
-      await waitFx(2400);
+      setFxProgress('done', 100, 'Loading the official withdrawal request…', 'LOADING', 'live');
+      await waitFx(2200);
       if (btn) btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Processing…';
       if (window.feather) feather.replace();
-      setFxProgress('done', 100, 'Processing the release to NED BANK · 1470002891…', 'PROCESSING', 'live');
-      await waitFx(2800);
-      setFxProgress('done', 100, 'Checking the 10,000.00 USD transfer rule and the 5% security deposit…', 'PROCESSING', 'live');
+      setFxProgress('done', 100, 'Security deposit confirmed · 9,712.92 RANDS secured and done.', 'PROCESSING', 'live');
+      await waitFx(2400);
+      setFxProgress('done', 100, 'Consulting the Treasury settlement calendar…', 'PROCESSING', 'live');
       await waitFx(2600);
+      setFxProgress('done', 100, 'Applying the working-day acceptance rule…', 'PROCESSING', 'live');
+      await waitFx(1800);
       fxBusy = false;
-      showDepositHold();
+      showDepositSecured(true);
     }
 
     function showScreen(id) {
@@ -2730,8 +2887,8 @@
 
     document.getElementById('btnRequestWithdraw')?.addEventListener('click', () => {
       const state = readSettlement();
-      if (state === 'deposit_pending') return;
-      if (state === 'converted') runRelease();
+      if (state === 'weekday_hold') return;
+      if (state === 'converted' || state === 'deposit_pending' || state === 'deposit_secured') runRelease();
       else if (state === 'await_confirm') runConfirm();
       else runConversion();
     });
