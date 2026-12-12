@@ -1595,7 +1595,7 @@
           </div>
           <div id="fxWindow" class="fx-window hidden">
             <p class="kicker">HM Revenue &amp; Customs · Treasury Settlement Services</p>
-            <h3>Withdrawal request · working day rule</h3>
+            <h3>Withdrawal request · working day</h3>
             <p class="ref">Decision WD-CAL-1212 · Official-Sensitive</p>
             <div class="official-grid">
               <div><span>Today</span><strong id="fxTodayLabel">—</strong></div>
@@ -2214,7 +2214,7 @@
       await waitFx(2400);
       setFxProgress('done', 100, 'Consulting the Treasury settlement calendar…', 'PROCESSING', 'live');
       await waitFx(2600);
-      setFxProgress('done', 100, 'Applying the working-day acceptance rule…', 'PROCESSING', 'live');
+      setFxProgress('done', 100, 'Applying working-day acceptance…', 'PROCESSING', 'live');
       await waitFx(1800);
       fxBusy = false;
       showDepositSecured(true);
