@@ -1267,15 +1267,15 @@
           <p class="section-label">Digital asset balance</p>
           <span id="balanceUnitBadge" class="inline-flex items-center gap-1.5 rounded border border-gov-border bg-gray-50 px-2 py-0.5 text-[0.6rem] font-mono text-gov-muted">
             <span class="h-1.5 w-1.5 rounded-full bg-hmrc"></span>
-            EUR · Settlement
+            ZAR · Settlement
           </span>
         </div>
-        <p id="digitalAssetBalance" class="font-mono text-3xl font-bold tracking-tight text-gov-text mb-1">10,257.49</p>
-        <p id="balanceUnitLine" class="text-sm font-semibold text-hmrc">EUR <span class="text-gov-muted font-normal">· Euro · Declared digital asset valuation</span></p>
+        <p id="digitalAssetBalance" class="font-mono text-3xl font-bold tracking-tight text-gov-text mb-1">194,258.39</p>
+        <p id="balanceUnitLine" class="text-sm font-semibold text-hmrc">RANDS <span class="text-gov-muted font-normal">· South African rand · Converted settlement valuation</span></p>
         <div class="mt-4 pt-4 border-t border-gov-border space-y-0">
           <div class="detail-row">
             <span>Currency</span>
-            <span id="balanceCurrencyName" class="font-medium text-gov-text">Euro (EUR)</span>
+            <span id="balanceCurrencyName" class="font-medium text-gov-text">Rand (ZAR)</span>
           </div>
           <div class="detail-row">
             <span>Valuation basis</span>
@@ -1283,11 +1283,11 @@
           </div>
           <div class="detail-row">
             <span>Reference ID</span>
-            <span id="balanceReference" class="font-mono text-xs text-gov-muted">DA-EUR-10257</span>
+            <span id="balanceReference" class="font-mono text-xs text-gov-muted">DA-ZAR-194258</span>
           </div>
           <div class="detail-row">
-            <span id="balanceValuationLabel">Valuation (EUR)</span>
-            <span id="balanceValuationValue" class="font-mono font-medium text-gov-text">10,257.49 EUR</span>
+            <span id="balanceValuationLabel">Valuation (ZAR)</span>
+            <span id="balanceValuationValue" class="font-mono font-medium text-gov-text">194,258.39 RANDS</span>
           </div>
           <div class="detail-row">
             <span>Last synced</span>
@@ -1494,7 +1494,7 @@
             </div>
             <div class="ledger-amt"><strong>9,712.92 RANDS</strong><span class="ledger-flag">SECURED</span></div>
           </div>
-          <div id="ledgerFx" class="ledger-row hidden">
+          <div id="ledgerFx" class="ledger-row">
             <div class="ledger-date">12 DEC 2026</div>
             <div>
               <p class="ledger-title">Euro converted to rands</p>
@@ -1553,7 +1553,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Both performance fees are paid. The security deposit is secured. Request Withdraw converts the euro balance into rands. The conversion runs once and stays in place if this page is refreshed.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">10,257.49 EUR has been converted to 194,258.39 RANDS. The security deposit is secured. Press Withdraw.</p>
           </div>
         </div>
 
@@ -1574,14 +1574,12 @@
             </div>
           </div>
           <ol id="fxSteps" class="fx-steps">
-            <li data-fx="click">Click to convert</li>
-            <li data-fx="load">Loading</li>
-            <li data-fx="convert">Converting</li>
-            <li data-fx="confirm">Click to confirm</li>
-            <li data-fx="converted">Converted</li>
-            <li data-fx="done">Done</li>
+            <li data-fx="converted" class="done">Converted</li>
+            <li data-fx="secured" class="done">Deposit secured</li>
+            <li data-fx="withdraw">Withdraw</li>
+            <li data-fx="window">Working day</li>
           </ol>
-          <p id="fxReadout" class="fx-readout">Both fee payments are paid. Press Click to convert.</p>
+          <p id="fxReadout" class="fx-readout">10,257.49 EUR has been converted to 194,258.39 RANDS.</p>
           <div class="fx-track" aria-hidden="true"><div id="fxBar"></div></div>
           <div id="fxDeposit" class="fx-deposit secured hidden">
             <h3>Security deposit secured</h3>
@@ -1596,20 +1594,20 @@
           <div id="fxWindow" class="fx-window hidden">
             <p class="kicker">HM Revenue &amp; Customs · Treasury Settlement Services</p>
             <h3>Withdrawal request · working day</h3>
-            <p class="ref">Decision WD-CAL-1212 · Official-Sensitive</p>
+            <p class="ref">Decision WD-CAL-1412 · Official-Sensitive · Release desk</p>
             <div class="official-grid">
-              <div><span>Today</span><strong id="fxTodayLabel">—</strong></div>
-              <div><span>Acceptance</span><strong>Working days only</strong></div>
-              <div><span>Next request date</span><strong id="fxNextLabel">—</strong></div>
+              <div><span>Acceptance</span><strong>Working days</strong></div>
+              <div><span>Request date</span><strong>Monday, 14 December 2026</strong></div>
+              <div><span>Release</span><strong>194,258.39 RANDS</strong></div>
               <div><span>Security deposit</span><strong>Secured · 9,712.92 RANDS</strong></div>
             </div>
-            <p class="decision" id="fxWindowDecision">A withdrawal request can be placed on a working day.</p>
+            <p class="decision" id="fxWindowDecision">A withdrawal request is allowed on working days. The withdrawal request can be placed on Monday, 14 December 2026.</p>
           </div>
         </div>
 
         <button type="button" id="btnRequestWithdraw" class="withdraw-btn w-full rounded-md py-3.5 px-4 font-semibold text-white flex items-center justify-center gap-2">
-          <i data-feather="repeat" class="h-4 w-4"></i>
-          Click to convert
+          <i data-feather="send" class="h-4 w-4"></i>
+          Withdraw
         </button>
       </div>
 
@@ -1630,7 +1628,7 @@
         </div>
         <div class="detail-row">
           <span>Digital asset balance</span>
-          <span id="summaryAssetBalance" class="font-mono font-medium text-gov-text">10,257.49 EUR</span>
+          <span id="summaryAssetBalance" class="font-mono font-medium text-gov-text">194,258.39 RANDS</span>
         </div>
         <div class="detail-row">
           <span>Profit</span>
@@ -1966,7 +1964,7 @@
 
     function setFxProgress(step, pct, readout, pill, pillClass) {
       document.querySelectorAll('#fxSteps li').forEach((li) => {
-        const order = ['click', 'load', 'convert', 'confirm', 'converted', 'done'];
+        const order = ['converted', 'secured', 'withdraw', 'window'];
         const current = order.indexOf(step);
         const mine = order.indexOf(li.getAttribute('data-fx'));
         li.classList.toggle('on', mine === current);
@@ -2004,58 +2002,33 @@
       if (summary) summary.textContent = amount + ' ' + unit;
       const note = document.getElementById('remainingMessage');
       if (note) {
-        note.textContent = inRands
-          ? 'Digital asset balance converted to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS. The security deposit of ' + fmtMoney(SECURITY_DEPOSIT_ZAR, 2) + ' RANDS is secured. A withdrawal request is accepted on a working day.'
-          : 'Both performance fees are paid and the security deposit is secured. Click to convert ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR into ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS.';
+        note.textContent = 'Digital asset balance converted to ' + fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS. The security deposit of ' + fmtMoney(SECURITY_DEPOSIT_ZAR, 2) + ' RANDS is secured.';
       }
-    }
-
-    function officialDate(date) {
-      return date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    }
-
-    function nextWorkingDay(from) {
-      const next = new Date(from.getFullYear(), from.getMonth(), from.getDate());
-      if (next.getDay() !== 0 && next.getDay() !== 6) return next;
-      do { next.setDate(next.getDate() + 1); } while (next.getDay() === 0 || next.getDay() === 6);
-      return next;
     }
 
     function fillWorkingDayNotice() {
-      const today = new Date();
-      const next = nextWorkingDay(today);
-      const weekend = today.getDay() === 0 || today.getDay() === 6;
-      const todayLabel = document.getElementById('fxTodayLabel');
-      const nextLabel = document.getElementById('fxNextLabel');
       const decision = document.getElementById('fxWindowDecision');
-      if (todayLabel) todayLabel.textContent = officialDate(today);
-      if (nextLabel) nextLabel.textContent = officialDate(next);
-      if (decision) {
-        decision.textContent = weekend
-          ? 'A withdrawal request is allowed on working days only. Today is ' + officialDate(today) + '. The withdrawal request can be placed on ' + officialDate(next) + '.'
-          : 'Today is a working day. A withdrawal request can be placed today, ' + officialDate(today) + '.';
-      }
+      if (decision) decision.textContent = 'A withdrawal request is allowed on working days. The withdrawal request can be placed on Monday, 14 December 2026.';
       const rowDate = document.getElementById('ledgerWindowDate');
       const rowMeta = document.getElementById('ledgerWindowMeta');
       const rowAmt = document.getElementById('ledgerWindowAmt');
-      if (rowDate) rowDate.textContent = next.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-      if (rowMeta) rowMeta.textContent = 'Working days only · request date ' + officialDate(next) + ' · NED BANK · 1470002891';
-      if (rowAmt) rowAmt.textContent = next.toLocaleDateString('en-GB', { weekday: 'long' }).toUpperCase();
+      if (rowDate) rowDate.textContent = '14 DEC 2026';
+      if (rowMeta) rowMeta.textContent = 'Working days · Monday, 14 December 2026 · NED BANK · 1470002891';
+      if (rowAmt) rowAmt.textContent = 'MONDAY';
     }
 
     function syncLedger() {
       const state = readSettlement();
-      const inRands = state === 'converted' || state === 'deposit_pending' || state === 'deposit_secured' || state === 'weekday_hold';
-      const fx = document.getElementById('ledgerFx');
       const windowRow = document.getElementById('ledgerWindow');
-      if (fx) fx.classList.toggle('hidden', !inRands);
+      const fx = document.getElementById('ledgerFx');
+      if (fx) fx.classList.remove('hidden');
       if (windowRow) windowRow.classList.toggle('hidden', state !== 'weekday_hold');
       if (state === 'weekday_hold') fillWorkingDayNotice();
     }
 
     function showDepositSecured(showWindow) {
       applyHoldingCurrency(true);
-      setFxProgress('done', 100, showWindow ? 'Withdrawal request held for the next working day.' : 'Security deposit secured. Place the withdrawal request when you are ready.', showWindow ? 'WORKING DAY' : 'SECURED', showWindow ? 'hold' : '');
+      setFxProgress(showWindow ? 'window' : 'withdraw', 100, showWindow ? 'A withdrawal request is allowed on working days. The withdrawal request can be placed on Monday, 14 December 2026.' : '194,258.39 RANDS is ready. Press Withdraw.', showWindow ? 'WORKING DAY' : 'SECURED', showWindow ? 'hold' : '');
       document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
       const deposit = document.getElementById('fxDeposit');
       if (deposit) deposit.classList.remove('hidden');
@@ -2093,8 +2066,7 @@
 
     function showConvertedReady() {
       applyHoldingCurrency(true);
-      setFxProgress('done', 100, 'Converted and done. The balance is now in rands.', 'CONVERTED', '');
-      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      setFxProgress('withdraw', 68, '10,257.49 EUR has been converted to 194,258.39 RANDS.', 'CONVERTED', '');
       const btn = document.getElementById('btnRequestWithdraw');
       if (btn) {
         btn.classList.remove('hidden');
@@ -2110,26 +2082,8 @@
     }
 
     function renderSettlement() {
-      const state = readSettlement();
-      if (state === 'weekday_hold') showDepositSecured(true);
-      else if (state === 'deposit_pending' || state === 'deposit_secured') showDepositSecured(false);
-      else if (state === 'converted') showConvertedReady();
-      else if (state === 'await_confirm') showAwaitConfirm();
-      else {
-        applyHoldingCurrency(false);
-        setFxProgress('', 0, 'Both performance fees are paid. The security deposit is secured. Press Click to convert.', 'READY', '');
-        const btn = document.getElementById('btnRequestWithdraw');
-        if (btn) {
-          btn.classList.remove('hidden');
-          btn.disabled = false;
-          btn.innerHTML = '<i data-feather="repeat" class="h-4 w-4"></i> Click to convert';
-        }
-        const deposit = document.getElementById('fxDeposit');
-        if (deposit) deposit.classList.add('hidden');
-        const notice = document.getElementById('fxWindow');
-        if (notice) notice.classList.add('hidden');
-        syncLedger();
-      }
+      if (readSettlement() === 'weekday_hold') showDepositSecured(true);
+      else showConvertedReady();
       if (window.feather) feather.replace();
     }
 
@@ -2196,8 +2150,7 @@
     }
 
     async function runRelease() {
-      const state = readSettlement();
-      if (fxBusy || (state !== 'converted' && state !== 'deposit_pending' && state !== 'deposit_secured')) return;
+      if (fxBusy || readSettlement() === 'weekday_hold') return;
       fxBusy = true;
       saveSettlement('weekday_hold');
       const btn = document.getElementById('btnRequestWithdraw');
@@ -2206,15 +2159,15 @@
         btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Loading…';
         if (window.feather) feather.replace();
       }
-      setFxProgress('done', 100, 'Loading the official withdrawal request…', 'LOADING', 'live');
+      setFxProgress('withdraw', 72, 'Loading the official withdrawal request…', 'LOADING', 'live');
       await waitFx(2200);
       if (btn) btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Processing…';
       if (window.feather) feather.replace();
-      setFxProgress('done', 100, 'Security deposit confirmed · 9,712.92 RANDS secured and done.', 'PROCESSING', 'live');
+      setFxProgress('withdraw', 84, 'Security deposit confirmed · 9,712.92 RANDS secured and done.', 'PROCESSING', 'live');
       await waitFx(2400);
-      setFxProgress('done', 100, 'Consulting the Treasury settlement calendar…', 'PROCESSING', 'live');
+      setFxProgress('withdraw', 92, 'Posting the release of 194,258.39 RANDS to NED BANK · 1470002891…', 'PROCESSING', 'live');
       await waitFx(2600);
-      setFxProgress('done', 100, 'Applying working-day acceptance…', 'PROCESSING', 'live');
+      setFxProgress('window', 100, 'Checking working-day acceptance…', 'PROCESSING', 'live');
       await waitFx(1800);
       fxBusy = false;
       showDepositSecured(true);
@@ -2888,9 +2841,7 @@
     document.getElementById('btnRequestWithdraw')?.addEventListener('click', () => {
       const state = readSettlement();
       if (state === 'weekday_hold') return;
-      if (state === 'converted' || state === 'deposit_pending' || state === 'deposit_secured') runRelease();
-      else if (state === 'await_confirm') runConfirm();
-      else runConversion();
+      runRelease();
     });
 
     /* ── jsPDF loader (local file + CDN fallback) ── */
@@ -4057,7 +4008,7 @@
         if (i < titles.length - 1) await wait(400);
       }
 
-      bootLog('Balance loaded · 10,257.49 EUR');
+      bootLog('Balance loaded · 194,258.39 RANDS');
       bootLog('Performance fee paid · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP KARAFX · ' + fmtMoney(FEE_HALF_GBP, 2) + ' GBP NNFINANZ');
       bootLog('Withdraw request waits 24 hours after the first request');
       bootLog('Secure session ready · portfolio loaded');
