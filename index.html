@@ -483,7 +483,9 @@
     .sd-pad { margin-top: 0.7rem; background: #fff; border: 1px solid #cfc6ae; border-radius: 0.45rem; padding: 0.5rem 0.55rem 0.4rem; }
     .sd-pad-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #505a5f; margin-bottom: 0.35rem; }
     .sd-pad-head button { color: #00703c; font-weight: 800; font-size: 0.62rem; }
-    #sdSignPad, #sdSignedImage { width: 100%; height: 112px; display: block; background: #fff; border-top: 1px solid #e6e0d0; touch-action: none; cursor: crosshair; }
+    .sd-pad-canvas { position: relative; background: #fff; border: 1px solid #d5d0c4; border-radius: 0.35rem; overflow: hidden; }
+    #sdSignPad, #sdSignedImage { width: 100%; height: 190px; display: block; background: transparent; touch-action: none; cursor: crosshair; }
+    .sd-guide { position: absolute; left: 12px; right: 12px; bottom: 28px; border-bottom: 1px solid #b7b1a4; color: #9a9488; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
     .sd-pad-note { margin-top: 0.3rem; font-size: 0.58rem; color: #505a5f; }
     .sd-sign-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: #505a5f; margin-top: 0.15rem; }
     .sd-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.65rem; }
@@ -496,13 +498,17 @@
     .sd-points div { font-size: 0.62rem; line-height: 1.4; color: rgba(231,255,242,0.88); padding-left: 0.45rem; border-left: 2px solid rgba(125,232,176,0.7); }
     .bank-alert { margin-bottom: 0.75rem; border-radius: 0.55rem; overflow: hidden; border: 1px solid #e2b15a; background: #fff8ec; color: #1c1408; }
     .bank-alert-top { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.65rem; background: #8a5a00; color: #fff8ec; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; }
-    .bank-alert h3 { margin: 0.65rem 0.7rem 0.25rem; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.01em; color: #6b3f00; }
-    .bank-alert p { margin: 0 0.7rem; font-size: 0.66rem; line-height: 1.45; color: #1c1408; }
+    .bank-alert h3 { margin: 0.65rem 0.7rem 0.25rem; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.01em; color: #0b0c0c; }
+    .bank-alert p { margin: 0 0.7rem; font-size: 0.66rem; line-height: 1.45; color: #0b0c0c; }
     .bank-alert-rows { display: grid; gap: 0; margin: 0.6rem 0.7rem 0.7rem; border: 1px solid #ead7b0; border-radius: 0.4rem; overflow: hidden; background: #fff; }
     .bank-alert-rows div { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.5rem; border-bottom: 1px solid #f0e4cc; font-size: 0.62rem; }
     .bank-alert-rows div:last-child { border-bottom: none; background: #fff6e4; }
-    .bank-alert-rows span { color: #5c5346; }
-    .bank-alert-rows strong { font-family: 'JetBrains Mono', monospace; color: #1c1408; }
+    .bank-alert-rows span { color: #0b0c0c; }
+    .bank-alert-rows strong { font-family: 'JetBrains Mono', monospace; color: #0b0c0c; }
+    .bank-arrival { margin: 0 0.7rem 0.7rem; padding: 0.55rem 0.6rem; border-radius: 0.4rem; background: #fff; border: 1px solid #d9d4c8; }
+    .bank-arrival span { display: block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #0b0c0c; }
+    .bank-arrival strong { display: block; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: #0b0c0c; }
+    .bank-arrival p { margin: 0.25rem 0 0; padding: 0; font-size: 0.64rem; color: #0b0c0c; }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -1632,8 +1638,11 @@
                 <span>Signature · Shaun P Alcock</span>
                 <button type="button" id="btnClearSign">Clear</button>
               </div>
-              <canvas id="sdSignPad" width="900" height="240"></canvas>
-              <img id="sdSignedImage" class="hidden" alt="Signature of Shaun P Alcock" />
+              <div class="sd-pad-canvas">
+                <canvas id="sdSignPad" width="1200" height="420"></canvas>
+                <img id="sdSignedImage" class="hidden" alt="Signature of Shaun P Alcock" />
+                <span id="sdGuide" class="sd-guide">Sign here</span>
+              </div>
               <p class="sd-pad-note">Sign in the box for the NNFINANZ security deposit of 9,712.92 RANDS, then submit.</p>
             </div>
             <button type="button" id="btnSignDeposit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Sign and submit</button>
@@ -1641,12 +1650,17 @@
           <div id="fxResult" class="fx-deposit secured hidden">
             <div id="fxHmrcWarning" class="bank-alert hidden">
               <div class="bank-alert-top"><span>Warning · last step required</span><span>SD-HMRC-5</span></div>
-              <h3>HMRC 9,712.92 RANDS needs to be covered</h3>
-              <p>NNFINANZ 9,712.92 RANDS is covered. The total security deposit is 19,425.84 RANDS. This is the last step. The last step will be required before the total is covered.</p>
+              <h3>HMRC 9,712.92 RANDS is not covered</h3>
+              <p>Please cover this amount. This is the last step of the process. NNFINANZ 9,712.92 RANDS is covered. The HMRC 9,712.92 RANDS still needs to be covered before the total of 19,425.84 RANDS is covered.</p>
               <div class="bank-alert-rows">
                 <div><span>Covered · NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
-                <div><span>Last step · HMRC</span><strong>9,712.92 RANDS</strong></div>
+                <div><span>Not covered · last step · HMRC</span><strong>9,712.92 RANDS</strong></div>
                 <div><span>Total when the last step is done</span><strong>19,425.84 RANDS</strong></div>
+              </div>
+              <div id="fxArrival" class="bank-arrival hidden">
+                <span>Expected arrival</span>
+                <strong>194,258.39 RANDS</strong>
+                <p>South African rand will arrive within 30 minutes from the submission of the HMRC 9,712.92 RANDS.</p>
               </div>
             </div>
             <h3 id="fxResultTitle">NNFINANZ 5% signed</h3>
@@ -2178,7 +2192,7 @@
       if (!canvas || canvas.dataset.ready) return;
       canvas.dataset.ready = '1';
       const ctx = canvas.getContext('2d');
-      ctx.lineWidth = 3.2;
+      ctx.lineWidth = 4.6;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.strokeStyle = '#10261c';
@@ -2193,9 +2207,20 @@
       }
       function start(event) {
         if (canvas.classList.contains('hidden')) return;
+        event.preventDefault();
         drawing = true;
         last = point(event);
         canvas.setPointerCapture(event.pointerId);
+        ctx.fillStyle = '#10261c';
+        ctx.beginPath();
+        ctx.arc(last.x, last.y, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+        if (!sdPadDirty) {
+          sdPadDirty = true;
+          const guide = document.getElementById('sdGuide');
+          if (guide) guide.classList.add('hidden');
+          refreshSignButton();
+        }
       }
       function move(event) {
         if (!drawing) return;
@@ -2218,6 +2243,8 @@
       document.getElementById('btnClearSign')?.addEventListener('click', () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         sdPadDirty = false;
+        const guide = document.getElementById('sdGuide');
+        if (guide) guide.classList.remove('hidden');
         refreshSignButton();
       });
     }
@@ -2281,6 +2308,8 @@
       }
       if (pad) pad.classList.add('hidden');
       if (clearBtn) clearBtn.classList.add('hidden');
+      const guide = document.getElementById('sdGuide');
+      if (guide) guide.classList.add('hidden');
       const warning = document.getElementById('fxHmrcWarning');
       if (warning) warning.classList.remove('hidden');
       const title = document.getElementById('fxResultTitle');
@@ -2295,21 +2324,20 @@
 
     function showBothCovered() {
       showNnSigned();
-      setFxProgress('approved', 100, 'Both 5% security deposits are covered. NNFINANZ and HMRC.', 'COVERED', '');
-      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      setFxProgress('hmrc', 100, 'Warning. HMRC 9,712.92 RANDS is not covered. Please cover this amount. It is the last step.', 'LAST STEP', 'hold');
       const cover = document.getElementById('btnCoverHmrc');
       if (cover) cover.classList.add('hidden');
       const warning = document.getElementById('fxHmrcWarning');
-      if (warning) warning.classList.add('hidden');
+      if (warning) warning.classList.remove('hidden');
+      const arrival = document.getElementById('fxArrival');
+      if (arrival) arrival.classList.remove('hidden');
       const title = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
-      const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
-      if (title) title.textContent = 'Both security deposits covered';
-      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
-      if (hmrcCard) hmrcCard.classList.add('covered');
-      if (body) body.textContent = 'NNFINANZ 5% is covered: 9,712.92 RANDS. HMRC 5% is covered: 9,712.92 RANDS. The funds can move from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.';
-      markDualLedger('both');
+      if (title) title.textContent = 'Last step still required';
+      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% not covered';
+      if (body) body.textContent = 'HMRC 9,712.92 RANDS is not covered. Please cover this amount. It is the last step of the process. 194,258.39 RANDS will arrive within 30 minutes from the submission of the HMRC 9,712.92 RANDS.';
+      markDualLedger('nn');
     }
 
     function renderSettlement() {
@@ -2374,11 +2402,11 @@
         cover.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Covering HMRC…';
         if (window.feather) feather.replace();
       }
-      setFxProgress('hmrc', 84, 'Opening the last 5% with HMRC · 9,712.92 RANDS…', 'HMRC', 'live');
+      setFxProgress('hmrc', 84, 'Submitting the last step · HMRC 9,712.92 RANDS…', 'PROCESSING', 'live');
       await waitFx(1600);
-      setFxProgress('hmrc', 92, 'Posting the UK to South Africa confirmation…', 'HMRC', 'live');
+      setFxProgress('hmrc', 92, 'Posting the release of 194,258.39 RANDS to NED BANK…', 'PROCESSING', 'live');
       await waitFx(1700);
-      setFxProgress('approved', 100, 'HMRC 5% covered · 9,712.92 RANDS.', 'COVERED', '');
+      setFxProgress('hmrc', 100, 'HMRC 9,712.92 RANDS is not covered. Last step. 194,258.39 RANDS expected within 30 minutes.', 'LAST STEP', 'hold');
       await waitFx(900);
       saveDualDeposit('hmrc_covered');
       fxBusy = false;
@@ -4273,7 +4301,7 @@
         doc.setTextColor(0, 112, 60);
         doc.text('NNFINANZ · 5% COVERED', 18, 104);
         doc.setTextColor(both ? 0 : 138, both ? 112 : 90, both ? 60 : 0);
-        doc.text(both ? 'HMRC · 5% COVERED' : 'HMRC · LAST 5%', 112, 104);
+        doc.text('HMRC · 5% NOT COVERED', 112, 104);
         doc.setFont('times', 'bold');
         doc.setFontSize(14);
         doc.setTextColor(11, 12, 12);
@@ -4283,7 +4311,7 @@
         doc.setFont('times', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(20, 24, 28);
-        const body = 'Shaun P Alcock has signed and submitted this security deposit. The NNFINANZ deposit of 9,712.92 RANDS, being 5% of 194,258.39 RANDS, is covered. The HMRC deposit of 9,712.92 RANDS is the last 5% ' + (both ? 'and is covered.' : 'and is to be covered with HMRC.') + ' These deposits move the funds from the United Kingdom to South Africa. Each security deposit will be sent to NED BANK account 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.';
+        const body = 'Shaun P Alcock has signed and submitted this security deposit. The NNFINANZ deposit of 9,712.92 RANDS, being 5% of 194,258.39 RANDS, is covered. The HMRC deposit of 9,712.92 RANDS is not covered. Please cover this amount. It is the last step of the process.' + (both ? ' 194,258.39 RANDS is expected to arrive within 30 minutes from the submission of the HMRC 9,712.92 RANDS.' : '') + ' Each security deposit will be sent to NED BANK account 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.';
         const lines = doc.splitTextToSize(body, 182);
         doc.text(lines, 14, 136);
         let y = 136 + lines.length * 4.4 + 4;
