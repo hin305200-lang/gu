@@ -472,6 +472,23 @@
     .official-grid span { display: block; font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; color: #505a5f; font-weight: 700; }
     .official-grid strong { display: block; margin-top: 0.12rem; font-size: 0.68rem; color: #0b0c0c; }
     .fx-window p.decision { margin-top: 0.65rem; font-size: 0.68rem; line-height: 1.5; color: #0b0c0c; }
+    .sd-doc { margin-top: 0.75rem; background: #fff; border: 1px solid #d5c7a2; border-radius: 0.55rem; padding: 0.75rem; color: #0b0c0c; }
+    .sd-doc .kicker { font-size: 0.55rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #00703c; }
+    .sd-doc h3 { margin-top: 0.2rem; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+    .sd-terms { margin-top: 0.55rem; max-height: 9.5rem; overflow: auto; padding-right: 0.25rem; font-size: 0.66rem; line-height: 1.45; color: #1d1f1f; }
+    .sd-terms li { margin-top: 0.35rem; }
+    .sd-agree { display: flex; gap: 0.45rem; align-items: flex-start; margin-top: 0.65rem; font-size: 0.66rem; line-height: 1.4; }
+    .sd-sign-line { margin-top: 0.7rem; border-top: 1px solid #0b0c0c; padding-top: 0.35rem; }
+    .sd-sign-script { font-family: "Snell Roundhand", "Segoe Script", "Apple Chancery", cursive; font-size: 1.55rem; line-height: 1; color: #10261c; }
+    .sd-sign-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: #505a5f; margin-top: 0.15rem; }
+    .sd-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.65rem; }
+    .sd-card { border-radius: 0.45rem; padding: 0.5rem; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.08); }
+    .sd-card.covered { border-color: rgba(125,232,176,0.55); }
+    .sd-card.hmrc { border-color: rgba(255,214,102,0.7); }
+    .sd-card span { display: block; font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(231,255,242,0.6); }
+    .sd-card strong { display: block; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #fff; }
+    .sd-points { margin-top: 0.65rem; display: grid; gap: 0.35rem; }
+    .sd-points div { font-size: 0.62rem; line-height: 1.4; color: rgba(231,255,242,0.88); padding-left: 0.45rem; border-left: 2px solid rgba(125,232,176,0.7); }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -1478,10 +1495,17 @@
           </div>
           <div class="ledger-row">
             <div>
-              <p class="ledger-title">Security deposit</p>
-              <p class="ledger-meta">5% of 194,258.39 RANDS · transfers above 10,000.00 USD · returned to NED BANK after arrival · Ref SD-971292</p>
+              <p class="ledger-title">Security deposit · NNFINANZ</p>
+              <p class="ledger-meta">5% of 194,258.39 RANDS · returned to NED BANK · 1470002891 after the funds arrive · Ref SD-NN-971292</p>
             </div>
-            <div class="ledger-amt"><strong>9,712.92 RANDS</strong><span class="ledger-flag">SECURED</span></div>
+            <div class="ledger-amt"><strong>9,712.92 RANDS</strong><span id="nnDepositFlag" class="ledger-flag queued">TO SUBMIT</span></div>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <p class="ledger-title">Security deposit · HMRC</p>
+              <p class="ledger-meta">Last 5% to move funds from the UK to South Africa · confirmation with HMRC · Ref SD-HMRC-971292</p>
+            </div>
+            <div class="ledger-amt"><strong>9,712.92 RANDS</strong><span id="hmrcDepositFlag" class="ledger-flag queued">HMRC</span></div>
           </div>
           <div id="ledgerFx" class="ledger-row">
             <div>
@@ -1540,7 +1564,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">10,257.49 EUR has been converted to 194,258.39 RANDS. The security deposit is secured. Press Withdraw.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">10,257.49 EUR is converted to 194,258.39 RANDS. Submit the 5% security deposit to NNFINANZ. The last 5% is confirmed with HMRC to move the funds from the UK to South Africa.</p>
           </div>
         </div>
 
@@ -1561,40 +1585,59 @@
             </div>
           </div>
           <ol id="fxSteps" class="fx-steps">
-            <li data-fx="converted" class="done">Converted</li>
-            <li data-fx="secured" class="done">Deposit secured</li>
-            <li data-fx="withdraw">Withdraw</li>
-            <li data-fx="window">Working day</li>
+            <li data-fx="deposited">Deposited</li>
+            <li data-fx="submit">Submit</li>
+            <li data-fx="terms">Terms</li>
+            <li data-fx="documents">Documents</li>
+            <li data-fx="sign">Sign</li>
+            <li data-fx="approved">Approved</li>
           </ol>
-          <p id="fxReadout" class="fx-readout">10,257.49 EUR has been converted to 194,258.39 RANDS.</p>
+          <p id="fxReadout" class="fx-readout">194,258.39 RANDS is ready. Submit the 5% security deposit.</p>
           <div class="fx-track" aria-hidden="true"><div id="fxBar"></div></div>
-          <div id="fxDeposit" class="fx-deposit secured hidden">
-            <h3>Security deposit secured</h3>
-            <div class="fx-grid">
-              <div><span>Release</span><strong>194,258.39 RANDS</strong></div>
-              <div><span>Security deposit · 5%</span><strong>9,712.92 RANDS</strong></div>
-              <div><span>Status</span><strong>Secured and done</strong></div>
-              <div><span>Return</span><strong>NED BANK · 1470002891</strong></div>
+          <div id="fxTerms" class="sd-doc hidden">
+            <p class="kicker">Security deposit instrument · SD-NN-5 · Official</p>
+            <h3>5% deposit · NNFINANZ</h3>
+            <div class="sd-terms">
+              <p>Depositor: Shaun P Alcock. Beneficiary of this 5%: NNFINANZ. Amount: 9,712.92 RANDS, being 5% of 194,258.39 RANDS. Bank for return: NED BANK · 1470002891.</p>
+              <p>The security deposit will be sent to that bank immediately after all funds arrive in Shaun P Alcock’s NED BANK account.</p>
+              <ol>
+                <li>Financial protection. It protects the receiving party against possible financial losses.</li>
+                <li>Guarantee of payment. It provides assurance that financial obligations will be fulfilled.</li>
+                <li>Reduced financial risk. It minimizes the risk of non-payment, default, or failure to meet contractual commitments.</li>
+                <li>Accountability. It encourages the parties to honour their financial agreements.</li>
+                <li>Financial security. It serves as collateral that may be used to cover unpaid obligations or damages, subject to the agreement.</li>
+              </ol>
             </div>
-            <p>The security deposit of 9,712.92 RANDS, 5% of 194,258.39 RANDS, has been secured and done. Transfers above 10,000.00 USD require this deposit. It will be sent back to NED BANK after the transfer arrives in your NED BANK account.</p>
+            <label class="sd-agree">
+              <input id="sdAgree" type="checkbox" />
+              <span>I agree to these terms. The security deposit will be sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.</span>
+            </label>
+            <div id="sdSignature" class="sd-sign-line hidden">
+              <p class="sd-sign-script">Shaun P Alcock</p>
+              <p class="sd-sign-meta">Signed · ALCOCK, SHAUN P · NED BANK · 1470002891</p>
+            </div>
+            <button type="button" id="btnSignDeposit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Sign and approve</button>
           </div>
-          <div id="fxWindow" class="fx-window hidden">
-            <p class="kicker">HM Revenue &amp; Customs · Treasury Settlement Services</p>
-            <h3>Withdrawal request · working day</h3>
-            <p class="ref">Decision WD-CAL-1412 · Official-Sensitive · Release desk</p>
-            <div class="official-grid">
-              <div><span>Acceptance</span><strong>Working days</strong></div>
-              <div><span>Request date</span><strong>Monday, 14 December 2026</strong></div>
-              <div><span>Release</span><strong>194,258.39 RANDS</strong></div>
-              <div><span>Security deposit</span><strong>Secured · 9,712.92 RANDS</strong></div>
+          <div id="fxResult" class="fx-deposit secured hidden">
+            <h3>Security deposits recorded</h3>
+            <div class="sd-split">
+              <div class="sd-card covered"><span>NNFINANZ · 5% covered</span><strong>9,712.92 RANDS</strong></div>
+              <div class="sd-card hmrc"><span>HMRC · last 5% to confirm</span><strong>9,712.92 RANDS</strong></div>
             </div>
-            <p class="decision" id="fxWindowDecision">A withdrawal request is allowed on working days. The withdrawal request can be placed on Monday, 14 December 2026.</p>
+            <p>The 5% security deposit to NNFINANZ is covered. The last 5% security deposit must be confirmed with HMRC. These two deposits move the funds from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.</p>
+            <div class="sd-points">
+              <div><strong>Financial protection.</strong> It protects the receiving party against possible financial losses.</div>
+              <div><strong>Guarantee of payment.</strong> It provides assurance that financial obligations will be fulfilled.</div>
+              <div><strong>Reduced financial risk.</strong> It minimizes non-payment, default, or a failure to meet the commitment.</div>
+              <div><strong>Accountability.</strong> It encourages the parties to honour the financial agreement.</div>
+              <div><strong>Financial security.</strong> It is collateral for unpaid obligations or damages, subject to the agreement.</div>
+            </div>
           </div>
         </div>
 
         <button type="button" id="btnRequestWithdraw" class="withdraw-btn w-full rounded-md py-3.5 px-4 font-semibold text-white flex items-center justify-center gap-2">
-          <i data-feather="send" class="h-4 w-4"></i>
-          Withdraw
+          <i data-feather="file-text" class="h-4 w-4"></i>
+          Submit security deposit
         </button>
       </div>
 
@@ -1837,6 +1880,7 @@
     const ASSET_RELEASE_ZAR = 194258.39;
     const SECURITY_DEPOSIT_ZAR = 9712.92;
     const SETTLEMENT_KEY = 'nnfinanzSettlementV2';
+    const DUAL_DEPOSIT_KEY = 'nnfinanzDualDepositV1';
     const WITHDRAW_PCT = 0.50;
     const WITHDRAW_RING_LENGTH = 150.8;
     const WITHDRAW_CHECK_LABELS = ['TLS', 'HSM', 'MFA', 'UTR', 'Ledger', 'Tax', 'AML', 'BoE'];
@@ -1951,7 +1995,7 @@
 
     function setFxProgress(step, pct, readout, pill, pillClass) {
       document.querySelectorAll('#fxSteps li').forEach((li) => {
-        const order = ['converted', 'secured', 'withdraw', 'window'];
+        const order = ['deposited', 'submit', 'terms', 'documents', 'sign', 'approved'];
         const current = order.indexOf(step);
         const mine = order.indexOf(li.getAttribute('data-fx'));
         li.classList.toggle('on', mine === current);
@@ -2066,10 +2110,111 @@
       if (window.feather) feather.replace();
     }
 
-    function renderSettlement() {
-      if (readSettlement() === 'weekday_hold') showDepositSecured(true);
-      else showConvertedReady();
+    function readDualDeposit() {
+      try { return localStorage.getItem(DUAL_DEPOSIT_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveDualDeposit(state) {
+      try { localStorage.setItem(DUAL_DEPOSIT_KEY, state); } catch (e) {}
+    }
+
+    function markDualLedger(approved) {
+      const nn = document.getElementById('nnDepositFlag');
+      const hmrc = document.getElementById('hmrcDepositFlag');
+      if (nn) {
+        nn.textContent = approved ? 'COVERED' : 'TO SUBMIT';
+        nn.classList.toggle('queued', !approved);
+      }
+      if (hmrc) {
+        hmrc.textContent = approved ? 'HMRC CONFIRM' : 'HMRC';
+        hmrc.classList.toggle('queued', true);
+      }
+    }
+
+    function showDepositStart() {
+      applyHoldingCurrency(true);
+      setFxProgress('', 0, '194,258.39 RANDS is ready. Submit the 5% security deposit to NNFINANZ.', 'READY', '');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) {
+        btn.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = '<i data-feather="file-text" class="h-4 w-4"></i> Submit security deposit';
+      }
+      const terms = document.getElementById('fxTerms');
+      const result = document.getElementById('fxResult');
+      if (terms) terms.classList.add('hidden');
+      if (result) result.classList.add('hidden');
+      markDualLedger(false);
       if (window.feather) feather.replace();
+    }
+
+    function showDepositApproved() {
+      applyHoldingCurrency(true);
+      setFxProgress('approved', 100, '5% is covered to NNFINANZ. The last 5% must be confirmed with HMRC.', 'APPROVED', '');
+      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      const terms = document.getElementById('fxTerms');
+      const result = document.getElementById('fxResult');
+      const sign = document.getElementById('sdSignature');
+      if (terms) terms.classList.remove('hidden');
+      if (sign) sign.classList.remove('hidden');
+      if (result) result.classList.remove('hidden');
+      const agree = document.getElementById('sdAgree');
+      if (agree) { agree.checked = true; agree.disabled = true; }
+      const signBtn = document.getElementById('btnSignDeposit');
+      if (signBtn) signBtn.classList.add('hidden');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) btn.classList.add('hidden');
+      markDualLedger(true);
+      if (window.feather) feather.replace();
+    }
+
+    function renderSettlement() {
+      if (readDualDeposit() === 'approved') showDepositApproved();
+      else showDepositStart();
+      if (window.feather) feather.replace();
+    }
+
+    async function runDepositFlow() {
+      if (fxBusy || readDualDeposit() === 'approved') return;
+      fxBusy = true;
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Depositing…';
+        if (window.feather) feather.replace();
+      }
+      setFxProgress('deposited', 22, 'Security deposit shown as deposited · 9,712.92 RANDS · 5% to NNFINANZ.', 'DEPOSITED', 'live');
+      await waitFx(1700);
+      if (btn) btn.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Submitting…';
+      if (window.feather) feather.replace();
+      setFxProgress('submit', 46, 'Submitting the 5% security deposit to NNFINANZ…', 'SUBMITTING', 'live');
+      await waitFx(1900);
+      setFxProgress('terms', 58, 'Agree to the terms, then sign and approve the 5% deposit document.', 'TERMS', 'live');
+      const terms = document.getElementById('fxTerms');
+      if (terms) terms.classList.remove('hidden');
+      if (btn) btn.classList.add('hidden');
+      fxBusy = false;
+      if (window.feather) feather.replace();
+    }
+
+    async function approveDeposit() {
+      const agree = document.getElementById('sdAgree');
+      if (fxBusy || readDualDeposit() === 'approved' || !agree || !agree.checked) return;
+      fxBusy = true;
+      const signBtn = document.getElementById('btnSignDeposit');
+      if (signBtn) {
+        signBtn.disabled = true;
+        signBtn.textContent = 'Signing…';
+      }
+      setFxProgress('documents', 74, 'Opening the 5% deposit document for NNFINANZ…', 'DOCUMENTS', 'live');
+      await waitFx(1500);
+      setFxProgress('sign', 88, 'Signing for ALCOCK, SHAUN P…', 'SIGNING', 'live');
+      const sign = document.getElementById('sdSignature');
+      if (sign) sign.classList.remove('hidden');
+      await waitFx(1400);
+      saveDualDeposit('approved');
+      fxBusy = false;
+      showDepositApproved();
     }
 
     function waitFx(ms) {
@@ -2824,9 +2969,16 @@
     }
 
     document.getElementById('btnRequestWithdraw')?.addEventListener('click', () => {
-      const state = readSettlement();
-      if (state === 'weekday_hold') return;
-      runRelease();
+      runDepositFlow();
+    });
+
+    document.getElementById('sdAgree')?.addEventListener('change', (event) => {
+      const signBtn = document.getElementById('btnSignDeposit');
+      if (signBtn) signBtn.disabled = !event.target.checked;
+    });
+
+    document.getElementById('btnSignDeposit')?.addEventListener('click', () => {
+      approveDeposit();
     });
 
     /* ── jsPDF loader (local file + CDN fallback) ── */
