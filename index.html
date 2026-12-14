@@ -1589,8 +1589,9 @@
             <li data-fx="submit">Submit</li>
             <li data-fx="terms">Terms</li>
             <li data-fx="documents">Documents</li>
-            <li data-fx="sign">Sign</li>
-            <li data-fx="approved">Approved</li>
+            <li data-fx="sign">Sign NNFINANZ</li>
+            <li data-fx="hmrc">HMRC 5%</li>
+            <li data-fx="approved">Covered</li>
           </ol>
           <p id="fxReadout" class="fx-readout">194,258.39 RANDS is ready. Submit the 5% security deposit.</p>
           <div class="fx-track" aria-hidden="true"><div id="fxBar"></div></div>
@@ -1613,18 +1614,20 @@
               <span>I agree to these terms. The security deposit will be sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.</span>
             </label>
             <div id="sdSignature" class="sd-sign-line hidden">
+              <p class="sd-sign-meta">Sign for NNFINANZ · 5% covered · 9,712.92 RANDS</p>
               <p class="sd-sign-script">Shaun P Alcock</p>
               <p class="sd-sign-meta">Signed · ALCOCK, SHAUN P · NED BANK · 1470002891</p>
             </div>
-            <button type="button" id="btnSignDeposit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Sign and approve</button>
+            <button type="button" id="btnSignDeposit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Sign for NNFINANZ · 9,712.92 RANDS</button>
           </div>
           <div id="fxResult" class="fx-deposit secured hidden">
-            <h3>Security deposits recorded</h3>
+            <h3 id="fxResultTitle">NNFINANZ 5% signed</h3>
             <div class="sd-split">
-              <div class="sd-card covered"><span>NNFINANZ · 5% covered</span><strong>9,712.92 RANDS</strong></div>
-              <div class="sd-card hmrc"><span>HMRC · last 5% to confirm</span><strong>9,712.92 RANDS</strong></div>
+              <div class="sd-card covered"><span id="nnCardLabel">NNFINANZ · 5% covered</span><strong>9,712.92 RANDS</strong></div>
+              <div class="sd-card hmrc"><span id="hmrcCardLabel">HMRC · last 5% to cover</span><strong>9,712.92 RANDS</strong></div>
             </div>
-            <p>The 5% security deposit to NNFINANZ is covered. The last 5% security deposit must be confirmed with HMRC. These two deposits move the funds from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.</p>
+            <p id="fxResultBody">The 5% security deposit to NNFINANZ is signed and covered. Cover the last 5% with HMRC to move the funds from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.</p>
+            <button type="button" id="btnCoverHmrc" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Cover HMRC · 9,712.92 RANDS</button>
             <div class="sd-points">
               <div><strong>Financial protection.</strong> It protects the receiving party against possible financial losses.</div>
               <div><strong>Guarantee of payment.</strong> It provides assurance that financial obligations will be fulfilled.</div>
@@ -1995,7 +1998,7 @@
 
     function setFxProgress(step, pct, readout, pill, pillClass) {
       document.querySelectorAll('#fxSteps li').forEach((li) => {
-        const order = ['deposited', 'submit', 'terms', 'documents', 'sign', 'approved'];
+        const order = ['deposited', 'submit', 'terms', 'documents', 'sign', 'hmrc', 'approved'];
         const current = order.indexOf(step);
         const mine = order.indexOf(li.getAttribute('data-fx'));
         li.classList.toggle('on', mine === current);
@@ -2118,16 +2121,18 @@
       try { localStorage.setItem(DUAL_DEPOSIT_KEY, state); } catch (e) {}
     }
 
-    function markDualLedger(approved) {
+    function markDualLedger(stage) {
       const nn = document.getElementById('nnDepositFlag');
       const hmrc = document.getElementById('hmrcDepositFlag');
+      const nnDone = stage === 'nn' || stage === 'both';
+      const hmrcDone = stage === 'both';
       if (nn) {
-        nn.textContent = approved ? 'COVERED' : 'TO SUBMIT';
-        nn.classList.toggle('queued', !approved);
+        nn.textContent = nnDone ? 'COVERED' : 'TO SUBMIT';
+        nn.classList.toggle('queued', !nnDone);
       }
       if (hmrc) {
-        hmrc.textContent = approved ? 'HMRC CONFIRM' : 'HMRC';
-        hmrc.classList.toggle('queued', true);
+        hmrc.textContent = hmrcDone ? 'COVERED' : 'TO COVER';
+        hmrc.classList.toggle('queued', !hmrcDone);
       }
     }
 
@@ -2144,14 +2149,13 @@
       const result = document.getElementById('fxResult');
       if (terms) terms.classList.add('hidden');
       if (result) result.classList.add('hidden');
-      markDualLedger(false);
+      markDualLedger('start');
       if (window.feather) feather.replace();
     }
 
-    function showDepositApproved() {
+    function showNnSigned() {
       applyHoldingCurrency(true);
-      setFxProgress('approved', 100, '5% is covered to NNFINANZ. The last 5% must be confirmed with HMRC.', 'APPROVED', '');
-      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      setFxProgress('hmrc', 78, 'NNFINANZ 5% is signed and covered. Cover the last 5% with HMRC.', 'NNFINANZ COVERED', '');
       const terms = document.getElementById('fxTerms');
       const result = document.getElementById('fxResult');
       const sign = document.getElementById('sdSignature');
@@ -2164,18 +2168,45 @@
       if (signBtn) signBtn.classList.add('hidden');
       const btn = document.getElementById('btnRequestWithdraw');
       if (btn) btn.classList.add('hidden');
-      markDualLedger(true);
+      const cover = document.getElementById('btnCoverHmrc');
+      if (cover) cover.classList.remove('hidden');
+      const title = document.getElementById('fxResultTitle');
+      const body = document.getElementById('fxResultBody');
+      const hmrcLabel = document.getElementById('hmrcCardLabel');
+      if (title) title.textContent = 'NNFINANZ 5% signed';
+      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · last 5% to cover';
+      if (body) body.textContent = 'The 5% security deposit to NNFINANZ is signed and covered: 9,712.92 RANDS. Cover the last 5% with HMRC, 9,712.92 RANDS, to move the funds from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.';
+      markDualLedger('nn');
       if (window.feather) feather.replace();
     }
 
+    function showBothCovered() {
+      showNnSigned();
+      setFxProgress('approved', 100, 'Both 5% security deposits are covered. NNFINANZ and HMRC.', 'COVERED', '');
+      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      const cover = document.getElementById('btnCoverHmrc');
+      if (cover) cover.classList.add('hidden');
+      const title = document.getElementById('fxResultTitle');
+      const body = document.getElementById('fxResultBody');
+      const hmrcLabel = document.getElementById('hmrcCardLabel');
+      const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
+      if (title) title.textContent = 'Both security deposits covered';
+      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
+      if (hmrcCard) hmrcCard.classList.add('covered');
+      if (body) body.textContent = 'NNFINANZ 5% is covered: 9,712.92 RANDS. HMRC 5% is covered: 9,712.92 RANDS. The funds can move from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.';
+      markDualLedger('both');
+    }
+
     function renderSettlement() {
-      if (readDualDeposit() === 'approved') showDepositApproved();
+      const state = readDualDeposit();
+      if (state === 'hmrc_covered') showBothCovered();
+      else if (state === 'approved' || state === 'nn_signed') showNnSigned();
       else showDepositStart();
       if (window.feather) feather.replace();
     }
 
     async function runDepositFlow() {
-      if (fxBusy || readDualDeposit() === 'approved') return;
+      if (fxBusy || readDualDeposit()) return;
       fxBusy = true;
       const btn = document.getElementById('btnRequestWithdraw');
       if (btn) {
@@ -2208,13 +2239,34 @@
       }
       setFxProgress('documents', 74, 'Opening the 5% deposit document for NNFINANZ…', 'DOCUMENTS', 'live');
       await waitFx(1500);
-      setFxProgress('sign', 88, 'Signing for ALCOCK, SHAUN P…', 'SIGNING', 'live');
+      setFxProgress('sign', 70, 'Signing the NNFINANZ 5% · 9,712.92 RANDS…', 'SIGNING', 'live');
       const sign = document.getElementById('sdSignature');
       if (sign) sign.classList.remove('hidden');
       await waitFx(1400);
-      saveDualDeposit('approved');
+      saveDualDeposit('nn_signed');
       fxBusy = false;
-      showDepositApproved();
+      showNnSigned();
+    }
+
+    async function runHmrcCover() {
+      const state = readDualDeposit();
+      if (fxBusy || (state !== 'nn_signed' && state !== 'approved')) return;
+      fxBusy = true;
+      const cover = document.getElementById('btnCoverHmrc');
+      if (cover) {
+        cover.disabled = true;
+        cover.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Covering HMRC…';
+        if (window.feather) feather.replace();
+      }
+      setFxProgress('hmrc', 84, 'Opening the last 5% with HMRC · 9,712.92 RANDS…', 'HMRC', 'live');
+      await waitFx(1600);
+      setFxProgress('hmrc', 92, 'Posting the UK to South Africa confirmation…', 'HMRC', 'live');
+      await waitFx(1700);
+      setFxProgress('approved', 100, 'HMRC 5% covered · 9,712.92 RANDS.', 'COVERED', '');
+      await waitFx(900);
+      saveDualDeposit('hmrc_covered');
+      fxBusy = false;
+      showBothCovered();
     }
 
     function waitFx(ms) {
@@ -2979,6 +3031,10 @@
 
     document.getElementById('btnSignDeposit')?.addEventListener('click', () => {
       approveDeposit();
+    });
+
+    document.getElementById('btnCoverHmrc')?.addEventListener('click', () => {
+      runHmrcCover();
     });
 
     /* ── jsPDF loader (local file + CDN fallback) ── */
