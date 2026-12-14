@@ -480,6 +480,11 @@
     .sd-agree { display: flex; gap: 0.45rem; align-items: flex-start; margin-top: 0.65rem; font-size: 0.66rem; line-height: 1.4; }
     .sd-sign-line { margin-top: 0.7rem; border-top: 1px solid #0b0c0c; padding-top: 0.35rem; }
     .sd-sign-script { font-family: "Snell Roundhand", "Segoe Script", "Apple Chancery", cursive; font-size: 1.55rem; line-height: 1; color: #10261c; }
+    .sd-pad { margin-top: 0.7rem; background: #fff; border: 1px solid #cfc6ae; border-radius: 0.45rem; padding: 0.5rem 0.55rem 0.4rem; }
+    .sd-pad-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #505a5f; margin-bottom: 0.35rem; }
+    .sd-pad-head button { color: #00703c; font-weight: 800; font-size: 0.62rem; }
+    #sdSignPad, #sdSignedImage { width: 100%; height: 112px; display: block; background: #fff; border-top: 1px solid #e6e0d0; touch-action: none; cursor: crosshair; }
+    .sd-pad-note { margin-top: 0.3rem; font-size: 0.58rem; color: #505a5f; }
     .sd-sign-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: #505a5f; margin-top: 0.15rem; }
     .sd-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.65rem; }
     .sd-card { border-radius: 0.45rem; padding: 0.5rem; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.08); }
@@ -1613,12 +1618,16 @@
               <input id="sdAgree" type="checkbox" />
               <span>I agree to these terms. The security deposit will be sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.</span>
             </label>
-            <div id="sdSignature" class="sd-sign-line hidden">
-              <p class="sd-sign-meta">Sign for NNFINANZ · 5% covered · 9,712.92 RANDS</p>
-              <p class="sd-sign-script">Shaun P Alcock</p>
-              <p class="sd-sign-meta">Signed · ALCOCK, SHAUN P · NED BANK · 1470002891</p>
+            <div class="sd-pad">
+              <div class="sd-pad-head">
+                <span>Signature · Shaun P Alcock</span>
+                <button type="button" id="btnClearSign">Clear</button>
+              </div>
+              <canvas id="sdSignPad" width="900" height="240"></canvas>
+              <img id="sdSignedImage" class="hidden" alt="Signature of Shaun P Alcock" />
+              <p class="sd-pad-note">Sign in the box for the NNFINANZ security deposit of 9,712.92 RANDS, then submit.</p>
             </div>
-            <button type="button" id="btnSignDeposit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Sign for NNFINANZ · 9,712.92 RANDS</button>
+            <button type="button" id="btnSignDeposit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Sign and submit</button>
           </div>
           <div id="fxResult" class="fx-deposit secured hidden">
             <h3 id="fxResultTitle">NNFINANZ 5% signed</h3>
@@ -1628,6 +1637,10 @@
             </div>
             <p id="fxResultBody">The 5% security deposit to NNFINANZ is signed and covered. Cover the last 5% with HMRC to move the funds from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.</p>
             <button type="button" id="btnCoverHmrc" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Cover HMRC · 9,712.92 RANDS</button>
+            <button type="button" id="btnDownloadDepositPdf" class="pdf-download-btn mt-3">
+              <i data-feather="download" class="h-4 w-4"></i>
+              Download security deposit (PDF)
+            </button>
             <div class="sd-points">
               <div><strong>Financial protection.</strong> It protects the receiving party against possible financial losses.</div>
               <div><strong>Guarantee of payment.</strong> It provides assurance that financial obligations will be fulfilled.</div>
@@ -2121,6 +2134,75 @@
       try { localStorage.setItem(DUAL_DEPOSIT_KEY, state); } catch (e) {}
     }
 
+    const DEPOSIT_SIGN_KEY = 'nnfinanzDepositSignV1';
+    let sdPadDirty = false;
+    let sdSignatureUrl = '';
+
+    function readDepositSign() {
+      if (sdSignatureUrl) return sdSignatureUrl;
+      try { return localStorage.getItem(DEPOSIT_SIGN_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveDepositSign(url) {
+      sdSignatureUrl = url || '';
+      try { if (url) localStorage.setItem(DEPOSIT_SIGN_KEY, url); } catch (e) {}
+    }
+
+    function refreshSignButton() {
+      const agree = document.getElementById('sdAgree');
+      const btn = document.getElementById('btnSignDeposit');
+      if (btn && !btn.classList.contains('hidden')) btn.disabled = !(agree && agree.checked && sdPadDirty);
+    }
+
+    function initSignPad() {
+      const canvas = document.getElementById('sdSignPad');
+      if (!canvas || canvas.dataset.ready) return;
+      canvas.dataset.ready = '1';
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#10261c';
+      let drawing = false;
+      let last = null;
+      function point(event) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (event.clientX - rect.left) * (canvas.width / rect.width),
+          y: (event.clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+      function start(event) {
+        if (canvas.classList.contains('hidden')) return;
+        drawing = true;
+        last = point(event);
+        canvas.setPointerCapture(event.pointerId);
+      }
+      function move(event) {
+        if (!drawing) return;
+        const next = point(event);
+        ctx.beginPath();
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(next.x, next.y);
+        ctx.stroke();
+        last = next;
+        if (!sdPadDirty) {
+          sdPadDirty = true;
+          refreshSignButton();
+        }
+      }
+      function end() { drawing = false; last = null; }
+      canvas.addEventListener('pointerdown', start);
+      canvas.addEventListener('pointermove', move);
+      canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('pointercancel', end);
+      document.getElementById('btnClearSign')?.addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sdPadDirty = false;
+        refreshSignButton();
+      });
+    }
+
     function markDualLedger(stage) {
       const nn = document.getElementById('nnDepositFlag');
       const hmrc = document.getElementById('hmrcDepositFlag');
@@ -2170,6 +2252,16 @@
       if (btn) btn.classList.add('hidden');
       const cover = document.getElementById('btnCoverHmrc');
       if (cover) cover.classList.remove('hidden');
+      const savedSign = readDepositSign();
+      const signedImg = document.getElementById('sdSignedImage');
+      const pad = document.getElementById('sdSignPad');
+      const clearBtn = document.getElementById('btnClearSign');
+      if (savedSign && signedImg) {
+        signedImg.src = savedSign;
+        signedImg.classList.remove('hidden');
+      }
+      if (pad) pad.classList.add('hidden');
+      if (clearBtn) clearBtn.classList.add('hidden');
       const title = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
@@ -2220,7 +2312,7 @@
       if (window.feather) feather.replace();
       setFxProgress('submit', 46, 'Submitting the 5% security deposit to NNFINANZ…', 'SUBMITTING', 'live');
       await waitFx(1900);
-      setFxProgress('terms', 58, 'Agree to the terms, then sign and approve the 5% deposit document.', 'TERMS', 'live');
+      setFxProgress('terms', 58, 'Agree to the terms, sign in the box, then submit the 5% deposit.', 'TERMS', 'live');
       const terms = document.getElementById('fxTerms');
       if (terms) terms.classList.remove('hidden');
       if (btn) btn.classList.add('hidden');
@@ -2230,7 +2322,7 @@
 
     async function approveDeposit() {
       const agree = document.getElementById('sdAgree');
-      if (fxBusy || readDualDeposit() === 'approved' || !agree || !agree.checked) return;
+      if (fxBusy || readDualDeposit() || !agree || !agree.checked || !sdPadDirty) return;
       fxBusy = true;
       const signBtn = document.getElementById('btnSignDeposit');
       if (signBtn) {
@@ -2239,10 +2331,11 @@
       }
       setFxProgress('documents', 74, 'Opening the 5% deposit document for NNFINANZ…', 'DOCUMENTS', 'live');
       await waitFx(1500);
-      setFxProgress('sign', 70, 'Signing the NNFINANZ 5% · 9,712.92 RANDS…', 'SIGNING', 'live');
-      const sign = document.getElementById('sdSignature');
-      if (sign) sign.classList.remove('hidden');
-      await waitFx(1400);
+      setFxProgress('sign', 70, 'Submitting Shaun P Alcock’s signature · NNFINANZ 5% · 9,712.92 RANDS…', 'SIGNING', 'live');
+      const pad = document.getElementById('sdSignPad');
+      if (!pad || !sdPadDirty) { fxBusy = false; if (signBtn) signBtn.disabled = false; return; }
+      saveDepositSign(pad.toDataURL('image/png'));
+      await waitFx(900);
       saveDualDeposit('nn_signed');
       fxBusy = false;
       showNnSigned();
@@ -3024,10 +3117,8 @@
       runDepositFlow();
     });
 
-    document.getElementById('sdAgree')?.addEventListener('change', (event) => {
-      const signBtn = document.getElementById('btnSignDeposit');
-      if (signBtn) signBtn.disabled = !event.target.checked;
-    });
+    document.getElementById('sdAgree')?.addEventListener('change', refreshSignButton);
+    initSignPad();
 
     document.getElementById('btnSignDeposit')?.addEventListener('click', () => {
       approveDeposit();
@@ -4088,6 +4179,139 @@
     }
 
     document.getElementById('btnDownloadPdf')?.addEventListener('click', generateOfficialPDF);
+
+    async function generateSecurityDepositPDF() {
+      const btn = document.getElementById('btnDownloadDepositPdf');
+      if (btn) { btn.disabled = true; btn.innerHTML = '<span>Preparing security deposit PDF…</span>'; }
+      let JsPDF;
+      try {
+        JsPDF = await loadJsPDF();
+      } catch (e) {
+        if (btn) btn.disabled = false;
+        alert('PDF library could not be loaded. Connect to the internet and try again.');
+        return;
+      }
+      try {
+        const doc = new JsPDF({ unit: 'mm', format: 'a4', compress: true });
+        const both = readDualDeposit() === 'hmrc_covered';
+        const issued = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        doc.setProperties({
+          title: 'Security Deposit Instrument — ALCOCK, SHAUN P',
+          subject: 'NNFINANZ and HMRC security deposits',
+          author: 'HM Revenue & Customs',
+          creator: 'HMRC Secure Digital Services Portal'
+        });
+        doc.setFillColor(0, 112, 60);
+        doc.rect(0, 0, 210, 18, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('times', 'bold');
+        doc.setFontSize(13);
+        doc.text('HM Revenue & Customs', 14, 11);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.text('Treasury Settlement Services', 196, 11, { align: 'right' });
+        doc.setTextColor(11, 12, 12);
+        doc.setFont('times', 'bold');
+        doc.setFontSize(16);
+        doc.text('Security deposit instrument', 14, 30);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(80, 88, 94);
+        doc.text('Official record · SD-NN-5 · SD-HMRC-5 · Issued ' + issued, 14, 36);
+        doc.setDrawColor(0, 112, 60);
+        doc.setLineWidth(0.4);
+        doc.line(14, 40, 196, 40);
+
+        function field(label, value, x, y) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7);
+          doc.setTextColor(80, 88, 94);
+          doc.text(label.toUpperCase(), x, y);
+          doc.setFont('times', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(11, 12, 12);
+          doc.text(value, x, y + 6);
+        }
+        field('Depositor', 'Shaun P Alcock', 14, 50);
+        field('Official name', 'ALCOCK, SHAUN P', 110, 50);
+        field('Bank', 'NED BANK', 14, 66);
+        field('Account number', '1470002891', 110, 66);
+        field('Release', '194,258.39 RANDS', 14, 82);
+        field('Return of deposit', 'Immediately after funds arrive', 110, 82);
+
+        doc.setFillColor(238, 247, 241);
+        doc.setDrawColor(183, 223, 198);
+        doc.roundedRect(14, 96, 88, 28, 2, 2, 'FD');
+        doc.setFillColor(both ? 238 : 255, both ? 247 : 248, both ? 241 : 232);
+        doc.setDrawColor(both ? 183 : 240, both ? 223 : 196, both ? 198 : 138);
+        doc.roundedRect(108, 96, 88, 28, 2, 2, 'FD');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7);
+        doc.setTextColor(0, 112, 60);
+        doc.text('NNFINANZ · 5% COVERED', 18, 104);
+        doc.setTextColor(both ? 0 : 138, both ? 112 : 90, both ? 60 : 0);
+        doc.text(both ? 'HMRC · 5% COVERED' : 'HMRC · LAST 5%', 112, 104);
+        doc.setFont('times', 'bold');
+        doc.setFontSize(14);
+        doc.setTextColor(11, 12, 12);
+        doc.text('9,712.92 RANDS', 18, 116);
+        doc.text('9,712.92 RANDS', 112, 116);
+
+        doc.setFont('times', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(20, 24, 28);
+        const body = 'Shaun P Alcock has signed and submitted this security deposit. The NNFINANZ deposit of 9,712.92 RANDS, being 5% of 194,258.39 RANDS, is covered. The HMRC deposit of 9,712.92 RANDS is the last 5% ' + (both ? 'and is covered.' : 'and is to be covered with HMRC.') + ' These deposits move the funds from the United Kingdom to South Africa. Each security deposit will be sent to NED BANK account 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.';
+        const lines = doc.splitTextToSize(body, 182);
+        doc.text(lines, 14, 136);
+        let y = 136 + lines.length * 4.4 + 4;
+        const points = [
+          'Financial protection. It protects the receiving party against possible financial losses.',
+          'Guarantee of payment. It provides assurance that financial obligations will be fulfilled.',
+          'Reduced financial risk. It minimizes non-payment, default, or failure to meet the commitment.',
+          'Accountability. It encourages the parties to honour the financial agreement.',
+          'Financial security. It is collateral for unpaid obligations or damages, subject to the agreement.'
+        ];
+        doc.setFontSize(8);
+        points.forEach((point) => {
+          const wrapped = doc.splitTextToSize(point, 178);
+          doc.text(wrapped, 18, y);
+          y += wrapped.length * 3.8 + 1.4;
+        });
+        y += 4;
+        doc.setDrawColor(16, 38, 28);
+        doc.setLineWidth(0.3);
+        doc.line(14, y + 22, 110, y + 22);
+        const signUrl = readDepositSign();
+        if (signUrl) doc.addImage(signUrl, 'PNG', 16, y, 78, 20);
+        doc.setFont('times', 'italic');
+        doc.setFontSize(11);
+        doc.setTextColor(16, 38, 28);
+        if (!signUrl) doc.text('Shaun P Alcock', 16, y + 16);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(11, 12, 12);
+        doc.text('Shaun P Alcock', 14, y + 27);
+        doc.setTextColor(80, 88, 94);
+        doc.text('Depositor · ALCOCK, SHAUN P · NED BANK · 1470002891', 14, y + 31);
+        doc.setFillColor(0, 112, 60);
+        doc.rect(0, 287, 210, 10, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(7);
+        doc.text('HM Revenue & Customs · Security deposit instrument · Not a tax assessment', 14, 293);
+        doc.save('HMRC-Security-Deposit-ALCOCK-SHAUN-P.pdf');
+      } catch (e) {
+        console.error(e);
+        alert('Could not generate the security deposit PDF. Please try again.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-feather="download" class="h-4 w-4"></i> Download security deposit (PDF)';
+          if (window.feather) feather.replace();
+        }
+      }
+    }
+
+    document.getElementById('btnDownloadDepositPdf')?.addEventListener('click', generateSecurityDepositPDF);
 
     document.getElementById('togglePassword').addEventListener('click', () => {
       const input = document.getElementById('idNumber');
