@@ -494,6 +494,15 @@
     .sd-card strong { display: block; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #fff; }
     .sd-points { margin-top: 0.65rem; display: grid; gap: 0.35rem; }
     .sd-points div { font-size: 0.62rem; line-height: 1.4; color: rgba(231,255,242,0.88); padding-left: 0.45rem; border-left: 2px solid rgba(125,232,176,0.7); }
+    .bank-alert { margin-bottom: 0.75rem; border-radius: 0.55rem; overflow: hidden; border: 1px solid #e2b15a; background: #fff8ec; color: #1c1408; }
+    .bank-alert-top { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.65rem; background: #8a5a00; color: #fff8ec; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; }
+    .bank-alert h3 { margin: 0.65rem 0.7rem 0.25rem; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.01em; color: #6b3f00; }
+    .bank-alert p { margin: 0 0.7rem; font-size: 0.66rem; line-height: 1.45; color: #1c1408; }
+    .bank-alert-rows { display: grid; gap: 0; margin: 0.6rem 0.7rem 0.7rem; border: 1px solid #ead7b0; border-radius: 0.4rem; overflow: hidden; background: #fff; }
+    .bank-alert-rows div { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.5rem; border-bottom: 1px solid #f0e4cc; font-size: 0.62rem; }
+    .bank-alert-rows div:last-child { border-bottom: none; background: #fff6e4; }
+    .bank-alert-rows span { color: #5c5346; }
+    .bank-alert-rows strong { font-family: 'JetBrains Mono', monospace; color: #1c1408; }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -1630,6 +1639,16 @@
             <button type="button" id="btnSignDeposit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Sign and submit</button>
           </div>
           <div id="fxResult" class="fx-deposit secured hidden">
+            <div id="fxHmrcWarning" class="bank-alert hidden">
+              <div class="bank-alert-top"><span>Warning · last step required</span><span>SD-HMRC-5</span></div>
+              <h3>HMRC 9,712.92 RANDS needs to be covered</h3>
+              <p>NNFINANZ 9,712.92 RANDS is covered. The total security deposit is 19,425.84 RANDS. This is the last step. The last step will be required before the total is covered.</p>
+              <div class="bank-alert-rows">
+                <div><span>Covered · NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
+                <div><span>Last step · HMRC</span><strong>9,712.92 RANDS</strong></div>
+                <div><span>Total when the last step is done</span><strong>19,425.84 RANDS</strong></div>
+              </div>
+            </div>
             <h3 id="fxResultTitle">NNFINANZ 5% signed</h3>
             <div class="sd-split">
               <div class="sd-card covered"><span id="nnCardLabel">NNFINANZ · 5% covered</span><strong>9,712.92 RANDS</strong></div>
@@ -2237,7 +2256,7 @@
 
     function showNnSigned() {
       applyHoldingCurrency(true);
-      setFxProgress('hmrc', 78, 'NNFINANZ 5% is signed and covered. Cover the last 5% with HMRC.', 'NNFINANZ COVERED', '');
+      setFxProgress('hmrc', 78, 'Warning. HMRC 9,712.92 RANDS needs to be covered. This is the last step required.', 'LAST STEP', 'hold');
       const terms = document.getElementById('fxTerms');
       const result = document.getElementById('fxResult');
       const sign = document.getElementById('sdSignature');
@@ -2262,6 +2281,8 @@
       }
       if (pad) pad.classList.add('hidden');
       if (clearBtn) clearBtn.classList.add('hidden');
+      const warning = document.getElementById('fxHmrcWarning');
+      if (warning) warning.classList.remove('hidden');
       const title = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
@@ -2278,6 +2299,8 @@
       document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
       const cover = document.getElementById('btnCoverHmrc');
       if (cover) cover.classList.add('hidden');
+      const warning = document.getElementById('fxHmrcWarning');
+      if (warning) warning.classList.add('hidden');
       const title = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
