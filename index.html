@@ -2611,16 +2611,22 @@
       const steps = document.getElementById('liqSteps');
       const warning = document.getElementById('liqAccountWarning');
       const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
       if (intro) intro.classList.remove('hidden');
       if (steps) steps.classList.add('hidden');
       if (warning) warning.classList.add('hidden');
-      if (title) title.textContent = 'Start the liquidity check';
+      if (title) {
+        title.classList.remove('hidden');
+        title.textContent = 'Start the liquidity check';
+      }
+      if (readout) readout.classList.remove('hidden');
       setFxProgress('aml', 72, 'Press Start liquidity check. A first transfer above 10,000 USD must be checked before the funds go to South Africa.', 'AML', 'hold');
     }
 
     async function runLiquidityProcess() {
-      if (liqRunning || liquidityWarned()) {
-        if (liquidityWarned()) revealLiquidityWarning();
+      if (liqRunning) return;
+      if (liquidityWarned()) {
+        revealLiquidityWarning();
         return;
       }
       liqRunning = true;
@@ -2629,8 +2635,15 @@
       publishLiquidity();
       const intro = document.getElementById('liqIntro');
       const steps = document.getElementById('liqSteps');
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
       if (intro) intro.classList.add('hidden');
       if (steps) steps.classList.remove('hidden');
+      if (title) {
+        title.classList.remove('hidden');
+        title.textContent = 'Liquidity check';
+      }
+      if (readout) readout.classList.remove('hidden');
       const stages = [
         ['desk', 18, 'Opening the NNFINANZ liquidity desk and the account mandate…', 3400],
         ['balance', 30, 'Reading the available balance on the NNFINANZ account…', 4200],
@@ -2644,10 +2657,10 @@
       for (let i = 0; i < stages.length; i++) {
         const stage = stages[i];
         markLiqStep(stage[0]);
-        const readout = document.getElementById('liqReadout');
-        const title = document.getElementById('liqTitle');
-        if (title) title.textContent = i < 5 ? 'Liquidity check' : 'Adding funds to NNFINANZ';
-        if (readout) readout.textContent = stage[2];
+        const stageReadout = document.getElementById('liqReadout');
+        const stageTitle = document.getElementById('liqTitle');
+        if (stageTitle) stageTitle.textContent = i < 5 ? 'Liquidity check' : 'Adding funds to NNFINANZ';
+        if (stageReadout) stageReadout.textContent = stage[2];
         setFxProgress('aml', stage[1], stage[2], i < 5 ? 'CHECKING' : 'POSTING', 'live');
         await waitFx(stage[3]);
       }
@@ -2669,11 +2682,17 @@
       const readout = document.getElementById('liqReadout');
       const warning = document.getElementById('liqAccountWarning');
       if (intro) intro.classList.add('hidden');
-      if (steps) steps.classList.add('hidden');
+      if (steps) steps.classList.remove('hidden');
       const resultTitle = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
-      if (title) title.classList.add('hidden');
-      if (readout) readout.classList.add('hidden');
+      if (title) {
+        title.classList.remove('hidden');
+        title.textContent = 'Liquidity check';
+      }
+      if (readout) {
+        readout.classList.remove('hidden');
+        readout.textContent = 'Each step of the liquidity check is complete.';
+      }
       if (warning) warning.classList.remove('hidden');
       if (resultTitle) resultTitle.classList.add('hidden');
       if (body) body.classList.add('hidden');
