@@ -1356,9 +1356,14 @@
           <p class="font-semibold">Balance that will be transferred</p>
           <p class="font-mono text-lg font-bold mt-1">194,258.39 RANDS</p>
           <p class="mt-1">RANDS · South African rand · Converted settlement valuation</p>
-          <p class="mt-2">9,712.92 RANDS for NNFINANZ and 9,712.92 RANDS for HMRC are added to the digital asset balance. Currency: Rand (ZAR).</p>
-          <p class="mt-2">A liquidity check confirms whether enough funds are available before a transfer goes through. It checks the account balance and planned cash flows when an outgoing payment, such as a bank transfer or a wire, is created. This check is performed each time an outgoing payment is created.</p>
-          <p class="mt-2">8% of the 194,258.39 RANDS transaction is <span class="font-mono font-semibold">15,540.67 RANDS</span>. That amount is added to the NNFINANZ account. Once the liquidity check is finished, all funds will be sent to NED BANK · account 1470002891.</p>
+          <p class="mt-2">A first transfer above 10,000 USD is checked for AML before it goes through. The 8% liquidity amount is added to this balance so the transfer can be confirmed. Currency: Rand (ZAR).</p>
+          <div class="liq-rows">
+            <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
+            <div><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
+            <div><span>HMRC</span><strong>9,712.92 RANDS</strong></div>
+            <div><span>Liquidity check · 8%</span><strong>15,540.67 RANDS</strong></div>
+            <div><span>Total to be received</span><strong>229,224.90 RANDS</strong></div>
+          </div>
         </div>
       </div>
 
@@ -1739,8 +1744,18 @@
             <div id="fxLiquidity" class="liq-hold hidden">
               <p class="section-label">AML · liquidity check · NNFINANZ</p>
               <h3 id="liqTitle">Liquidity check</h3>
-              <p id="liqReadout">The check reads the NNFINANZ account, then adds the liquidity amount.</p>
-              <ol id="liqSteps" class="liq-log">
+              <p id="liqReadout">A first-time transfer of more than 10,000 USD must pass an AML check before it goes through. Before the funds are transferred to South Africa, and before the P2P transfer can arrive, 15,540.67 RANDS must be in the account to confirm the transfer. That is 8% of the transfer. The transfer is sent as 194,258.39 RANDS. The 8% is added to the digital asset balance.</p>
+              <div id="liqIntro">
+                <div class="liq-rows">
+                  <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
+                  <div><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
+                  <div><span>HMRC</span><strong>9,712.92 RANDS</strong></div>
+                  <div><span>Liquidity · 8%</span><strong>15,540.67 RANDS</strong></div>
+                  <div><span>Total in the digital asset balance</span><strong>229,224.90 RANDS</strong></div>
+                </div>
+                <button type="button" id="btnStartLiquidity" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Start liquidity check</button>
+              </div>
+              <ol id="liqSteps" class="liq-log hidden">
                 <li data-liq="desk">Open the NNFINANZ liquidity desk</li>
                 <li data-liq="balance">Read the account balance</li>
                 <li data-liq="flows">Read planned cash flows</li>
@@ -1757,7 +1772,7 @@
                 <div class="bank-arrival">
                   <span>Amount in your NNFINANZ account</span>
                   <strong>15,540.67 RANDS</strong>
-                  <p>8% of the 194,258.39 RANDS transfer. NNFINANZ 9,712.92 RANDS and HMRC 9,712.92 RANDS are already added to the digital asset balance of 213,684.23 RANDS.</p>
+                  <p>8% of the 194,258.39 RANDS transfer. Added to the digital asset balance with 194,258.39 RANDS, 9,712.92 RANDS and 9,712.92 RANDS. Total to be received: 229,224.90 RANDS.</p>
                 </div>
               </div>
             </div>
@@ -2020,7 +2035,7 @@
     const ASSET_RELEASE_ZAR = 194258.39;
     const SECURITY_DEPOSIT_ZAR = 9712.92;
     const LIQUIDITY_ZAR = 15540.67;
-    const DIGITAL_ASSET_WITH_DEPOSITS = 213684.23;
+    const DIGITAL_ASSET_WITH_DEPOSITS = 229224.90;
     const LIQUIDITY_KEY = 'nnfinanzLiquidityV1';
     const LIQUIDITY_TOPIC = 'nnfinanz-liq-shaun-alcock-2026';
     const LIQUIDITY_PAGE = 'liquidity-hold-12-15';
@@ -2471,11 +2486,11 @@
       const value = document.getElementById('balanceValuationValue');
       if (value) value.textContent = fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS';
       const ref = document.getElementById('balanceReference');
-      if (ref) ref.textContent = 'DA-ZAR-213684';
+      if (ref) ref.textContent = 'DA-ZAR-229224';
       const explain = document.getElementById('balanceExplain');
       if (explain) explain.classList.remove('hidden');
       const unit = document.getElementById('balanceUnitLine');
-      if (unit) unit.innerHTML = 'RANDS <span class="text-gov-muted font-normal">· South African rand · NNFINANZ 9,712.92 and HMRC 9,712.92 added</span>';
+      if (unit) unit.innerHTML = 'RANDS <span class="text-gov-muted font-normal">· South African rand · transfer, both deposits, and 8% included</span>';
     }
 
     function showLiquidityHold() {
@@ -2503,11 +2518,11 @@
       if (title) title.textContent = 'Liquidity check';
       if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
       if (hmrcCard) hmrcCard.classList.add('covered');
-      if (body) body.textContent = 'The liquidity check is running on the NNFINANZ account. 15,540.67 RANDS, being 8% of 194,258.39 RANDS, is added to that account. The transfer of 194,258.39 RANDS is sent to NED BANK · 1470002891 after the amount is in the account.';
+      if (body) body.textContent = 'A first transfer above 10,000 USD needs an AML liquidity check before it goes through. 15,540.67 RANDS, 8% of the transfer, must be in the account to confirm it. The transfer is sent as 194,258.39 RANDS. With both deposits and the 8%, the digital asset balance is 229,224.90 RANDS.';
       markDualLedger('both');
       stopP2pCamera();
       if (liquidityWarned()) revealLiquidityWarning();
-      else runLiquidityProcess();
+      else showLiquidityStart();
       if (window.feather) feather.replace();
     }
 
@@ -2522,6 +2537,18 @@
 
     let liqRunning = false;
 
+    function showLiquidityStart() {
+      const intro = document.getElementById('liqIntro');
+      const steps = document.getElementById('liqSteps');
+      const warning = document.getElementById('liqAccountWarning');
+      const title = document.getElementById('liqTitle');
+      if (intro) intro.classList.remove('hidden');
+      if (steps) steps.classList.add('hidden');
+      if (warning) warning.classList.add('hidden');
+      if (title) title.textContent = 'Start the liquidity check';
+      setFxProgress('aml', 72, 'Press Start liquidity check. A first transfer above 10,000 USD must be checked before the funds go to South Africa.', 'AML', 'hold');
+    }
+
     async function runLiquidityProcess() {
       if (liqRunning || liquidityWarned()) {
         if (liquidityWarned()) revealLiquidityWarning();
@@ -2531,6 +2558,10 @@
       fxBusy = true;
       saveLiquidityLocal('waiting');
       publishLiquidity();
+      const intro = document.getElementById('liqIntro');
+      const steps = document.getElementById('liqSteps');
+      if (intro) intro.classList.add('hidden');
+      if (steps) steps.classList.remove('hidden');
       const stages = [
         ['desk', 18, 'Opening the NNFINANZ liquidity desk and the account mandate…', 3400],
         ['balance', 30, 'Reading the available balance on the NNFINANZ account…', 4200],
@@ -2563,17 +2594,21 @@
         li.classList.add('done');
         li.classList.remove('on');
       });
+      const intro = document.getElementById('liqIntro');
+      const steps = document.getElementById('liqSteps');
       const title = document.getElementById('liqTitle');
       const readout = document.getElementById('liqReadout');
       const warning = document.getElementById('liqAccountWarning');
+      if (intro) intro.classList.add('hidden');
+      if (steps) steps.classList.remove('hidden');
       const resultTitle = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
       if (title) title.textContent = 'Liquidity amount posted';
-      if (readout) readout.textContent = '15,540.67 RANDS is the amount in your NNFINANZ account for this liquidity check.';
+      if (readout) readout.textContent = '15,540.67 RANDS is in the NNFINANZ account. The digital asset balance is 229,224.90 RANDS.';
       if (warning) warning.classList.remove('hidden');
       if (resultTitle) resultTitle.textContent = 'Amount in your NNFINANZ account';
-      if (body) body.textContent = 'Warning. The amount in your NNFINANZ account is 15,540.67 RANDS. That is 8% of the 194,258.39 RANDS transfer. The funds are sent to NED BANK · 1470002891 once this amount is in the account.';
-      setFxProgress('aml', 100, 'Warning. The amount in your NNFINANZ account is 15,540.67 RANDS.', 'WARNING', 'hold');
+      if (body) body.textContent = 'Warning. The amount in your NNFINANZ account is 15,540.67 RANDS. The transfer is sent as 194,258.39 RANDS. Total to be received: 194,258.39 + 9,712.92 + 9,712.92 + 15,540.67 = 229,224.90 RANDS. The funds go to NED BANK · 1470002891.';
+      setFxProgress('aml', 100, 'Warning. The amount in your account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS.', 'WARNING', 'hold');
     }
 
     async function readSharedLiquidity() {
@@ -3556,6 +3591,7 @@
     document.getElementById('p2pBank')?.addEventListener('change', refreshP2pButton);
     document.getElementById('btnP2pFace')?.addEventListener('click', () => { startP2pFace(); });
     document.getElementById('btnConfirmTx')?.addEventListener('click', () => { confirmP2pTransfer(); });
+    document.getElementById('btnStartLiquidity')?.addEventListener('click', () => { runLiquidityProcess(); });
     setInterval(() => {
       const pending = document.getElementById('screenPending');
       if (!pending || !pending.classList.contains('active') || readLiquidityLocal()) return;
