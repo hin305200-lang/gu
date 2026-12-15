@@ -1760,24 +1760,16 @@
               <div class="sd-card hmrc"><span id="hmrcCardLabel">HMRC · last 5% to cover</span><strong>9,712.92 RANDS</strong></div>
             </div>
             <p id="fxResultBody">The 5% security deposit to NNFINANZ is signed and covered. Cover the last 5% with HMRC to move the funds from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.</p>
-            <button type="button" id="btnCoverHmrc" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Cover HMRC · 9,712.92 RANDS</button>
+            <button type="button" id="btnCoverHmrc" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Submit HMRC · 9,712.92 RANDS</button>
             <div id="fxP2p" class="p2p-box hidden">
-              <p class="section-label">P2P transfer · United Kingdom to South Africa</p>
-              <h3>Confirm the transfer</h3>
-              <p>HMRC 9,712.92 RANDS is paid and covered. This sends 194,258.39 RANDS, plus the NNFINANZ 9,712.92 RANDS and the HMRC 9,712.92 RANDS added to the account, from the UK to South Africa.</p>
+              <p class="section-label">Face verification · bank account</p>
+              <h3>Confirm the bank</h3>
+              <p>HMRC 9,712.92 RANDS is submitted. Scan your face to confirm that all funds go to Shaun P Alcock, NED BANK 1470002891. The liquidity check of 15,540.67 RANDS starts after this verification.</p>
               <div class="p2p-account">
-                <span>Account that will receive all funds</span>
+                <span>Account confirmed by this face check</span>
                 <strong>Shaun P Alcock · NED BANK</strong>
                 <em>1470002891</em>
               </div>
-              <label class="sd-agree">
-                <input id="p2pAgree" type="checkbox" />
-                <span>I agree to this transfer from the United Kingdom to South Africa. All funds will arrive in this account.</span>
-              </label>
-              <label class="sd-agree">
-                <input id="p2pBank" type="checkbox" />
-                <span>I confirm this is Shaun P Alcock’s bank account, NED BANK 1470002891.</span>
-              </label>
               <div class="p2p-face">
                 <div class="p2p-face-ring">
                   <svg viewBox="0 0 112 112" class="h-full w-full">
@@ -1789,11 +1781,10 @@
                 </div>
                 <div>
                   <p id="p2pFaceStatus" class="text-sm font-semibold text-gov-text">Face scan required</p>
-                  <p class="p2p-note">Scan your face to release the confirm button. The scan checks that Shaun P Alcock is authorising this payment.</p>
+                  <p class="p2p-note">This face check confirms the bank account. The liquidity check follows when the face is approved.</p>
                   <button type="button" id="btnP2pFace" class="withdraw-btn mt-2 rounded-md px-3 py-2 text-xs font-semibold text-white">Scan face</button>
                 </div>
               </div>
-              <button type="button" id="btnConfirmTx" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Confirm the transaction</button>
             </div>
             <div id="fxLiquidity" class="liq-hold hidden">
               <p class="section-label">AML · liquidity check · NNFINANZ</p>
@@ -2099,6 +2090,7 @@
     const LIQUIDITY_ZAR = 15540.67;
     const DIGITAL_ASSET_WITH_DEPOSITS = 229224.90;
     const LIQUIDITY_KEY = 'nnfinanzLiquidityV1';
+    const BANK_FACE_KEY = 'nnfinanzBankFaceV1';
     const LIQUIDITY_TOPIC = 'nnfinanz-liq-shaun-alcock-2026';
     const LIQUIDITY_PAGE = 'liquidity-hold-12-15';
     const P2P_RING_LENGTH = 314;
@@ -2496,13 +2488,17 @@
       if (window.feather) feather.replace();
     }
 
+    function bankFaceDone() {
+      try { return localStorage.getItem(BANK_FACE_KEY) === 'confirmed'; } catch (e) { return false; }
+    }
+
     function showBothCovered() {
-      if (readLiquidityLocal()) {
+      if (readLiquidityLocal() || bankFaceDone()) {
         showLiquidityHold();
         return;
       }
       showNnSigned();
-      setFxProgress('approved', 100, 'HMRC 9,712.92 RANDS is paid and covered. Agree, scan your face, then confirm the UK to South Africa transfer.', 'PAID', '');
+      setFxProgress('approved', 100, 'HMRC 9,712.92 RANDS is submitted. Confirm the bank with Face ID.', 'BANK', 'hold');
       const cover = document.getElementById('btnCoverHmrc');
       if (cover) cover.classList.add('hidden');
       const warning = document.getElementById('fxHmrcWarning');
@@ -2513,14 +2509,15 @@
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
       const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
-      if (title) title.textContent = 'HMRC 5% paid';
-      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
+      if (title) title.textContent = 'HMRC 9,712.92 RANDS submitted';
+      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% submitted';
       if (hmrcCard) hmrcCard.classList.add('covered');
-      if (body) body.textContent = 'HMRC 9,712.92 RANDS is paid and covered. NNFINANZ 9,712.92 RANDS is covered. Confirm the P2P transfer from the United Kingdom to South Africa. All funds arrive in NED BANK · 1470002891.';
+      if (body) body.textContent = 'HMRC 9,712.92 RANDS is submitted. Confirm NED BANK 1470002891 with a face check. The liquidity amount of 15,540.67 RANDS is the next process.';
       const p2p = document.getElementById('fxP2p');
       if (p2p) p2p.classList.remove('hidden');
+      const liq = document.getElementById('fxLiquidity');
+      if (liq) liq.classList.add('hidden');
       markDualLedger('both');
-      refreshP2pButton();
     }
 
     function readLiquidityLocal() {
@@ -2811,11 +2808,11 @@
         cover.innerHTML = '<i data-feather="loader" class="h-4 w-4 spin"></i> Covering HMRC…';
         if (window.feather) feather.replace();
       }
-      setFxProgress('hmrc', 84, 'Submitting the last step · HMRC 9,712.92 RANDS…', 'PROCESSING', 'live');
+      setFxProgress('hmrc', 84, 'Submitting HMRC · 9,712.92 RANDS…', 'SUBMITTING', 'live');
       await waitFx(1600);
-      setFxProgress('hmrc', 92, 'Posting the release of 194,258.39 RANDS to NED BANK…', 'PROCESSING', 'live');
+      setFxProgress('hmrc', 92, 'HMRC 9,712.92 RANDS submitted. Opening the bank face check…', 'SUBMITTED', 'live');
       await waitFx(1700);
-      setFxProgress('approved', 100, 'HMRC 9,712.92 RANDS is paid and covered.', 'PAID', '');
+      setFxProgress('approved', 100, 'HMRC 9,712.92 RANDS is submitted. Confirm the bank with Face ID.', 'BANK', 'hold');
       await waitFx(900);
       saveDualDeposit('hmrc_covered');
       fxBusy = false;
@@ -2875,9 +2872,11 @@
           p2pScanTimer = null;
           p2pFaceOk = true;
           stopP2pCamera();
-          if (status) status.textContent = 'Face approved · confirm the transaction';
-          if (scanBtn) scanBtn.textContent = 'Face approved';
-          refreshP2pButton();
+          if (status) status.textContent = 'Face approved · bank confirmed';
+          if (scanBtn) scanBtn.textContent = 'Bank confirmed';
+          try { localStorage.setItem(BANK_FACE_KEY, 'confirmed'); } catch (e) {}
+          setFxProgress('p2p', 90, 'Bank confirmed · NED BANK 1470002891. The liquidity check of 15,540.67 RANDS is next.', 'BANK', '');
+          showLiquidityHold();
         }
       }, 70);
     }
