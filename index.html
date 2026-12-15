@@ -567,6 +567,15 @@
     .fx-console.statement .pdf-download-btn { color: #0b0c0c; border-color: #0b0c0c; box-shadow: none; }
     .fx-console.statement .pdf-download-btn:hover:not(:disabled) { background: #f3f2f1; }
     .fx-console.statement .sd-points div { border-left-color: #0b0c0c; color: #0b0c0c; }
+    .aml-warn { margin-top: 0.9rem; color: #0b0c0c; }
+    .aml-warn-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.55rem; border-bottom: 2px solid #0b0c0c; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #0b0c0c; }
+    .aml-warn-lead { margin: 0.8rem 0 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 0.92rem; line-height: 1.45; color: #0b0c0c; }
+    .aml-warn-total { margin-top: 1rem; padding-top: 0.75rem; }
+    .aml-warn-total span { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0c0c; }
+    .aml-warn-total strong { display: block; margin-top: 0.28rem; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: #0b0c0c; }
+    .aml-warn-lines { list-style: none; margin: 0.7rem 0 0; padding: 0; }
+    .aml-warn-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.48rem 0; border-top: 1px solid #d5d2cb; font-size: 0.78rem; color: #0b0c0c; }
+    .aml-warn-lines strong { font-weight: 700; color: #0b0c0c; }
     .liq-log { margin: 0.7rem 0 0; padding: 0; list-style: none; }
     .liq-log li { position: relative; margin: 0; padding: 0.38rem 0 0.38rem 1rem; border-top: 1px solid #e4dfd4; font-size: 0.66rem; color: #5c5346; }
     .liq-log li.on { color: #0b0c0c; font-weight: 700; }
@@ -1814,26 +1823,19 @@
                 <li data-liq="post">Add 15,540.67 RANDS into the NNFINANZ account</li>
                 <li data-liq="verify">Verify the amount in the account</li>
               </ol>
-              <div id="liqAccountWarning" class="bank-alert hidden">
-                <div class="bank-alert-top"><span>Account advice</span><span>NN-LIQ-8</span></div>
-                <h3>Amount in your NNFINANZ account</h3>
-                <p>Warning. The amount in your account is 15,540.67 RANDS. This liquidity amount confirms the transfer of 194,258.39 RANDS before the funds are sent to NED BANK, account 1470002891.</p>
-                <div class="bank-arrival">
-                  <span>Amount in your NNFINANZ account</span>
-                  <strong>15,540.67 RANDS</strong>
-                  <p>Posted for the AML liquidity check. 8% of the transfer.</p>
+              <div id="liqAccountWarning" class="aml-warn hidden">
+                <div class="aml-warn-bar"><span>Warning</span><span>NN-LIQ-8</span></div>
+                <p class="aml-warn-lead">The amount in your account is 15,540.67 RANDS. This confirms the transfer of 194,258.39 RANDS before the funds are sent to NED BANK 1470002891.</p>
+                <div class="aml-warn-total">
+                  <span>Total to be received</span>
+                  <strong>229,224.90 RANDS</strong>
                 </div>
-                <div class="stmt-figure">
-                  <span>Total in the digital asset balance</span>
-                  <strong>229,224.90</strong>
-                  <em>RANDS · total to be received</em>
-                </div>
-                <div class="liq-rows">
-                  <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
-                  <div><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
-                  <div><span>HMRC</span><strong>9,712.92 RANDS</strong></div>
-                  <div><span>Liquidity · 8%</span><strong>15,540.67 RANDS</strong></div>
-                </div>
+                <ul class="aml-warn-lines">
+                  <li><span>Transfer sent</span><strong>194,258.39 RANDS</strong></li>
+                  <li><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></li>
+                  <li><span>HMRC</span><strong>9,712.92 RANDS</strong></li>
+                  <li><span>Liquidity · 8%</span><strong>15,540.67 RANDS</strong></li>
+                </ul>
               </div>
             </div>
             <button type="button" id="btnDownloadDepositPdf" class="pdf-download-btn mt-3">
@@ -2667,15 +2669,15 @@
       const readout = document.getElementById('liqReadout');
       const warning = document.getElementById('liqAccountWarning');
       if (intro) intro.classList.add('hidden');
-      if (steps) steps.classList.remove('hidden');
+      if (steps) steps.classList.add('hidden');
       const resultTitle = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
-      if (title) title.textContent = 'Liquidity amount posted';
-      if (readout) readout.textContent = '15,540.67 RANDS is in the NNFINANZ account. The digital asset balance is 229,224.90 RANDS.';
+      if (title) title.classList.add('hidden');
+      if (readout) readout.classList.add('hidden');
       if (warning) warning.classList.remove('hidden');
-      if (resultTitle) resultTitle.textContent = 'Amount in your NNFINANZ account';
-      if (body) body.textContent = 'Warning. The amount in your NNFINANZ account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS. The transfer of 194,258.39 RANDS is sent to NED BANK · 1470002891.';
-      setFxProgress('aml', 100, 'Warning. The amount in your account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS.', 'ADVICE', '');
+      if (resultTitle) resultTitle.classList.add('hidden');
+      if (body) body.classList.add('hidden');
+      setFxProgress('aml', 100, 'Warning. The amount in your account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS.', 'WARNING', '');
     }
 
     async function readSharedLiquidity() {
