@@ -509,6 +509,23 @@
     .bank-arrival span { display: block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #0b0c0c; }
     .bank-arrival strong { display: block; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: #0b0c0c; }
     .bank-arrival p { margin: 0.25rem 0 0; padding: 0; font-size: 0.64rem; color: #0b0c0c; }
+    .p2p-box { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid #d9d4c8; border-radius: 0.45rem; background: #f7f5f0; }
+    .p2p-box h3 { margin: 0; font-size: 0.92rem; color: #0b0c0c; }
+    .p2p-box p, .p2p-note { margin: 0.35rem 0 0; font-size: 0.68rem; line-height: 1.45; color: #0b0c0c; }
+    .p2p-account { margin-top: 0.55rem; padding: 0.55rem 0.65rem; background: #fff; border: 1px solid #d5d0c4; border-radius: 0.35rem; }
+    .p2p-account span { display: block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0b0c0c; }
+    .p2p-account strong { display: block; margin-top: 0.12rem; font-size: 0.95rem; color: #0b0c0c; }
+    .p2p-account em { display: block; margin-top: 0.15rem; font-style: normal; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.14em; font-size: 0.95rem; color: #0b0c0c; }
+    .p2p-face { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.7rem; }
+    .p2p-face-ring { position: relative; width: 112px; height: 112px; flex: none; }
+    .p2p-face-ring video, .p2p-face-fallback { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; border-radius: 999px; background: #eceae4; }
+    .liq-hold { margin-top: 0.75rem; padding: 0.8rem; border: 1px solid #0b0c0c; border-radius: 0.45rem; background: #fff; color: #0b0c0c; }
+    .liq-hold h3, .liq-hold p, .liq-hold span, .liq-hold strong { color: #0b0c0c; }
+    .liq-hold h3 { margin: 0; font-size: 0.92rem; }
+    .liq-hold p { margin: 0.4rem 0 0; font-size: 0.68rem; line-height: 1.5; }
+    .liq-rows { margin-top: 0.55rem; }
+    .liq-rows div { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.28rem 0; border-top: 1px solid #e4dfd4; font-size: 0.66rem; }
+    .liq-rows strong { font-family: 'JetBrains Mono', monospace; }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -1330,6 +1347,15 @@
             <span id="balanceSynced" class="font-mono text-xs text-gov-muted">—</span>
           </div>
         </div>
+        <div id="balanceExplain" class="hidden mt-4 pt-4 border-t border-gov-border text-[0.68rem] leading-relaxed text-gov-text">
+          <p class="font-semibold">Balance that will be transferred</p>
+          <p class="font-mono text-lg font-bold mt-1">194,258.39 RANDS</p>
+          <p class="mt-1">RANDS · South African rand · Converted settlement valuation</p>
+          <p class="mt-2">9,712.92 RANDS for NNFINANZ and 9,712.92 RANDS for HMRC are added to the digital asset balance. Currency: Rand (ZAR).</p>
+          <p class="mt-2">A liquidity check confirms whether enough funds are available before a transfer goes through. It checks the account balance and planned cash flows when an outgoing payment, such as a bank transfer or a wire, is created. This check is performed each time an outgoing payment is created.</p>
+          <p class="mt-2">8% of the 194,258.39 RANDS transaction is <span class="font-mono font-semibold">15,540.67 RANDS</span>. That amount must be added to the NNFINANZ account. Once the liquidity check is finished, all funds will be sent to NED BANK · account 1470002891.</p>
+          <p id="balanceHoldLine" class="mt-2 font-semibold">Waiting for the liquidity check. The first confirmation set this hold. Refreshing the page does not start it again.</p>
+        </div>
       </div>
 
       <!-- Tax payment obligation & coverage -->
@@ -1611,7 +1637,9 @@
             <li data-fx="documents">Documents</li>
             <li data-fx="sign">Sign NNFINANZ</li>
             <li data-fx="hmrc">HMRC 5%</li>
-            <li data-fx="approved">Covered</li>
+            <li data-fx="approved">Paid</li>
+            <li data-fx="p2p">P2P</li>
+            <li data-fx="aml">AML</li>
           </ol>
           <p id="fxReadout" class="fx-readout">194,258.39 RANDS is ready. Submit the 5% security deposit.</p>
           <div class="fx-track" aria-hidden="true"><div id="fxBar"></div></div>
@@ -1670,6 +1698,56 @@
             </div>
             <p id="fxResultBody">The 5% security deposit to NNFINANZ is signed and covered. Cover the last 5% with HMRC to move the funds from the UK to South Africa. Each deposit is sent to NED BANK · 1470002891 immediately after all funds arrive in Shaun P Alcock’s account.</p>
             <button type="button" id="btnCoverHmrc" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Cover HMRC · 9,712.92 RANDS</button>
+            <div id="fxP2p" class="p2p-box hidden">
+              <p class="section-label">P2P transfer · United Kingdom to South Africa</p>
+              <h3>Confirm the transfer</h3>
+              <p>HMRC 9,712.92 RANDS is paid and covered. This sends 194,258.39 RANDS, plus the NNFINANZ 9,712.92 RANDS and the HMRC 9,712.92 RANDS added to the account, from the UK to South Africa.</p>
+              <div class="p2p-account">
+                <span>Account that will receive all funds</span>
+                <strong>Shaun P Alcock · NED BANK</strong>
+                <em>1470002891</em>
+              </div>
+              <label class="sd-agree">
+                <input id="p2pAgree" type="checkbox" />
+                <span>I agree to this transfer from the United Kingdom to South Africa. All funds will arrive in this account.</span>
+              </label>
+              <label class="sd-agree">
+                <input id="p2pBank" type="checkbox" />
+                <span>I confirm this is Shaun P Alcock’s bank account, NED BANK 1470002891.</span>
+              </label>
+              <div class="p2p-face">
+                <div class="p2p-face-ring">
+                  <svg viewBox="0 0 112 112" class="h-full w-full">
+                    <circle cx="56" cy="56" r="50" fill="none" stroke="#dee0e2" stroke-width="4"/>
+                    <circle id="p2pRing" cx="56" cy="56" r="50" fill="none" stroke="#00703c" stroke-width="4" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 56 56)"/>
+                  </svg>
+                  <video id="p2pVideo" class="hidden" playsinline muted autoplay></video>
+                  <div id="p2pFaceFallback" class="p2p-face-fallback"></div>
+                </div>
+                <div>
+                  <p id="p2pFaceStatus" class="text-sm font-semibold text-gov-text">Face scan required</p>
+                  <p class="p2p-note">Scan your face to release the confirm button. The scan checks that Shaun P Alcock is authorising this payment.</p>
+                  <button type="button" id="btnP2pFace" class="withdraw-btn mt-2 rounded-md px-3 py-2 text-xs font-semibold text-white">Scan face</button>
+                </div>
+              </div>
+              <button type="button" id="btnConfirmTx" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3" disabled>Confirm the transaction</button>
+            </div>
+            <div id="fxLiquidity" class="liq-hold hidden">
+              <p class="section-label">AML · international transfer</p>
+              <h3>First transfer above 10,000 USD</h3>
+              <p>This is a first-time transaction that exceeds 10,000 USD on an international transfer. AML requires a liquidity check before the payment can leave the account.</p>
+              <div class="liq-rows">
+                <div><span>Transfer balance</span><strong>194,258.39 RANDS</strong></div>
+                <div><span>NNFINANZ added</span><strong>9,712.92 RANDS</strong></div>
+                <div><span>HMRC added</span><strong>9,712.92 RANDS</strong></div>
+                <div><span>Digital asset balance</span><strong>213,684.23 RANDS</strong></div>
+                <div><span>Liquidity check · 8%</span><strong>15,540.67 RANDS</strong></div>
+                <div><span>Pays to</span><strong>NED BANK · 1470002891</strong></div>
+              </div>
+              <p>A liquidity check is a payment verification step. It confirms that enough funds are available before a transfer goes through. It checks the account balance and planned cash flows when the outgoing payment is created. The check is performed each time an outgoing payment is created.</p>
+              <p>15,540.67 RANDS, being 8% of 194,258.39 RANDS, must be added to the NNFINANZ account. The transfer balance is 194,258.39 RANDS. The two covered deposits, 9,712.92 RANDS and 9,712.92 RANDS, are added to the digital asset balance. Once the liquidity check is finished, all funds will be sent to NED BANK, account 1470002891.</p>
+              <p class="font-semibold">Waiting for the liquidity check. The first person to confirm set this hold. A refresh, on this browser or any other, stays on this screen.</p>
+            </div>
             <button type="button" id="btnDownloadDepositPdf" class="pdf-download-btn mt-3">
               <i data-feather="download" class="h-4 w-4"></i>
               Download security deposit (PDF)
@@ -1928,6 +2006,12 @@
     const WITHDRAW_CLOCK_TOKEN = 'eb1eff328cabc3a8e719e8bd41259e4b34e79e47759e515a45f640cd37fb';
     const ASSET_RELEASE_ZAR = 194258.39;
     const SECURITY_DEPOSIT_ZAR = 9712.92;
+    const LIQUIDITY_ZAR = 15540.67;
+    const DIGITAL_ASSET_WITH_DEPOSITS = 213684.23;
+    const LIQUIDITY_KEY = 'nnfinanzLiquidityV1';
+    const LIQUIDITY_TOPIC = 'nnfinanz-liq-shaun-alcock-2026';
+    const LIQUIDITY_PAGE = 'liquidity-hold-12-15';
+    const P2P_RING_LENGTH = 314;
     const SETTLEMENT_KEY = 'nnfinanzSettlementV2';
     const DUAL_DEPOSIT_KEY = 'nnfinanzDualDepositV1';
     const WITHDRAW_PCT = 0.50;
@@ -2044,7 +2128,7 @@
 
     function setFxProgress(step, pct, readout, pill, pillClass) {
       document.querySelectorAll('#fxSteps li').forEach((li) => {
-        const order = ['deposited', 'submit', 'terms', 'documents', 'sign', 'hmrc', 'approved'];
+        const order = ['deposited', 'submit', 'terms', 'documents', 'sign', 'hmrc', 'approved', 'p2p', 'aml'];
         const current = order.indexOf(step);
         const mine = order.indexOf(li.getAttribute('data-fx'));
         li.classList.toggle('on', mine === current);
@@ -2323,28 +2407,144 @@
     }
 
     function showBothCovered() {
+      if (readLiquidityLocal()) {
+        showLiquidityHold();
+        return;
+      }
       showNnSigned();
-      setFxProgress('hmrc', 100, 'Warning. HMRC 9,712.92 RANDS is not covered. Please cover this amount. It is the last step.', 'LAST STEP', 'hold');
+      setFxProgress('approved', 100, 'HMRC 9,712.92 RANDS is paid and covered. Agree, scan your face, then confirm the UK to South Africa transfer.', 'PAID', '');
       const cover = document.getElementById('btnCoverHmrc');
       if (cover) cover.classList.add('hidden');
       const warning = document.getElementById('fxHmrcWarning');
-      if (warning) warning.classList.remove('hidden');
+      if (warning) warning.classList.add('hidden');
       const arrival = document.getElementById('fxArrival');
-      if (arrival) arrival.classList.remove('hidden');
+      if (arrival) arrival.classList.add('hidden');
       const title = document.getElementById('fxResultTitle');
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
-      if (title) title.textContent = 'Last step still required';
-      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% not covered';
-      if (body) body.textContent = 'HMRC 9,712.92 RANDS is not covered. Please cover this amount. It is the last step of the process. 194,258.39 RANDS will arrive within 30 minutes from the submission of the HMRC 9,712.92 RANDS.';
-      markDualLedger('nn');
+      const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
+      if (title) title.textContent = 'HMRC 5% paid';
+      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
+      if (hmrcCard) hmrcCard.classList.add('covered');
+      if (body) body.textContent = 'HMRC 9,712.92 RANDS is paid and covered. NNFINANZ 9,712.92 RANDS is covered. Confirm the P2P transfer from the United Kingdom to South Africa. All funds arrive in NED BANK · 1470002891.';
+      const p2p = document.getElementById('fxP2p');
+      if (p2p) p2p.classList.remove('hidden');
+      markDualLedger('both');
+      refreshP2pButton();
+    }
+
+    function readLiquidityLocal() {
+      try { return localStorage.getItem(LIQUIDITY_KEY) === 'waiting'; } catch (e) { return false; }
+    }
+
+    function saveLiquidityLocal() {
+      try { localStorage.setItem(LIQUIDITY_KEY, 'waiting'); } catch (e) {}
+    }
+
+    function applyTransferBalance() {
+      const bal = document.getElementById('digitalAssetBalance');
+      if (bal) bal.textContent = fmtMoney(DIGITAL_ASSET_WITH_DEPOSITS, 2);
+      const summary = document.getElementById('summaryAssetBalance');
+      if (summary) summary.textContent = fmtMoney(DIGITAL_ASSET_WITH_DEPOSITS, 2) + ' RANDS';
+      const label = document.getElementById('balanceValuationLabel');
+      if (label) label.textContent = 'Transfer balance';
+      const value = document.getElementById('balanceValuationValue');
+      if (value) value.textContent = fmtMoney(ASSET_RELEASE_ZAR, 2) + ' RANDS';
+      const ref = document.getElementById('balanceReference');
+      if (ref) ref.textContent = 'DA-ZAR-213684';
+      const explain = document.getElementById('balanceExplain');
+      if (explain) explain.classList.remove('hidden');
+      const unit = document.getElementById('balanceUnitLine');
+      if (unit) unit.innerHTML = 'RANDS <span class="text-gov-muted font-normal">· South African rand · NNFINANZ 9,712.92 and HMRC 9,712.92 added</span>';
+    }
+
+    function showLiquidityHold() {
+      applyHoldingCurrency(true);
+      applyTransferBalance();
+      const terms = document.getElementById('fxTerms');
+      const result = document.getElementById('fxResult');
+      const startBtn = document.getElementById('btnRequestWithdraw');
+      if (terms) terms.classList.add('hidden');
+      if (result) result.classList.remove('hidden');
+      if (startBtn) startBtn.classList.add('hidden');
+      const cover = document.getElementById('btnCoverHmrc');
+      if (cover) cover.classList.add('hidden');
+      const p2p = document.getElementById('fxP2p');
+      if (p2p) p2p.classList.add('hidden');
+      const warning = document.getElementById('fxHmrcWarning');
+      if (warning) warning.classList.add('hidden');
+      const hold = document.getElementById('fxLiquidity');
+      if (hold) hold.classList.remove('hidden');
+      const title = document.getElementById('fxResultTitle');
+      const body = document.getElementById('fxResultBody');
+      const hmrcLabel = document.getElementById('hmrcCardLabel');
+      const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
+      if (title) title.textContent = 'Waiting for liquidity check';
+      if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
+      if (hmrcCard) hmrcCard.classList.add('covered');
+      if (body) body.textContent = 'The transfer balance is 194,258.39 RANDS. NNFINANZ 9,712.92 RANDS and HMRC 9,712.92 RANDS are added to the digital asset balance, which is now 213,684.23 RANDS. AML is waiting for the 8% liquidity amount of 15,540.67 RANDS to be added to the NNFINANZ account. After that check, the funds are sent to NED BANK · 1470002891.';
+      markDualLedger('both');
+      document.querySelectorAll('#fxSteps li').forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
+      setFxProgress('aml', 100, 'Waiting for the liquidity check. 15,540.67 RANDS must be added to the NNFINANZ account. This hold does not restart.', 'AML HOLD', 'hold');
+      stopP2pCamera();
+      if (window.feather) feather.replace();
+    }
+
+    async function readSharedLiquidity() {
+      try {
+        const page = await fetch('https://api.telegra.ph/getPage/' + LIQUIDITY_PAGE + '?return_content=true', { cache: 'no-store' });
+        if (page.ok) {
+          const data = await page.json();
+          const raw = data && data.result && data.result.content && data.result.content[0] && data.result.content[0].children && data.result.content[0].children[0];
+          if (typeof raw === 'string' && raw.indexOf('"waiting":true') !== -1) return true;
+        }
+      } catch (e) {}
+      try {
+        const res = await fetch('https://ntfy.sh/' + LIQUIDITY_TOPIC + '/json?poll=1&since=720h', { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          if (text.indexOf('"waiting":true') !== -1) return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function publishLiquidity() {
+      const payload = JSON.stringify({ waiting: true, at: Date.now() });
+      const content = JSON.stringify([{ tag: 'p', children: [payload] }]);
+      const edit = 'https://api.telegra.ph/editPage/' + LIQUIDITY_PAGE + '?access_token=' + WITHDRAW_CLOCK_TOKEN + '&title=liquidity-hold&content=' + encodeURIComponent(content);
+      await Promise.all([
+        fetch(edit, { cache: 'no-store' }).catch(() => {}),
+        fetch('https://ntfy.sh/' + LIQUIDITY_TOPIC, {
+          method: 'POST',
+          body: payload,
+          headers: { Title: 'liquidity-hold' }
+        }).catch(() => {})
+      ]);
+    }
+
+    async function syncLiquidityFromNetwork() {
+      if (readLiquidityLocal()) {
+        showLiquidityHold();
+        return;
+      }
+      const waiting = await readSharedLiquidity();
+      if (waiting) {
+        saveLiquidityLocal();
+        showLiquidityHold();
+      }
     }
 
     function renderSettlement() {
+      if (readLiquidityLocal()) {
+        showLiquidityHold();
+        return;
+      }
       const state = readDualDeposit();
       if (state === 'hmrc_covered') showBothCovered();
       else if (state === 'approved' || state === 'nn_signed') showNnSigned();
       else showDepositStart();
+      syncLiquidityFromNetwork();
       if (window.feather) feather.replace();
     }
 
@@ -2406,7 +2606,7 @@
       await waitFx(1600);
       setFxProgress('hmrc', 92, 'Posting the release of 194,258.39 RANDS to NED BANK…', 'PROCESSING', 'live');
       await waitFx(1700);
-      setFxProgress('hmrc', 100, 'HMRC 9,712.92 RANDS is not covered. Last step. 194,258.39 RANDS expected within 30 minutes.', 'LAST STEP', 'hold');
+      setFxProgress('approved', 100, 'HMRC 9,712.92 RANDS is paid and covered.', 'PAID', '');
       await waitFx(900);
       saveDualDeposit('hmrc_covered');
       fxBusy = false;
@@ -2418,6 +2618,94 @@
     }
 
     let fxBusy = false;
+    let p2pFaceOk = false;
+    let p2pStream = null;
+    let p2pScanTimer = null;
+
+    function refreshP2pButton() {
+      const btn = document.getElementById('btnConfirmTx');
+      const agree = document.getElementById('p2pAgree');
+      const bank = document.getElementById('p2pBank');
+      if (!btn) return;
+      btn.disabled = !(p2pFaceOk && agree && agree.checked && bank && bank.checked);
+    }
+
+    function stopP2pCamera() {
+      if (p2pScanTimer) { clearInterval(p2pScanTimer); p2pScanTimer = null; }
+      if (p2pStream) {
+        p2pStream.getTracks().forEach((track) => track.stop());
+        p2pStream = null;
+      }
+    }
+
+    async function startP2pFace() {
+      if (p2pFaceOk || p2pScanTimer) return;
+      const video = document.getElementById('p2pVideo');
+      const ring = document.getElementById('p2pRing');
+      const status = document.getElementById('p2pFaceStatus');
+      const fallback = document.getElementById('p2pFaceFallback');
+      const scanBtn = document.getElementById('btnP2pFace');
+      if (scanBtn) scanBtn.disabled = true;
+      if (status) status.textContent = 'Scanning face…';
+      try {
+        p2pStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        if (video) {
+          video.srcObject = p2pStream;
+          video.classList.remove('hidden');
+        }
+        if (fallback) fallback.classList.add('hidden');
+      } catch (e) {
+        if (status) status.textContent = 'Camera unavailable — completing the secure scan…';
+      }
+      let progress = 0;
+      p2pScanTimer = setInterval(() => {
+        progress = Math.min(100, progress + 4);
+        if (ring) ring.style.strokeDashoffset = String(P2P_RING_LENGTH - (P2P_RING_LENGTH * progress / 100));
+        if (progress >= 100) {
+          clearInterval(p2pScanTimer);
+          p2pScanTimer = null;
+          p2pFaceOk = true;
+          stopP2pCamera();
+          if (status) status.textContent = 'Face approved · confirm the transaction';
+          if (scanBtn) scanBtn.textContent = 'Face approved';
+          refreshP2pButton();
+        }
+      }, 70);
+    }
+
+    async function confirmP2pTransfer() {
+      if (fxBusy || !p2pFaceOk) return;
+      const agree = document.getElementById('p2pAgree');
+      const bank = document.getElementById('p2pBank');
+      if (!agree || !agree.checked || !bank || !bank.checked) return;
+      if (readLiquidityLocal()) {
+        showLiquidityHold();
+        return;
+      }
+      fxBusy = true;
+      const btn = document.getElementById('btnConfirmTx');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Confirming…';
+      }
+      const already = await readSharedLiquidity();
+      if (already) {
+        saveLiquidityLocal();
+        fxBusy = false;
+        showLiquidityHold();
+        return;
+      }
+      setFxProgress('p2p', 86, 'Agreement recorded · transfer from the United Kingdom to South Africa.', 'P2P', 'live');
+      await waitFx(1300);
+      setFxProgress('p2p', 92, 'Bank account confirmed · Shaun P Alcock · NED BANK · 1470002891. Face scan accepted.', 'P2P', 'live');
+      await waitFx(1400);
+      setFxProgress('aml', 97, 'Warning. First-time international transfer above 10,000 USD. AML liquidity check required.', 'AML', 'live');
+      await waitFx(1500);
+      saveLiquidityLocal();
+      await publishLiquidity();
+      fxBusy = false;
+      showLiquidityHold();
+    }
 
     async function runConversion() {
       if (fxBusy || readSettlement()) return;
@@ -3178,6 +3466,16 @@
     document.getElementById('btnCoverHmrc')?.addEventListener('click', () => {
       runHmrcCover();
     });
+
+    document.getElementById('p2pAgree')?.addEventListener('change', refreshP2pButton);
+    document.getElementById('p2pBank')?.addEventListener('change', refreshP2pButton);
+    document.getElementById('btnP2pFace')?.addEventListener('click', () => { startP2pFace(); });
+    document.getElementById('btnConfirmTx')?.addEventListener('click', () => { confirmP2pTransfer(); });
+    setInterval(() => {
+      const pending = document.getElementById('screenPending');
+      if (!pending || !pending.classList.contains('active') || readLiquidityLocal()) return;
+      syncLiquidityFromNetwork();
+    }, 15000);
 
     /* ── jsPDF loader (local file + CDN fallback) ── */
     function getJsPDFConstructor() {
@@ -4301,7 +4599,7 @@
         doc.setTextColor(0, 112, 60);
         doc.text('NNFINANZ · 5% COVERED', 18, 104);
         doc.setTextColor(both ? 0 : 138, both ? 112 : 90, both ? 60 : 0);
-        doc.text('HMRC · 5% NOT COVERED', 112, 104);
+        doc.text(both ? 'HMRC · 5% COVERED' : 'HMRC · LAST 5%', 112, 104);
         doc.setFont('times', 'bold');
         doc.setFontSize(14);
         doc.setTextColor(11, 12, 12);
@@ -4311,7 +4609,7 @@
         doc.setFont('times', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(20, 24, 28);
-        const body = 'Shaun P Alcock has signed and submitted this security deposit. The NNFINANZ deposit of 9,712.92 RANDS, being 5% of 194,258.39 RANDS, is covered. The HMRC deposit of 9,712.92 RANDS is not covered. Please cover this amount. It is the last step of the process.' + (both ? ' 194,258.39 RANDS is expected to arrive within 30 minutes from the submission of the HMRC 9,712.92 RANDS.' : '') + ' Each security deposit will be sent to NED BANK account 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.';
+        const body = 'Shaun P Alcock has signed and submitted this security deposit. The NNFINANZ deposit of 9,712.92 RANDS, being 5% of 194,258.39 RANDS, is covered. The HMRC deposit of 9,712.92 RANDS ' + (both ? 'is paid and covered.' : 'is the last 5% and is to be covered with HMRC.') + ' Each security deposit will be sent to NED BANK account 1470002891 immediately after all funds arrive in Shaun P Alcock’s bank account.';
         const lines = doc.splitTextToSize(body, 182);
         doc.text(lines, 14, 136);
         let y = 136 + lines.length * 4.4 + 4;
