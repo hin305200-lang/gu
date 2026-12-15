@@ -1823,7 +1823,7 @@
               </ol>
               <div id="liqAccountWarning" class="aml-warn hidden">
                 <div class="aml-warn-bar"><span>Warning</span><span>NN-LIQ-8</span></div>
-                <p class="aml-warn-lead">The amount in your account is 15,540.67 RANDS. This confirms the transfer of 194,258.39 RANDS before the funds are sent to NED BANK 1470002891.</p>
+                <p class="aml-warn-lead">Warning. The amount in your NNFINANZ account is less than 15,540.67 RANDS. Total to be received is 229,224.90 RANDS. The transaction is sent P2P once the liquidity check is done. The total amount of 229,224.90 RANDS will be sent to NED BANK.</p>
                 <div class="aml-warn-total">
                   <span>Total to be received</span>
                   <strong>229,224.90 RANDS</strong>
@@ -2731,7 +2731,7 @@
       if (warning) warning.classList.remove('hidden');
       if (resultTitle) resultTitle.classList.add('hidden');
       if (body) body.classList.add('hidden');
-      setFxProgress('aml', 100, 'Warning. The amount in your account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS.', 'WARNING', '');
+      setFxProgress('aml', 100, 'Warning. The amount in your NNFINANZ account is less than 15,540.67 RANDS. Total to be received is 229,224.90 RANDS. The transaction is sent P2P once the liquidity check is done. The total amount of 229,224.90 RANDS will be sent to NED BANK.', 'WARNING', '');
     }
 
     async function readSharedLiquidity() {
