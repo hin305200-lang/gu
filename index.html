@@ -524,8 +524,49 @@
     .liq-hold h3 { margin: 0; font-size: 0.92rem; }
     .liq-hold p { margin: 0.4rem 0 0; font-size: 0.68rem; line-height: 1.5; }
     .liq-rows { margin-top: 0.55rem; }
-    .liq-rows div { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.28rem 0; border-top: 1px solid #e4dfd4; font-size: 0.66rem; }
-    .liq-rows strong { font-family: 'JetBrains Mono', monospace; }
+    .liq-rows div { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.28rem 0; border-top: 1px solid #e4dfd4; font-size: 0.66rem; color: #0b0c0c; }
+    .liq-rows strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #0b0c0c; }
+    .stmt-figure { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 2px solid #0b0c0c; color: #0b0c0c; }
+    .stmt-figure span { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #0b0c0c; }
+    .stmt-figure strong { display: block; margin-top: 0.4rem; font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; font-size: 2.45rem; font-weight: 700; letter-spacing: -0.03em; line-height: 0.95; color: #0b0c0c; }
+    .stmt-figure em { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #0b0c0c; }
+    .balance-hero.statement-balance #digitalAssetBalance { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 3.15rem; letter-spacing: -0.03em; color: #0b0c0c; }
+    .balance-hero.statement-balance #balanceUnitLine,
+    .balance-hero.statement-balance #balanceUnitLine span { color: #0b0c0c !important; font-weight: 600; }
+    .fx-console.statement { color: #0b0c0c; background: #f7f6f4; border: 1px solid #c9c6c0; box-shadow: none; }
+    .fx-console.statement::before { display: none; }
+    .fx-console.statement .fx-pill,
+    .fx-console.statement .fx-ref,
+    .fx-console.statement .fx-readout,
+    .fx-console.statement .fx-pair p,
+    .fx-console.statement .fx-pair strong,
+    .fx-console.statement .fx-arrow,
+    .fx-console.statement .fx-steps li,
+    .fx-console.statement .fx-deposit h3,
+    .fx-console.statement .fx-deposit p,
+    .fx-console.statement .sd-card span,
+    .fx-console.statement .sd-card strong,
+    .fx-console.statement .sd-points div,
+    .fx-console.statement .section-label { color: #0b0c0c; }
+    .fx-console.statement .fx-steps li { border-color: #c9c6c0; background: transparent; }
+    .fx-console.statement .fx-steps li.on,
+    .fx-console.statement .fx-steps li.done { color: #0b0c0c; background: transparent; border-color: #0b0c0c; }
+    .fx-console.statement .fx-pill,
+    .fx-console.statement .fx-pill.hold,
+    .fx-console.statement .fx-pill.live { border-color: #0b0c0c; color: #0b0c0c; }
+    .fx-console.statement .fx-readout { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.05rem; line-height: 1.45; color: #0b0c0c; }
+    .fx-console.statement .fx-track > div { background: #0b0c0c; }
+    .fx-console.statement .liq-hold,
+    .fx-console.statement .bank-alert { border-color: #0b0c0c; background: #fff; color: #0b0c0c; }
+    .fx-console.statement .bank-alert-top { background: #0b0c0c; color: #fff; }
+    .fx-console.statement .bank-alert h3 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: #0b0c0c; }
+    .fx-console.statement .bank-alert p,
+    .fx-console.statement .bank-arrival span,
+    .fx-console.statement .bank-arrival p { color: #0b0c0c; }
+    .fx-console.statement .bank-arrival strong { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 2.05rem; letter-spacing: -0.03em; color: #0b0c0c; }
+    .fx-console.statement .pdf-download-btn { color: #0b0c0c; border-color: #0b0c0c; box-shadow: none; }
+    .fx-console.statement .pdf-download-btn:hover:not(:disabled) { background: #f3f2f1; }
+    .fx-console.statement .sd-points div { border-left-color: #0b0c0c; color: #0b0c0c; }
     .liq-log { margin: 0.7rem 0 0; padding: 0; list-style: none; }
     .liq-log li { position: relative; margin: 0; padding: 0.38rem 0 0.38rem 1rem; border-top: 1px solid #e4dfd4; font-size: 0.66rem; color: #5c5346; }
     .liq-log li.on { color: #0b0c0c; font-weight: 700; }
@@ -1362,7 +1403,11 @@
             <div><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
             <div><span>HMRC</span><strong>9,712.92 RANDS</strong></div>
             <div><span>Liquidity check · 8%</span><strong>15,540.67 RANDS</strong></div>
-            <div><span>Total to be received</span><strong>229,224.90 RANDS</strong></div>
+          </div>
+          <div class="stmt-figure">
+            <span>Total in the digital asset balance</span>
+            <strong>229,224.90</strong>
+            <em>RANDS · total to be received</em>
           </div>
         </div>
       </div>
@@ -1751,7 +1796,11 @@
                   <div><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
                   <div><span>HMRC</span><strong>9,712.92 RANDS</strong></div>
                   <div><span>Liquidity · 8%</span><strong>15,540.67 RANDS</strong></div>
-                  <div><span>Total in the digital asset balance</span><strong>229,224.90 RANDS</strong></div>
+                </div>
+                <div class="stmt-figure">
+                  <span>Total in the digital asset balance</span>
+                  <strong>229,224.90</strong>
+                  <em>RANDS · total to be received</em>
                 </div>
                 <button type="button" id="btnStartLiquidity" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Start liquidity check</button>
               </div>
@@ -1766,13 +1815,24 @@
                 <li data-liq="verify">Verify the amount in the account</li>
               </ol>
               <div id="liqAccountWarning" class="bank-alert hidden">
-                <div class="bank-alert-top"><span>Warning</span><span>NN-LIQ-8</span></div>
-                <h3>The amount in your NNFINANZ account</h3>
-                <p>The liquidity check has added this amount to your NNFINANZ account. This is the amount the account must hold before the transfer is sent to NED BANK · 1470002891.</p>
+                <div class="bank-alert-top"><span>Account advice</span><span>NN-LIQ-8</span></div>
+                <h3>Amount in your NNFINANZ account</h3>
+                <p>Warning. The amount in your account is 15,540.67 RANDS. This liquidity amount confirms the transfer of 194,258.39 RANDS before the funds are sent to NED BANK, account 1470002891.</p>
                 <div class="bank-arrival">
                   <span>Amount in your NNFINANZ account</span>
                   <strong>15,540.67 RANDS</strong>
-                  <p>8% of the 194,258.39 RANDS transfer. Added to the digital asset balance with 194,258.39 RANDS, 9,712.92 RANDS and 9,712.92 RANDS. Total to be received: 229,224.90 RANDS.</p>
+                  <p>Posted for the AML liquidity check. 8% of the transfer.</p>
+                </div>
+                <div class="stmt-figure">
+                  <span>Total in the digital asset balance</span>
+                  <strong>229,224.90</strong>
+                  <em>RANDS · total to be received</em>
+                </div>
+                <div class="liq-rows">
+                  <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
+                  <div><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
+                  <div><span>HMRC</span><strong>9,712.92 RANDS</strong></div>
+                  <div><span>Liquidity · 8%</span><strong>15,540.67 RANDS</strong></div>
                 </div>
               </div>
             </div>
@@ -2479,6 +2539,10 @@
     function applyTransferBalance() {
       const bal = document.getElementById('digitalAssetBalance');
       if (bal) bal.textContent = fmtMoney(DIGITAL_ASSET_WITH_DEPOSITS, 2);
+      const hero = document.querySelector('.balance-hero');
+      if (hero) hero.classList.add('statement-balance');
+      const desk = document.getElementById('fxConsole');
+      if (desk) desk.classList.add('statement');
       const summary = document.getElementById('summaryAssetBalance');
       if (summary) summary.textContent = fmtMoney(DIGITAL_ASSET_WITH_DEPOSITS, 2) + ' RANDS';
       const label = document.getElementById('balanceValuationLabel');
@@ -2490,7 +2554,10 @@
       const explain = document.getElementById('balanceExplain');
       if (explain) explain.classList.remove('hidden');
       const unit = document.getElementById('balanceUnitLine');
-      if (unit) unit.innerHTML = 'RANDS <span class="text-gov-muted font-normal">· South African rand · transfer, both deposits, and 8% included</span>';
+      if (unit) {
+        unit.className = 'text-sm font-semibold';
+        unit.innerHTML = 'RANDS <span>· South African rand · total to be received</span>';
+      }
     }
 
     function showLiquidityHold() {
@@ -2607,8 +2674,8 @@
       if (readout) readout.textContent = '15,540.67 RANDS is in the NNFINANZ account. The digital asset balance is 229,224.90 RANDS.';
       if (warning) warning.classList.remove('hidden');
       if (resultTitle) resultTitle.textContent = 'Amount in your NNFINANZ account';
-      if (body) body.textContent = 'Warning. The amount in your NNFINANZ account is 15,540.67 RANDS. The transfer is sent as 194,258.39 RANDS. Total to be received: 194,258.39 + 9,712.92 + 9,712.92 + 15,540.67 = 229,224.90 RANDS. The funds go to NED BANK · 1470002891.';
-      setFxProgress('aml', 100, 'Warning. The amount in your account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS.', 'WARNING', 'hold');
+      if (body) body.textContent = 'Warning. The amount in your NNFINANZ account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS. The transfer of 194,258.39 RANDS is sent to NED BANK · 1470002891.';
+      setFxProgress('aml', 100, 'Warning. The amount in your account is 15,540.67 RANDS. Total to be received is 229,224.90 RANDS.', 'ADVICE', '');
     }
 
     async function readSharedLiquidity() {
