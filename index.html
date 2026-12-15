@@ -1673,7 +1673,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">10,257.49 EUR is converted to 194,258.39 RANDS. Submit the 5% security deposit to NNFINANZ. The last 5% is confirmed with HMRC to move the funds from the UK to South Africa.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">First confirm the bank account with Face ID. The funds are then sent from the United Kingdom to South Africa. After that transfer, start the AML liquidity check.</p>
           </div>
         </div>
 
@@ -1694,17 +1694,12 @@
             </div>
           </div>
           <ol id="fxSteps" class="fx-steps">
-            <li data-fx="deposited">Deposited</li>
-            <li data-fx="submit">Submit</li>
-            <li data-fx="terms">Terms</li>
-            <li data-fx="documents">Documents</li>
-            <li data-fx="sign">Sign NNFINANZ</li>
-            <li data-fx="hmrc">HMRC 5%</li>
-            <li data-fx="approved">Paid</li>
-            <li data-fx="p2p">P2P</li>
-            <li data-fx="aml">AML</li>
+            <li data-fx="bank">Bank</li>
+            <li data-fx="face">Face</li>
+            <li data-fx="uksa">UK to SA</li>
+            <li data-fx="aml">Liquidity</li>
           </ol>
-          <p id="fxReadout" class="fx-readout">194,258.39 RANDS is ready. Submit the 5% security deposit.</p>
+          <p id="fxReadout" class="fx-readout">Confirm the bank account to begin.</p>
           <div class="fx-track" aria-hidden="true"><div id="fxBar"></div></div>
           <div id="fxTerms" class="sd-doc hidden">
             <p class="kicker">Security deposit instrument · SD-NN-5 · Official</p>
@@ -1786,6 +1781,18 @@
                 </div>
               </div>
             </div>
+            <div id="fxUksa" class="p2p-box hidden">
+              <p class="section-label">United Kingdom to South Africa</p>
+              <h3 id="uksaTitle">Sending the funds</h3>
+              <p id="uksaReadout">The payment leaves the United Kingdom for South Africa.</p>
+              <ol id="uksaSteps" class="liq-log">
+                <li data-uk="desk">Open the UK payment desk</li>
+                <li data-uk="route">Route the payment to South Africa</li>
+                <li data-uk="bank">Confirm NED BANK 1470002891</li>
+                <li data-uk="post">Send 194,258.39 RANDS</li>
+                <li data-uk="hmrc">Carry the submitted HMRC 9,712.92 RANDS</li>
+              </ol>
+            </div>
             <div id="fxLiquidity" class="liq-hold hidden">
               <p class="section-label">AML · liquidity check · NNFINANZ</p>
               <h3 id="liqTitle">Liquidity check</h3>
@@ -1845,7 +1852,7 @@
 
         <button type="button" id="btnRequestWithdraw" class="withdraw-btn w-full rounded-md py-3.5 px-4 font-semibold text-white flex items-center justify-center gap-2">
           <i data-feather="file-text" class="h-4 w-4"></i>
-          Submit security deposit
+          Confirm bank account
         </button>
       </div>
 
@@ -2091,6 +2098,7 @@
     const DIGITAL_ASSET_WITH_DEPOSITS = 229224.90;
     const LIQUIDITY_KEY = 'nnfinanzLiquidityV1';
     const BANK_FACE_KEY = 'nnfinanzBankFaceV1';
+    const RELEASE_STAGE_KEY = 'nnfinanzReleaseStageV1';
     const LIQUIDITY_TOPIC = 'nnfinanz-liq-shaun-alcock-2026';
     const LIQUIDITY_PAGE = 'liquidity-hold-12-15';
     const P2P_RING_LENGTH = 314;
@@ -2210,7 +2218,7 @@
 
     function setFxProgress(step, pct, readout, pill, pillClass) {
       document.querySelectorAll('#fxSteps li').forEach((li) => {
-        const order = ['deposited', 'submit', 'terms', 'documents', 'sign', 'hmrc', 'approved', 'p2p', 'aml'];
+        const order = ['bank', 'face', 'uksa', 'aml'];
         const current = order.indexOf(step);
         const mine = order.indexOf(li.getAttribute('data-fx'));
         li.classList.toggle('on', mine === current);
@@ -2432,12 +2440,12 @@
 
     function showDepositStart() {
       applyHoldingCurrency(true);
-      setFxProgress('', 0, '194,258.39 RANDS is ready. Submit the 5% security deposit to NNFINANZ.', 'READY', '');
+      setFxProgress('bank', 0, 'Step 1. Confirm the bank account with Face ID.', 'BANK', '');
       const btn = document.getElementById('btnRequestWithdraw');
       if (btn) {
         btn.classList.remove('hidden');
         btn.disabled = false;
-        btn.innerHTML = '<i data-feather="file-text" class="h-4 w-4"></i> Submit security deposit';
+        btn.innerHTML = '<i data-feather="credit-card" class="h-4 w-4"></i> Confirm bank account';
       }
       const terms = document.getElementById('fxTerms');
       const result = document.getElementById('fxResult');
@@ -2559,8 +2567,37 @@
       }
     }
 
+    function readReleaseStage() {
+      try { return localStorage.getItem(RELEASE_STAGE_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveReleaseStage(stage) {
+      try { localStorage.setItem(RELEASE_STAGE_KEY, stage); } catch (e) {}
+    }
+
+    function showBankConfirm() {
+      saveReleaseStage('bank');
+      const terms = document.getElementById('fxTerms');
+      const result = document.getElementById('fxResult');
+      const btn = document.getElementById('btnRequestWithdraw');
+      if (terms) terms.classList.add('hidden');
+      if (result) result.classList.remove('hidden');
+      if (btn) btn.classList.add('hidden');
+      document.getElementById('btnCoverHmrc')?.classList.add('hidden');
+      document.getElementById('fxLiquidity')?.classList.add('hidden');
+      document.getElementById('fxUksa')?.classList.add('hidden');
+      document.getElementById('fxHmrcWarning')?.classList.add('hidden');
+      document.getElementById('fxResultTitle')?.classList.add('hidden');
+      document.getElementById('fxResultBody')?.classList.add('hidden');
+      document.querySelector('#fxResult .sd-split')?.classList.add('hidden');
+      document.getElementById('fxP2p')?.classList.remove('hidden');
+      setFxProgress('face', 24, 'Step 1. Face verification confirms NED BANK 1470002891.', 'FACE', 'live');
+      if (window.feather) feather.replace();
+    }
+
     function showLiquidityHold() {
       if (liqRunning) return;
+      saveReleaseStage('liquidity');
       applyHoldingCurrency(true);
       applyTransferBalance();
       const terms = document.getElementById('fxTerms');
@@ -2573,6 +2610,7 @@
       if (cover) cover.classList.add('hidden');
       const p2p = document.getElementById('fxP2p');
       if (p2p) p2p.classList.add('hidden');
+      document.getElementById('fxUksa')?.classList.add('hidden');
       const warning = document.getElementById('fxHmrcWarning');
       if (warning) warning.classList.add('hidden');
       const hold = document.getElementById('fxLiquidity');
@@ -2730,27 +2768,87 @@
     }
 
     async function syncLiquidityFromNetwork() {
+      if (readReleaseStage() !== 'liquidity' && !readLiquidityLocal()) return;
       if (readLiquidityLocal()) {
         showLiquidityHold();
         return;
       }
       const waiting = await readSharedLiquidity();
       if (waiting) {
+        saveReleaseStage('liquidity');
         if (!readLiquidityLocal()) saveLiquidityLocal('waiting');
         showLiquidityHold();
       }
     }
 
-    function renderSettlement() {
-      if (readLiquidityLocal()) {
+    let ukRunning = false;
+
+    function markUkStep(name) {
+      const items = Array.from(document.querySelectorAll('#uksaSteps li'));
+      const current = items.findIndex((li) => li.getAttribute('data-uk') === name);
+      items.forEach((li, index) => {
+        li.classList.toggle('done', index < current);
+        li.classList.toggle('on', index === current);
+      });
+    }
+
+    async function runUkToSa() {
+      if (ukRunning) return;
+      if (readReleaseStage() === 'liquidity' || readLiquidityLocal()) {
         showLiquidityHold();
         return;
       }
-      const state = readDualDeposit();
-      if (state === 'hmrc_covered') showBothCovered();
-      else if (state === 'approved' || state === 'nn_signed') showNnSigned();
-      else showDepositStart();
-      syncLiquidityFromNetwork();
+      ukRunning = true;
+      fxBusy = true;
+      saveReleaseStage('uksa');
+      document.getElementById('fxP2p')?.classList.add('hidden');
+      document.getElementById('fxLiquidity')?.classList.add('hidden');
+      document.getElementById('btnRequestWithdraw')?.classList.add('hidden');
+      const panel = document.getElementById('fxUksa');
+      const result = document.getElementById('fxResult');
+      if (result) result.classList.remove('hidden');
+      if (panel) panel.classList.remove('hidden');
+      const stages = [
+        ['desk', 40, 'Opening the United Kingdom payment desk…', 2800],
+        ['route', 52, 'Routing the payment from the United Kingdom to South Africa…', 3200],
+        ['bank', 64, 'Paying NED BANK · 1470002891 · Shaun P Alcock…', 3000],
+        ['post', 76, 'Sending 194,258.39 RANDS to South Africa…', 3400],
+        ['hmrc', 88, 'Carrying the submitted HMRC 9,712.92 RANDS with the transfer…', 2800]
+      ];
+      for (let i = 0; i < stages.length; i++) {
+        const stage = stages[i];
+        markUkStep(stage[0]);
+        const line = document.getElementById('uksaReadout');
+        if (line) line.textContent = stage[2];
+        setFxProgress('uksa', stage[1], 'Step 2. ' + stage[2], 'UK TO SA', 'live');
+        await waitFx(stage[3]);
+      }
+      document.querySelectorAll('#uksaSteps li').forEach((li) => {
+        li.classList.add('done');
+        li.classList.remove('on');
+      });
+      ukRunning = false;
+      fxBusy = false;
+      saveReleaseStage('liquidity');
+      showLiquidityHold();
+    }
+
+    function renderSettlement() {
+      const stage = readReleaseStage();
+      if (stage === 'liquidity' || readLiquidityLocal()) {
+        saveReleaseStage('liquidity');
+        showLiquidityHold();
+        return;
+      }
+      if (stage === 'uksa') {
+        runUkToSa();
+        return;
+      }
+      if (stage === 'bank') {
+        showBankConfirm();
+        return;
+      }
+      showDepositStart();
       if (window.feather) feather.replace();
     }
 
@@ -2875,8 +2973,8 @@
           if (status) status.textContent = 'Face approved · bank confirmed';
           if (scanBtn) scanBtn.textContent = 'Bank confirmed';
           try { localStorage.setItem(BANK_FACE_KEY, 'confirmed'); } catch (e) {}
-          setFxProgress('p2p', 90, 'Bank confirmed · NED BANK 1470002891. The liquidity check of 15,540.67 RANDS is next.', 'BANK', '');
-          showLiquidityHold();
+          setFxProgress('uksa', 36, 'Bank confirmed. Sending the funds from the United Kingdom to South Africa.', 'UK TO SA', 'live');
+          runUkToSa();
         }
       }, 70);
     }
@@ -3660,7 +3758,8 @@
     }
 
     document.getElementById('btnRequestWithdraw')?.addEventListener('click', () => {
-      runDepositFlow();
+      if (readReleaseStage()) return;
+      showBankConfirm();
     });
 
     document.getElementById('sdAgree')?.addEventListener('change', refreshSignButton);
