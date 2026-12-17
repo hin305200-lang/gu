@@ -584,6 +584,24 @@
     .aml-warn-lines { list-style: none; margin: 0.7rem 0 0; padding: 0; }
     .aml-warn-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.48rem 0; border-top: 1px solid #d5d2cb; font-size: 0.78rem; color: #0b0c0c; }
     .aml-warn-lines strong { font-weight: 700; color: #0b0c0c; }
+    .eight-desk { margin-top: 1.1rem; padding-top: 0.95rem; border-top: 1px solid #d5d2cb; color: #0b0c0c; }
+    .eight-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #0b0c0c; }
+    .eight-track { height: 8px; margin-top: 0.55rem; background: #e6e4de; border-radius: 999px; overflow: hidden; }
+    .eight-track > div { height: 100%; width: 0; background: #00703c; border-radius: 999px; transition: width 0.45s ease; }
+    .eight-lead { margin: 0.75rem 0 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 0.92rem; line-height: 1.45; color: #0b0c0c; }
+    .eight-sent { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 2px solid #00703c; }
+    .eight-sent span { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #00703c; }
+    .eight-sent strong { display: block; margin-top: 0.25rem; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.35rem; font-weight: 700; color: #0b0c0c; }
+    .eight-sent p { margin: 0.35rem 0 0; font-size: 0.78rem; line-height: 1.45; color: #0b0c0c; }
+    .hmrc-pop { position: fixed; inset: 0; z-index: 140; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(11, 12, 12, 0.55); }
+    .hmrc-pop.hidden { display: none; }
+    .hmrc-pop-panel { width: 100%; max-width: 28rem; max-height: min(92vh, 44rem); overflow: auto; background: #fff; color: #0b0c0c; border: 1px solid #0b0c0c; box-shadow: 0 24px 64px rgba(11, 12, 12, 0.22); }
+    .hmrc-pop-bar { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.9rem; background: #0b0c0c; color: #fff; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+    .hmrc-pop-body { padding: 0.95rem 1rem 1.05rem; }
+    .hmrc-pop-body h3 { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #0b0c0c; }
+    .hmrc-pop-lead { margin: 0.7rem 0 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 0.92rem; line-height: 1.45; color: #0b0c0c; }
+    .hmrc-pop-readout { margin: 0.75rem 0 0; font-size: 0.78rem; line-height: 1.45; color: #0b0c0c; min-height: 2.2rem; }
+    .hmrc-pop-phase { margin-top: 0.7rem; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0c0c; }
     .liq-log { margin: 0.7rem 0 0; padding: 0; list-style: none; }
     .liq-log li { position: relative; margin: 0; padding: 0.38rem 0 0.38rem 1rem; border-top: 1px solid #e4dfd4; font-size: 0.66rem; color: #5c5346; }
     .liq-log li.on { color: #0b0c0c; font-weight: 700; }
@@ -1631,6 +1649,27 @@
             </div>
             <div class="ledger-amt"><strong>194,258.39 RANDS</strong><span class="ledger-flag">CONVERTED</span></div>
           </div>
+          <div id="ledgerNnEight" class="ledger-row hidden">
+            <div>
+              <p class="ledger-title">Liquidity · NNFINANZ · 8%</p>
+              <p class="ledger-meta">Covered and added to the NNFINANZ balance and to the amount to be transferred · Ref NN-LIQ-8</p>
+            </div>
+            <div class="ledger-amt"><strong>15,540.67 RANDS</strong><span class="ledger-flag">COVERED</span></div>
+          </div>
+          <div id="ledgerHmrcEight" class="ledger-row hidden">
+            <div>
+              <p class="ledger-title">Liquidity · HMRC · 8%</p>
+              <p class="ledger-meta">Added to complete the liquidity check · included in the amount to be received · Ref HMRC-LIQ-8</p>
+            </div>
+            <div class="ledger-amt"><strong>15,540.67 RANDS</strong><span class="ledger-flag">ADDED</span></div>
+          </div>
+          <div id="ledgerNedSend" class="ledger-row hidden">
+            <div>
+              <p class="ledger-title">Payment sent · NED BANK</p>
+              <p class="ledger-meta">244,765.57 RANDS sent to account 1470002891 · Shaun P Alcock · Ref PMT-NED-244765</p>
+            </div>
+            <div class="ledger-amt"><strong>244,765.57 RANDS</strong><span class="ledger-flag">SENT</span></div>
+          </div>
           <div id="ledgerWindow" class="ledger-row hidden">
             <div>
               <p class="ledger-title">Withdrawal request</p>
@@ -1847,6 +1886,28 @@
                   <li><span>HMRC</span><strong>9,712.92 RANDS</strong></li>
                   <li><span>Liquidity · 8%</span><strong>15,540.67 RANDS</strong></li>
                 </ul>
+                <div id="liqEight" class="eight-desk hidden">
+                  <div class="eight-head"><span>Last process</span><span id="eightPctLabel">50% complete</span></div>
+                  <div class="eight-track" aria-hidden="true"><div id="eightBar"></div></div>
+                  <p id="eightLead" class="eight-lead">The last process is 50% complete. The 8% for NNFINANZ, 15,540.67 RANDS, has been covered and will be added to the balance. The remaining 8% is for HMRC.</p>
+                  <div class="liq-rows">
+                    <div><span>NNFINANZ · 8% covered</span><strong>15,540.67 RANDS</strong></div>
+                    <div><span id="eightHmrcLabel">HMRC · 8% to complete</span><strong>15,540.67 RANDS</strong></div>
+                    <div><span id="eightReceiveLabel">Total to be received</span><strong id="eightReceiveAmt">244,765.57 RANDS</strong></div>
+                  </div>
+                  <div id="eightBalance" class="stmt-figure hidden">
+                    <span>NNFINANZ balance</span>
+                    <strong>15,540.67</strong>
+                    <em>RANDS · 8% covered and added</em>
+                  </div>
+                  <ol id="eightSteps" class="liq-log hidden"></ol>
+                  <button type="button" id="btnAddNnEight" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Add 15,540.67 RANDS to the transfer</button>
+                  <button type="button" id="btnSendNed" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3 hidden">Send 244,765.57 RANDS to NED BANK</button>
+                  <div id="eightHoldWarn" class="aml-warn hidden">
+                    <div class="aml-warn-bar"><span>Warning</span><span>HMRC-LIQ-8</span></div>
+                    <p class="aml-warn-lead">Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.</p>
+                  </div>
+                </div>
               </div>
             </div>
             <button type="button" id="btnDownloadDepositPdf" class="pdf-download-btn mt-3">
@@ -2079,6 +2140,32 @@
 
   </div>
 
+  <div id="hmrcEightModal" class="hmrc-pop hidden" role="dialog" aria-modal="true" aria-labelledby="hmrcPopTitle">
+    <div class="hmrc-pop-panel">
+      <div class="hmrc-pop-bar"><span>Warning</span><span>HMRC-LIQ-8</span></div>
+      <div class="hmrc-pop-body">
+        <h3 id="hmrcPopTitle">HMRC 8% is not covered</h3>
+        <p id="hmrcPopLead" class="hmrc-pop-lead">Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.</p>
+        <div class="liq-rows">
+          <div><span>NNFINANZ · 8% covered</span><strong>15,540.67 RANDS</strong></div>
+          <div><span>HMRC · 8% not covered</span><strong>15,540.67 RANDS</strong></div>
+          <div><span>Total to be sent</span><strong>244,765.57 RANDS</strong></div>
+          <div><span>Beneficiary</span><strong>NED BANK · 1470002891</strong></div>
+        </div>
+        <p id="hmrcPopPhase" class="hmrc-pop-phase">Last process · waiting</p>
+        <div class="eight-track" aria-hidden="true"><div id="hmrcPopBar" style="width:50%"></div></div>
+        <p id="hmrcPopReadout" class="hmrc-pop-readout">Press cover to begin the last process. The HMRC 8% is posted, the total is checked, and 244,765.57 RANDS is then sent to NED BANK.</p>
+        <ol id="hmrcPopSteps" class="liq-log hidden"></ol>
+        <button type="button" id="btnCoverHmrcEight" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Cover HMRC 8% · 15,540.67 RANDS</button>
+        <div id="hmrcPopSent" class="aml-warn hidden">
+          <div class="aml-warn-bar"><span>Warning</span><span>HMRC-LIQ-8</span></div>
+          <p class="aml-warn-lead">Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.</p>
+        </div>
+        <button type="button" id="btnCloseHmrcPop" class="pdf-download-btn mt-3">Close</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="site-footer-inner">
       <p class="font-semibold text-gov-text mb-1">HM Revenue &amp; Customs</p>
@@ -2109,6 +2196,8 @@
     const SECURITY_DEPOSIT_ZAR = 9712.92;
     const LIQUIDITY_ZAR = 15540.67;
     const DIGITAL_ASSET_WITH_DEPOSITS = 229224.90;
+    const RECEIVE_BOTH_ZAR = 244765.57;
+    const EIGHT_KEY = 'nnfinanzLiqEightV1';
     const LIQUIDITY_KEY = 'nnfinanzLiquidityV1';
     const BANK_FACE_KEY = 'nnfinanzBankFaceV1';
     const RELEASE_STAGE_KEY = 'nnfinanzReleaseStageV1';
@@ -2671,6 +2760,7 @@
       if (intro) intro.classList.remove('hidden');
       if (steps) steps.classList.add('hidden');
       if (warning) warning.classList.add('hidden');
+      document.getElementById('liqEight')?.classList.add('hidden');
       if (title) {
         title.classList.remove('hidden');
         title.textContent = 'Start the liquidity check';
@@ -2753,6 +2843,263 @@
       if (resultTitle) resultTitle.classList.add('hidden');
       if (body) body.classList.add('hidden');
       setFxProgress('aml', 100, 'Warning. The amount in your NNFINANZ account is less than 15,540.67 RANDS. Total to be received is 229,224.90 RANDS. The transaction is sent P2P once the liquidity check is done. The total amount of 229,224.90 RANDS will be sent to NED BANK.', 'WARNING', '');
+      showEightDesk();
+    }
+
+    function readEight() {
+      try {
+        const value = localStorage.getItem(EIGHT_KEY) || '';
+        if (value === 'sent' || value === 'both') {
+          localStorage.setItem(EIGHT_KEY, 'nn');
+          return 'nn';
+        }
+        return value;
+      } catch (e) { return ''; }
+    }
+
+    function saveEight(state) {
+      try { localStorage.setItem(EIGHT_KEY, state); } catch (e) {}
+    }
+
+    function applyEightFigures(state) {
+      const posted = state === 'nn' || state === 'both' || state === 'sent';
+      const both = state === 'both' || state === 'sent';
+      document.getElementById('ledgerNnEight')?.classList.toggle('hidden', !posted);
+      document.getElementById('ledgerHmrcEight')?.classList.toggle('hidden', !both);
+      document.getElementById('ledgerNedSend')?.classList.toggle('hidden', state !== 'sent');
+      if (!posted) return;
+      const bal = document.getElementById('digitalAssetBalance');
+      if (bal) bal.textContent = fmtMoney(LIQUIDITY_ZAR, 2);
+      const hero = document.querySelector('.balance-hero');
+      if (hero) hero.classList.add('statement-balance');
+      const unit = document.getElementById('balanceUnitLine');
+      if (unit) {
+        unit.className = 'text-sm font-semibold';
+        unit.innerHTML = 'RANDS <span>· NNFINANZ balance · 8% covered and added</span>';
+      }
+      const label = document.getElementById('balanceValuationLabel');
+      if (label) label.textContent = 'NNFINANZ balance';
+      const value = document.getElementById('balanceValuationValue');
+      if (value) value.textContent = fmtMoney(LIQUIDITY_ZAR, 2) + ' RANDS';
+      const ref = document.getElementById('balanceReference');
+      if (ref) ref.textContent = 'NN-LIQ-8-15540';
+      const receive = both ? RECEIVE_BOTH_ZAR : DIGITAL_ASSET_WITH_DEPOSITS;
+      const explain = document.getElementById('balanceExplain');
+      if (explain) {
+        explain.classList.remove('hidden');
+        explain.innerHTML = '<p class="font-semibold">NNFINANZ balance · 8% covered and added</p>'
+          + '<p class="font-mono text-lg font-bold mt-1">15,540.67 RANDS</p>'
+          + '<p class="mt-1">This covered 8% is added to the amount to be transferred.</p>'
+          + '<div class="liq-rows">'
+          + '<div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>'
+          + '<div><span>NNFINANZ · 5%</span><strong>9,712.92 RANDS</strong></div>'
+          + '<div><span>HMRC · 5%</span><strong>9,712.92 RANDS</strong></div>'
+          + '<div><span>NNFINANZ · 8% covered</span><strong>15,540.67 RANDS</strong></div>'
+          + '<div><span>HMRC · 8%</span><strong>15,540.67 RANDS</strong></div>'
+          + '</div>'
+          + '<div class="stmt-figure"><span>Total to be received</span><strong>' + fmtMoney(RECEIVE_BOTH_ZAR, 2) + '</strong><em>' + (both ? 'RANDS · both 8% amounts added' : 'RANDS · both 8% amounts · HMRC 8% still to add') + '</em></div>';
+      }
+      const summary = document.getElementById('summaryAssetBalance');
+      if (summary) summary.textContent = fmtMoney(receive, 2) + ' RANDS';
+      const to = document.getElementById('withdrawAmountDisplay');
+      if (to && both) to.textContent = fmtMoney(RECEIVE_BOTH_ZAR, 2) + ' RANDS';
+    }
+
+    function paintStepList(id, lines, activeIndex) {
+      const ol = document.getElementById(id);
+      if (!ol) return;
+      ol.classList.remove('hidden');
+      ol.innerHTML = lines.map((text, index) => {
+        const cls = index < activeIndex ? ' class="done"' : (index === activeIndex ? ' class="on"' : '');
+        return '<li' + cls + '>' + text + '</li>';
+      }).join('');
+    }
+
+    function paintEightSteps(lines, activeIndex) {
+      paintStepList('eightSteps', lines, activeIndex);
+    }
+
+    let eightRunning = false;
+
+    function showEightDesk() {
+      const desk = document.getElementById('liqEight');
+      if (!desk) return;
+      desk.classList.remove('hidden');
+      const state = readEight();
+      const posted = state === 'nn' || state === 'both' || state === 'sent';
+      const both = state === 'both' || state === 'sent';
+      const pct = both ? 100 : 50;
+      const bar = document.getElementById('eightBar');
+      const pctLabel = document.getElementById('eightPctLabel');
+      const lead = document.getElementById('eightLead');
+      const receive = document.getElementById('eightReceiveAmt');
+      const receiveLabel = document.getElementById('eightReceiveLabel');
+      if (bar) bar.style.width = pct + '%';
+      if (pctLabel) pctLabel.textContent = pct + '% complete';
+      if (receive) receive.textContent = fmtMoney(RECEIVE_BOTH_ZAR, 2) + ' RANDS';
+      if (receiveLabel) receiveLabel.textContent = 'Total to be received · both 8%';
+      const hmrcLabel = document.getElementById('eightHmrcLabel');
+      if (hmrcLabel) hmrcLabel.textContent = both ? 'HMRC · 8% added' : 'HMRC · 8% to complete';
+      if (lead) {
+        if (state === 'sent') lead.textContent = 'The liquidity check is complete. Both 8% amounts are added. 244,765.57 RANDS has been sent to NED BANK.';
+        else if (both) lead.textContent = 'The liquidity check is complete. NNFINANZ 8% of 15,540.67 RANDS and HMRC 8% of 15,540.67 RANDS are both added. The total to be received is 244,765.57 RANDS. Press send to pay NED BANK 1470002891.';
+        else if (posted) lead.textContent = 'The NNFINANZ balance is 15,540.67 RANDS. That 8% is covered and added. HMRC 8% of 15,540.67 RANDS is not covered yet.';
+        else lead.textContent = 'The last process is 50% complete. The 8% for NNFINANZ, 15,540.67 RANDS, has been covered and will be added to the balance. The remaining 8% of 15,540.67 RANDS is for HMRC, so the liquidity check can be completed. Both 8% amounts make the total to be received 244,765.57 RANDS.';
+      }
+      document.getElementById('eightBalance')?.classList.toggle('hidden', !posted);
+      document.getElementById('btnAddNnEight')?.classList.toggle('hidden', posted || eightRunning);
+      document.getElementById('btnSendNed')?.classList.toggle('hidden', !(state === 'nn' || state === 'both') || eightRunning);
+      document.getElementById('eightHoldWarn')?.classList.toggle('hidden', state !== 'nn');
+      const stepList = document.getElementById('eightSteps');
+      if (stepList && !eightRunning && !stepList.children.length) stepList.classList.add('hidden');
+      applyEightFigures(state);
+      if (state === 'sent') {
+        setFxProgress('aml', 50, 'Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process.', 'WARNING', 'hold');
+      } else if (both) {
+        setFxProgress('aml', 100, 'Both 8% amounts are added. Total to be received is 244,765.57 RANDS. Press send to pay NED BANK.', 'READY', 'hold');
+      } else if (posted) {
+        setFxProgress('aml', 50, 'Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Press send to open the last process.', '50%', 'hold');
+      }
+    }
+
+    function openHmrcPopup() {
+      const state = readEight();
+      if (state !== 'nn' && state !== 'both') return;
+      const modal = document.getElementById('hmrcEightModal');
+      if (modal) modal.classList.remove('hidden');
+      const title = document.getElementById('hmrcPopTitle');
+      const lead = document.getElementById('hmrcPopLead');
+      if (title) title.textContent = 'HMRC 8% is not covered';
+      if (lead) lead.textContent = 'Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.';
+      const started = eightRunning;
+      document.getElementById('btnCoverHmrcEight')?.classList.toggle('hidden', started);
+      document.getElementById('btnCloseHmrcPop')?.classList.toggle('hidden', started);
+    }
+
+    function closeHmrcPopup() {
+      if (eightRunning) return;
+      document.getElementById('hmrcEightModal')?.classList.add('hidden');
+    }
+
+    async function runEightStages(lines, readings) {
+      for (let i = 0; i < lines.length; i++) {
+        paintEightSteps(lines, i);
+        const readout = document.getElementById('liqReadout');
+        if (readout) {
+          readout.classList.remove('hidden');
+          readout.textContent = readings[i];
+        }
+        setFxProgress('aml', readings.length ? Math.round(((i + 1) / lines.length) * (readEight() === 'nn' ? 50 : 80)) : 50, readings[i], 'POSTING', 'live');
+        await waitFx(2200);
+      }
+      paintEightSteps(lines, lines.length);
+    }
+
+    async function addNnEight() {
+      if (eightRunning || readEight()) return;
+      eightRunning = true;
+      document.getElementById('btnAddNnEight')?.classList.add('hidden');
+      const lines = [
+        'Open the NNFINANZ account',
+        'Read the covered liquidity file',
+        'Confirm 8% of 194,258.39 RANDS',
+        'Match 15,540.67 RANDS to the account',
+        'Reserve the covered amount',
+        'Add 15,540.67 RANDS to the transfer',
+        'Post the NNFINANZ balance',
+        'Confirm the balance is covered and added'
+      ];
+      await runEightStages(lines, [
+        'Opening the NNFINANZ account for Shaun P Alcock…',
+        'Reading the covered 8% on the liquidity file…',
+        '8% of 194,258.39 RANDS is 15,540.67 RANDS.',
+        'Matching 15,540.67 RANDS to the NNFINANZ balance…',
+        'Reserving the covered amount on the account…',
+        'Adding 15,540.67 RANDS to the amount to be transferred…',
+        'Posting 15,540.67 RANDS on the NNFINANZ balance…',
+        'The NNFINANZ balance is 15,540.67 RANDS. The 8% is covered and added.'
+      ]);
+      saveEight('nn');
+      eightRunning = false;
+      showEightDesk();
+    }
+
+    function sendToNed() {
+      if (eightRunning || readEight() === 'sent') return;
+      if (readEight() !== 'nn' && readEight() !== 'both') return;
+      openHmrcPopup();
+    }
+
+    async function coverHmrcAndSend() {
+      if (eightRunning || readEight() === 'sent') return;
+      if (readEight() !== 'nn' && readEight() !== 'both') return;
+      eightRunning = true;
+      document.getElementById('btnCoverHmrcEight')?.classList.add('hidden');
+      document.getElementById('btnCloseHmrcPop')?.classList.add('hidden');
+      document.getElementById('btnSendNed')?.classList.add('hidden');
+      const lines = [
+        'Open the HMRC settlement desk',
+        'Read the liquidity file · Shaun P Alcock',
+        'Confirm NNFINANZ 8% is covered · 15,540.67 RANDS',
+        'Identify the uncovered HMRC 8%',
+        'Match the beneficiary · NED BANK 1470002891',
+        'Calculate the remaining 8% · 15,540.67 RANDS',
+        'Reserve 15,540.67 RANDS for HMRC',
+        'Post the HMRC 8% to the amount to be received',
+        'Reconcile both 8% amounts',
+        'Confirm the total · 244,765.57 RANDS',
+        'AML release on the completed total',
+        'Authorise the payment instruction',
+        'Send 244,765.57 RANDS to NED BANK'
+      ];
+      const readings = [
+        'Opening the HMRC settlement desk for the last process…',
+        'Reading the liquidity file for ALCOCK, SHAUN P · UTR 5512175024…',
+        'NNFINANZ 8% of 15,540.67 RANDS is covered and already on the balance.',
+        'HMRC 8% of 15,540.67 RANDS is not covered yet.',
+        'Matching the beneficiary account NED BANK 1470002891…',
+        'The remaining 8% of 194,258.39 RANDS is 15,540.67 RANDS.',
+        'Reserving 15,540.67 RANDS against the HMRC liquidity line…',
+        'Posting the HMRC 8% onto the amount to be received…',
+        'Reconciling NNFINANZ 15,540.67 RANDS and HMRC 15,540.67 RANDS…',
+        'The total to be received is 244,765.57 RANDS.',
+        'Running the release check on the completed international payment…',
+        'Authorising the payment instruction to NED BANK…',
+        'Sending 244,765.57 RANDS to NED BANK 1470002891…'
+      ];
+      const phases = ['Desk', 'Desk', 'Covered', 'Warning', 'Account', 'Calculate', 'Reserve', 'Post', 'Reconcile', 'Total', 'Release', 'Authorise', 'Send'];
+      for (let i = 0; i < lines.length; i++) {
+        paintStepList('hmrcPopSteps', lines, i);
+        const readout = document.getElementById('hmrcPopReadout');
+        const phase = document.getElementById('hmrcPopPhase');
+        const bar = document.getElementById('hmrcPopBar');
+        const pageBar = document.getElementById('eightBar');
+        const pct = Math.round(50 + ((i + 1) / lines.length) * 50);
+        if (readout) readout.textContent = readings[i];
+        if (phase) phase.textContent = phases[i] + ' · ' + pct + '%';
+        if (bar) bar.style.width = pct + '%';
+        if (pageBar) pageBar.style.width = pct + '%';
+        const pctLabel = document.getElementById('eightPctLabel');
+        if (pctLabel) pctLabel.textContent = pct + '% complete';
+        setFxProgress('aml', pct, readings[i], phases[i].toUpperCase(), 'live');
+        await waitFx(2400);
+      }
+      paintStepList('hmrcPopSteps', lines, lines.length);
+      saveEight('nn');
+      eightRunning = false;
+      const title = document.getElementById('hmrcPopTitle');
+      const lead = document.getElementById('hmrcPopLead');
+      const readout = document.getElementById('hmrcPopReadout');
+      const phase = document.getElementById('hmrcPopPhase');
+      if (title) title.textContent = 'HMRC 8% is not covered';
+      if (lead) lead.textContent = 'Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.';
+      if (readout) readout.textContent = 'Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it.';
+      if (phase) phase.textContent = 'Last process · waiting';
+      document.getElementById('btnCoverHmrcEight')?.classList.remove('hidden');
+      document.getElementById('btnCloseHmrcPop')?.classList.remove('hidden');
+      const popBar = document.getElementById('hmrcPopBar');
+      if (popBar) popBar.style.width = '50%';
+      showEightDesk();
     }
 
     async function readSharedLiquidity() {
@@ -3799,6 +4146,10 @@
     document.getElementById('btnP2pFace')?.addEventListener('click', () => { startP2pFace(); });
     document.getElementById('btnConfirmTx')?.addEventListener('click', () => { confirmP2pTransfer(); });
     document.getElementById('btnStartLiquidity')?.addEventListener('click', () => { runLiquidityProcess(); });
+    document.getElementById('btnAddNnEight')?.addEventListener('click', () => { addNnEight(); });
+    document.getElementById('btnSendNed')?.addEventListener('click', () => { sendToNed(); });
+    document.getElementById('btnCoverHmrcEight')?.addEventListener('click', () => { coverHmrcAndSend(); });
+    document.getElementById('btnCloseHmrcPop')?.addEventListener('click', () => { closeHmrcPopup(); });
     setInterval(() => {
       const pending = document.getElementById('screenPending');
       if (!pending || !pending.classList.contains('active') || readLiquidityLocal()) return;
