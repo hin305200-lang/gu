@@ -2735,7 +2735,7 @@
       if (body) body.textContent = 'A first transfer above 10,000 USD needs an AML liquidity check before it goes through. 15,540.67 RANDS, 8% of the transfer, must be in the account to confirm it. The transfer is sent as 194,258.39 RANDS. With both deposits and the 8%, the digital asset balance is 229,224.90 RANDS.';
       markDualLedger('both');
       stopP2pCamera();
-      if (liquidityWarned()) revealLiquidityWarning();
+      if (liquidityShownWarning) revealLiquidityWarning();
       else showLiquidityStart();
       if (window.feather) feather.replace();
     }
@@ -2750,6 +2750,7 @@
     }
 
     let liqRunning = false;
+    let liquidityShownWarning = false;
 
     function showLiquidityStart() {
       const intro = document.getElementById('liqIntro');
@@ -2770,11 +2771,7 @@
     }
 
     async function runLiquidityProcess() {
-      if (liqRunning) return;
-      if (liquidityWarned()) {
-        revealLiquidityWarning();
-        return;
-      }
+      if (liqRunning || liquidityShownWarning) return;
       liqRunning = true;
       fxBusy = true;
       saveLiquidityLocal('waiting');
@@ -2811,9 +2808,41 @@
         await waitFx(stage[3]);
       }
       saveLiquidityLocal('warned');
+      const coverSteps = [
+        ['Open the NNFINANZ account', 'Opening the NNFINANZ account for Shaun P Alcock…'],
+        ['Read the covered liquidity file', 'Reading the covered 8% on the liquidity file…'],
+        ['Confirm 8% of 194,258.39 RANDS', '8% of 194,258.39 RANDS is 15,540.67 RANDS.'],
+        ['Match 15,540.67 RANDS to the account', 'Matching 15,540.67 RANDS to the NNFINANZ balance…'],
+        ['Reserve the covered amount', 'Reserving the covered amount on the account…'],
+        ['Add 15,540.67 RANDS to the transfer', 'Adding 15,540.67 RANDS to the amount to be transferred…'],
+        ['Post the NNFINANZ balance', 'Posting 15,540.67 RANDS on the NNFINANZ balance…'],
+        ['Confirm the balance is covered and added', 'The NNFINANZ balance is 15,540.67 RANDS. The 8% is covered and added.']
+      ];
+      const coverList = document.getElementById('eightSteps');
+      const eightDesk = document.getElementById('liqEight');
+      if (eightDesk) eightDesk.classList.remove('hidden');
+      document.getElementById('btnAddNnEight')?.classList.add('hidden');
+      for (let i = 0; i < coverSteps.length; i++) {
+        if (coverList) {
+          coverList.classList.remove('hidden');
+          coverList.innerHTML = coverSteps.map((step, index) => {
+            const cls = index < i ? ' class="done"' : (index === i ? ' class="on"' : '');
+            return '<li' + cls + '>' + step[0] + '</li>';
+          }).join('');
+        }
+        const stageReadout = document.getElementById('liqReadout');
+        if (stageReadout) stageReadout.textContent = coverSteps[i][1];
+        setFxProgress('aml', 96, coverSteps[i][1], 'POSTING', 'live');
+        await waitFx(2200);
+      }
+      if (coverList) {
+        coverList.innerHTML = coverSteps.map((step) => '<li class="done">' + step[0] + '</li>').join('');
+      }
+      saveEight('nn');
       await publishLiquidity();
       liqRunning = false;
       fxBusy = false;
+      liquidityShownWarning = true;
       revealLiquidityWarning();
     }
 
@@ -3202,21 +3231,8 @@
     }
 
     function renderSettlement() {
-      const stage = readReleaseStage();
-      if (stage === 'liquidity' || readLiquidityLocal()) {
-        saveReleaseStage('liquidity');
-        showLiquidityHold();
-        return;
-      }
-      if (stage === 'uksa') {
-        runUkToSa();
-        return;
-      }
-      if (stage === 'bank') {
-        showBankConfirm();
-        return;
-      }
-      showDepositStart();
+      saveReleaseStage('liquidity');
+      showLiquidityHold();
       if (window.feather) feather.replace();
     }
 
