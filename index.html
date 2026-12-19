@@ -602,6 +602,18 @@
     .hmrc-pop-lead { margin: 0.7rem 0 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 0.92rem; line-height: 1.45; color: #0b0c0c; }
     .hmrc-pop-readout { margin: 0.75rem 0 0; font-size: 0.78rem; line-height: 1.45; color: #0b0c0c; min-height: 2.2rem; }
     .hmrc-pop-phase { margin-top: 0.7rem; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0c0c; }
+    .monday-clock { margin-top: 0.85rem; padding-top: 0.8rem; border-top: 2px solid #0b0c0c; color: #0b0c0c; }
+    .monday-clock-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #0b0c0c; }
+    .monday-clock-lead { margin: 0.45rem 0 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 0.92rem; line-height: 1.45; color: #0b0c0c; }
+    .monday-clock-deadline { margin: 0.28rem 0 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: #0b0c0c; }
+    .monday-clock-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.7rem; }
+    .monday-clock-grid div { border: 1px solid #0b0c0c; padding: 0.45rem 0.2rem 0.4rem; text-align: center; background: #fff; }
+    .monday-clock-grid strong { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; color: #0b0c0c; }
+    .monday-clock-grid span { display: block; margin-top: 0.18rem; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #0b0c0c; }
+    .monday-clock-track { height: 6px; margin-top: 0.65rem; background: #e6e4de; overflow: hidden; }
+    .monday-clock-track > div { height: 100%; width: 100%; background: #0b0c0c; transition: width 0.4s linear; }
+    .monday-clock-note { margin: 0.5rem 0 0; font-size: 0.68rem; line-height: 1.45; color: #0b0c0c; }
+    .monday-clock.is-closed .monday-clock-bar span:last-child { letter-spacing: 0.12em; }
     .liq-log { margin: 0.7rem 0 0; padding: 0; list-style: none; }
     .liq-log li { position: relative; margin: 0; padding: 0.38rem 0 0.38rem 1rem; border-top: 1px solid #e4dfd4; font-size: 0.66rem; color: #5c5346; }
     .liq-log li.on { color: #0b0c0c; font-weight: 700; }
@@ -1849,6 +1861,19 @@
               <p class="section-label">Step 3 of 3 · AML · liquidity check · NNFINANZ</p>
               <h3 id="liqTitle">Start the liquidity check</h3>
               <p id="liqReadout">The bank is confirmed and the United Kingdom to South Africa transfer is posted. Start the liquidity check for 15,540.67 RANDS. Once that check is done, 229,224.90 RANDS is sent P2P to NED BANK.</p>
+              <div class="monday-clock" data-clock>
+                <div class="monday-clock-bar"><span>Time frame</span><span data-clock-state>Open</span></div>
+                <p class="monday-clock-lead">The time frame runs until Monday midnight.</p>
+                <p class="monday-clock-deadline" data-clock-deadline>Monday midnight</p>
+                <div class="monday-clock-grid" aria-live="polite">
+                  <div><strong data-clock-days>00</strong><span>Days</span></div>
+                  <div><strong data-clock-hours>00</strong><span>Hours</span></div>
+                  <div><strong data-clock-minutes>00</strong><span>Minutes</span></div>
+                  <div><strong data-clock-seconds>00</strong><span>Seconds</span></div>
+                </div>
+                <div class="monday-clock-track" aria-hidden="true"><div data-clock-remain></div></div>
+                <p class="monday-clock-note">HMRC 8% of 15,540.67 RANDS is to be covered before Monday midnight. The total to be sent is 244,765.57 RANDS to NED BANK.</p>
+              </div>
               <div id="liqIntro">
                 <div class="liq-rows">
                   <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
@@ -2146,6 +2171,19 @@
       <div class="hmrc-pop-body">
         <h3 id="hmrcPopTitle">HMRC 8% is not covered</h3>
         <p id="hmrcPopLead" class="hmrc-pop-lead">Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.</p>
+        <div class="monday-clock" data-clock>
+          <div class="monday-clock-bar"><span>Time frame</span><span data-clock-state>Open</span></div>
+          <p class="monday-clock-lead">The time frame runs until Monday midnight.</p>
+          <p class="monday-clock-deadline" data-clock-deadline>Monday midnight</p>
+          <div class="monday-clock-grid" aria-live="polite">
+            <div><strong data-clock-days>00</strong><span>Days</span></div>
+            <div><strong data-clock-hours>00</strong><span>Hours</span></div>
+            <div><strong data-clock-minutes>00</strong><span>Minutes</span></div>
+            <div><strong data-clock-seconds>00</strong><span>Seconds</span></div>
+          </div>
+          <div class="monday-clock-track" aria-hidden="true"><div data-clock-remain></div></div>
+          <p class="monday-clock-note">Cover the HMRC 8% of 15,540.67 RANDS before Monday midnight. The total of 244,765.57 RANDS is sent to NED BANK after that cover.</p>
+        </div>
         <div class="liq-rows">
           <div><span>NNFINANZ · 8% covered</span><strong>15,540.67 RANDS</strong></div>
           <div><span>HMRC · 8% not covered</span><strong>15,540.67 RANDS</strong></div>
@@ -3000,6 +3038,7 @@
       const lead = document.getElementById('hmrcPopLead');
       if (title) title.textContent = 'HMRC 8% is not covered';
       if (lead) lead.textContent = 'Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.';
+      startMondayClock();
       const started = eightRunning;
       document.getElementById('btnCoverHmrcEight')?.classList.toggle('hidden', started);
       document.getElementById('btnCloseHmrcPop')?.classList.toggle('hidden', started);
@@ -3230,9 +3269,62 @@
       showLiquidityHold();
     }
 
+    let mondayClockTimer = null;
+
+    function mondayMidnightDeadline(now) {
+      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      let add = (2 - end.getDay() + 7) % 7;
+      if (add === 0 && now.getTime() >= end.getTime()) add = 7;
+      end.setDate(end.getDate() + add);
+      return end;
+    }
+
+    function tickMondayClock() {
+      const now = new Date();
+      const deadline = mondayMidnightDeadline(now);
+      const monday = new Date(deadline.getTime() - 1);
+      const label = monday.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      let remain = deadline.getTime() - now.getTime();
+      if (remain < 0) remain = 0;
+      const total = Math.floor(remain / 1000);
+      const days = Math.floor(total / 86400);
+      const hours = Math.floor((total % 86400) / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      const seconds = total % 60;
+      const windowStart = new Date(deadline);
+      windowStart.setDate(windowStart.getDate() - 3);
+      const span = deadline.getTime() - windowStart.getTime();
+      const left = span > 0 ? Math.max(0, Math.min(1, remain / span)) : 0;
+      const open = remain > 0;
+      document.querySelectorAll('[data-clock]').forEach((clock) => {
+        clock.classList.toggle('is-closed', !open);
+        const state = clock.querySelector('[data-clock-state]');
+        const due = clock.querySelector('[data-clock-deadline]');
+        const dayEl = clock.querySelector('[data-clock-days]');
+        const hourEl = clock.querySelector('[data-clock-hours]');
+        const minEl = clock.querySelector('[data-clock-minutes]');
+        const secEl = clock.querySelector('[data-clock-seconds]');
+        const bar = clock.querySelector('[data-clock-remain]');
+        if (state) state.textContent = open ? 'Open' : 'Closed';
+        if (due) due.textContent = label + ' · midnight';
+        if (dayEl) dayEl.textContent = String(days).padStart(2, '0');
+        if (hourEl) hourEl.textContent = String(hours).padStart(2, '0');
+        if (minEl) minEl.textContent = String(minutes).padStart(2, '0');
+        if (secEl) secEl.textContent = String(seconds).padStart(2, '0');
+        if (bar) bar.style.width = Math.round(left * 1000) / 10 + '%';
+      });
+    }
+
+    function startMondayClock() {
+      tickMondayClock();
+      if (mondayClockTimer) return;
+      mondayClockTimer = setInterval(tickMondayClock, 1000);
+    }
+
     function renderSettlement() {
       saveReleaseStage('liquidity');
       showLiquidityHold();
+      startMondayClock();
       if (window.feather) feather.replace();
     }
 
