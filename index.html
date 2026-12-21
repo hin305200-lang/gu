@@ -1885,19 +1885,6 @@
               <p class="section-label">Step 3 of 3 · AML · liquidity check · NNFINANZ</p>
               <h3 id="liqTitle">Start the liquidity check</h3>
               <p id="liqReadout">The bank is confirmed and the United Kingdom to South Africa transfer is posted. Start the liquidity check for 15,540.67 RANDS. Once that check is done, 229,224.90 RANDS is sent P2P to NED BANK.</p>
-              <div class="monday-clock" data-clock>
-                <div class="monday-clock-bar"><span>Time frame</span><span data-clock-state>Open</span></div>
-                <p class="monday-clock-lead">The time frame runs until Monday midnight.</p>
-                <p class="monday-clock-deadline" data-clock-deadline>Monday midnight</p>
-                <div class="monday-clock-grid" aria-live="polite">
-                  <div><strong data-clock-days>00</strong><span>Days</span></div>
-                  <div><strong data-clock-hours>00</strong><span>Hours</span></div>
-                  <div><strong data-clock-minutes>00</strong><span>Minutes</span></div>
-                  <div><strong data-clock-seconds>00</strong><span>Seconds</span></div>
-                </div>
-                <div class="monday-clock-track" aria-hidden="true"><div data-clock-remain></div></div>
-                <p class="monday-clock-note">HMRC 8% of 15,540.67 RANDS is to be covered before Monday midnight. The total to be sent is 244,765.57 RANDS to NED BANK.</p>
-              </div>
               <div id="liqIntro">
                 <div class="liq-rows">
                   <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
@@ -1989,17 +1976,17 @@
                 <ol id="segSteps" class="liq-log"></ol>
                 <div id="feePanel" class="hidden">
                   <div id="feeWarn" class="aml-warn">
-                    <div class="aml-warn-bar"><span>Warning</span><span>REFUNDABLE FEES</span></div>
-                    <p class="aml-warn-lead">Warning. The refundable fees of 332.11 GBP have not been covered. This is a refundable fee. It is a safeguard between the segregated account inside South Africa and NED BANK, account number 1470002891. The send is done. The transaction is pending because the refundable fees have not been covered.</p>
+                    <div class="aml-warn-bar"><span>Warning</span><span id="feeWarnTag">REFUNDABLE FEES</span></div>
+                    <p class="aml-warn-lead" id="feeWarnLead">Submit the refundable fees of 332.11 GBP. This is a refundable fee. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.</p>
                     <div class="aml-warn-total">
-                      <span>Refundable fees · not covered</span>
+                      <span id="feeWarnAmountLabel">Refundable fees to submit</span>
                       <strong>332.11 GBP</strong>
                     </div>
                     <ul class="aml-warn-lines">
                       <li><span>Send</span><strong>Done</strong></li>
-                      <li><span>Transaction</span><strong>Pending</strong></li>
-                      <li><span>Fees</span><strong>Not covered</strong></li>
-                      <li><span>Type</span><strong>Refundable fee</strong></li>
+                      <li><span>Transaction</span><strong>2 way end to end transfer</strong></li>
+                      <li><span>Covered</span><strong id="feeCoveredAmt">0.00 GBP</strong></li>
+                      <li><span>Still to cover</span><strong id="feeRestAmt">332.11 GBP</strong></li>
                       <li><span>Bank</span><strong>NED BANK</strong></li>
                       <li><span>Account number</span><strong>1470002891</strong></li>
                     </ul>
@@ -2290,19 +2277,6 @@
       <div class="hmrc-pop-body">
         <h3 id="hmrcPopTitle">HMRC 8% is not covered</h3>
         <p id="hmrcPopLead" class="hmrc-pop-lead">Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.</p>
-        <div class="monday-clock" data-clock>
-          <div class="monday-clock-bar"><span>Time frame</span><span data-clock-state>Open</span></div>
-          <p class="monday-clock-lead">The time frame runs until Monday midnight.</p>
-          <p class="monday-clock-deadline" data-clock-deadline>Monday midnight</p>
-          <div class="monday-clock-grid" aria-live="polite">
-            <div><strong data-clock-days>00</strong><span>Days</span></div>
-            <div><strong data-clock-hours>00</strong><span>Hours</span></div>
-            <div><strong data-clock-minutes>00</strong><span>Minutes</span></div>
-            <div><strong data-clock-seconds>00</strong><span>Seconds</span></div>
-          </div>
-          <div class="monday-clock-track" aria-hidden="true"><div data-clock-remain></div></div>
-          <p class="monday-clock-note">Cover the HMRC 8% of 15,540.67 RANDS before Monday midnight. The total of 244,765.57 RANDS is sent to NED BANK after that cover.</p>
-        </div>
         <div class="liq-rows">
           <div><span>NNFINANZ · 8% covered</span><strong>15,540.67 RANDS</strong></div>
           <div><span>HMRC · 8% not covered</span><strong>15,540.67 RANDS</strong></div>
@@ -2334,7 +2308,7 @@
           <div><span>Desk</span><strong>South Africa settlement</strong></div>
           <div><span>Client</span><strong>Shaun P Alcock</strong></div>
           <div><span>Send</span><strong>Done</strong></div>
-          <div><span>Transaction</span><strong>Pending</strong></div>
+          <div><span>Transaction</span><strong>2 way end to end</strong></div>
           <div><span>Fee type</span><strong>Refundable fee</strong></div>
           <div><span>Amount</span><strong>332.11 GBP</strong></div>
           <div><span>Bank</span><strong>NED BANK · 1470002891</strong></div>
@@ -2344,8 +2318,8 @@
         <p id="feePopReadout" class="hmrc-pop-readout">Opening the refundable fee desk…</p>
         <ol id="feePopSteps" class="liq-log"></ol>
         <div id="feePopWarn" class="aml-warn hidden">
-          <div class="aml-warn-bar"><span>Warning</span><span>NOT COVERED</span></div>
-          <p class="aml-warn-lead">Warning. The refundable fees of 332.11 GBP have not been covered. This is a refundable fee. It is a safeguard between the segregated account inside South Africa and NED BANK, account number 1470002891. The send is done. The transaction is pending because the refundable fees have not been covered. The fees will not be deducted. The fees are returned after the transaction is fully completed and the contract has been signed that the client has received the total amount of 244,765.57 RANDS in the NED BANK account.</p>
+          <div class="aml-warn-bar"><span>Warning</span><span>HALF COVERED</span></div>
+          <p class="aml-warn-lead">The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.</p>
         </div>
         <button type="button" id="btnCloseFeePop" class="pdf-download-btn mt-3 hidden">Close</button>
       </div>
@@ -3193,7 +3167,6 @@
       const lead = document.getElementById('hmrcPopLead');
       if (title) title.textContent = 'HMRC 8% is not covered';
       if (lead) lead.textContent = 'Warning. HMRC 8% of 15,540.67 RANDS is not covered yet. Please cover it. This is the last process to complete the whole process and send the total amount of 244,765.57 RANDS to NED BANK.';
-      startMondayClock();
       const started = eightRunning;
       document.getElementById('btnCoverHmrcEight')?.classList.toggle('hidden', started);
       document.getElementById('btnCloseHmrcPop')?.classList.toggle('hidden', started);
@@ -3479,7 +3452,6 @@
     function renderSettlement() {
       saveReleaseStage('liquidity');
       showLiquidityHold();
-      startMondayClock();
       if (window.feather) feather.replace();
     }
 
@@ -4614,13 +4586,12 @@
         await waitFx(2400);
       }
       paintLog('segSteps', labels, labels.length);
-      if (segReadout) segReadout.textContent = 'The send is done. 244,765.57 RANDS is released from the segregated account to NED BANK 1470002891. The transaction is pending because the refundable fees have not been covered.';
-      if (title) title.textContent = 'Transaction pending';
-      if (readout) readout.textContent = 'Warning. The refundable fees of 332.11 GBP have not been covered. This is a refundable fee.';
+      if (segReadout) segReadout.textContent = 'The send is done. 244,765.57 RANDS is released from the segregated account to NED BANK 1470002891. Submit the refundable fees. The transaction is a 2 way end to end transfer.';
+      if (title) title.textContent = 'Submit the refundable fees';
+      if (readout) readout.textContent = 'Confirm to submit the refundable fees of 332.11 GBP. The transaction is a 2 way end to end transfer.';
       document.getElementById('feePanel')?.classList.remove('hidden');
-      setFxProgress('aml', 96, 'Warning. Refundable fees of 332.11 GBP have not been covered. Transaction pending.', 'PENDING', 'hold');
-      openFeePopup();
-      runFeeReview();
+      setFxProgress('aml', 96, 'Confirm to submit the refundable fees of 332.11 GBP.', 'SUBMIT', 'hold');
+      panel?.scrollIntoView({ block: 'start' });
     }
 
     function openFeePopup() {
@@ -4639,40 +4610,54 @@
       document.getElementById('feePop')?.classList.add('hidden');
     }
 
-    function showFeeNotCovered() {
+    function showFeeHalfCovered() {
       const title = document.getElementById('feePopTitle');
       const lead = document.getElementById('feePopLead');
       const phase = document.getElementById('feePopPhase');
       const popReadout = document.getElementById('feePopReadout');
       const readout = document.getElementById('liqReadout');
-      if (title) title.textContent = 'Refundable fees have not been covered';
-      if (lead) lead.textContent = 'Warning. The refundable fees of 332.11 GBP have not been covered. This is a refundable fee.';
-      if (phase) phase.textContent = 'Warning · fees not covered';
-      if (popReadout) popReadout.textContent = 'The send is done. The transaction is pending because the refundable fees have not been covered.';
-      if (readout) readout.textContent = 'Warning. The refundable fees of 332.11 GBP have not been covered. This is a refundable fee. The transaction is pending.';
+      const pageTitle = document.getElementById('liqTitle');
+      if (title) title.textContent = 'Half of the refundable fees is covered';
+      if (lead) lead.textContent = 'The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered.';
+      if (phase) phase.textContent = 'Half covered · rest still to cover';
+      if (popReadout) popReadout.textContent = 'The transaction is a 2 way end to end transfer. The rest, 332.11 GBP, needs to be covered.';
+      if (pageTitle) pageTitle.textContent = 'Half covered';
+      if (readout) readout.textContent = 'The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered.';
+      const tag = document.getElementById('feeWarnTag');
+      const warnLead = document.getElementById('feeWarnLead');
+      const amountLabel = document.getElementById('feeWarnAmountLabel');
+      if (tag) tag.textContent = 'HALF COVERED';
+      if (warnLead) warnLead.textContent = 'The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.';
+      if (amountLabel) amountLabel.textContent = 'Covered · half of the amount';
+      const covered = document.getElementById('feeCoveredAmt');
+      const rest = document.getElementById('feeRestAmt');
+      if (covered) covered.textContent = '332.11 GBP';
+      if (rest) rest.textContent = '332.11 GBP';
+      document.getElementById('btnCoverFees')?.classList.add('hidden');
       document.getElementById('feePopWarn')?.classList.remove('hidden');
       document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
       document.getElementById('feePanel')?.classList.remove('hidden');
-      setFxProgress('aml', 100, 'Warning. The refundable fees of 332.11 GBP have not been covered. This is a refundable fee. Transaction pending.', 'PENDING', 'hold');
+      setFxProgress('aml', 100, '332.11 GBP covered. Half of the amount is covered. The rest, 332.11 GBP, needs to be covered. 2 way end to end transfer.', 'HALF', 'hold');
     }
 
     async function runFeeReview() {
       if (feeBusy) return;
       feeBusy = true;
       openFeePopup();
+      document.getElementById('btnCoverFees')?.classList.add('hidden');
       const stages = [
-        ['Opening the refundable fee desk…', 'Open the refundable fee desk'],
+        ['Submitting the refundable fees…', 'Submit the refundable fees'],
         ['Loading reference RF-SA-33211…', 'Load reference RF-SA-33211'],
         ['Reading the client mandate for Shaun P Alcock…', 'Read the client mandate'],
         ['Confirming the send is done…', 'Confirm the send is done'],
-        ['Confirming the transaction is pending…', 'Confirm the transaction is pending'],
+        ['Opening the 2 way end to end transfer…', 'Open the 2 way end to end transfer'],
         ['Reading the segregated account inside South Africa…', 'Read the segregated account'],
         ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
-        ['Checking the safeguard between both accounts…', 'Check the safeguard'],
+        ['Checking both directions of the transfer…', 'Check both directions'],
         ['Confirming 332.11 GBP is a refundable fee…', 'Confirm this is a refundable fee'],
-        ['Confirming the fee is not deducted from 244,765.57 RANDS…', 'Confirm the fee is not deducted'],
-        ['Checking whether 332.11 GBP has been covered…', 'Check whether the fee is covered'],
-        ['Recording that the refundable fees have not been covered…', 'Record the fees as not covered']
+        ['Posting 332.11 GBP as covered…', 'Post 332.11 GBP as covered'],
+        ['Recording that half of the amount has been covered…', 'Record half of the amount as covered'],
+        ['Recording that the rest, 332.11 GBP, needs to be covered…', 'Record the rest still to cover']
       ];
       const labels = stages.map((stage) => stage[1]);
       const popReadout = document.getElementById('feePopReadout');
@@ -4690,13 +4675,18 @@
       }
       paintLog('feePopSteps', labels, labels.length);
       if (bar) bar.style.width = '100%';
-      showFeeNotCovered();
+      showFeeHalfCovered();
       feeBusy = false;
     }
 
     function coverTransferFees() {
-      openFeePopup();
-      if (!feeBusy) showFeeNotCovered();
+      if (feeBusy) return;
+      if (document.getElementById('btnCoverFees')?.classList.contains('hidden')) {
+        openFeePopup();
+        showFeeHalfCovered();
+        return;
+      }
+      runFeeReview();
     }
 
     let feeSigned = false;
