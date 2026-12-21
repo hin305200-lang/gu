@@ -527,6 +527,18 @@
     .p2p-face { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.7rem; }
     .p2p-face-ring { position: relative; width: 112px; height: 112px; flex: none; }
     .p2p-face-ring video, .p2p-face-fallback { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; border-radius: 999px; background: #eceae4; }
+    .sa-send, .seg-desk { margin-top: 0.85rem; padding-top: 0.8rem; border-top: 2px solid #0b0c0c; color: #0b0c0c; }
+    .sa-send h3, .seg-desk h3 { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.05rem; font-weight: 700; color: #0b0c0c; }
+    .sa-send p, .seg-desk p { margin: 0.45rem 0 0; font-size: 0.78rem; line-height: 1.5; color: #0b0c0c; }
+    .seg-explain { margin-top: 0.7rem; padding-top: 0.65rem; border-top: 1px solid #d5d2cb; }
+    .seg-explain strong { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0c0c; }
+    .sa-face-steps { margin: 0.55rem 0 0; padding: 0; list-style: none; }
+    .sa-face-steps li { padding: 0.28rem 0; border-top: 1px solid #e4dfd4; font-size: 0.68rem; color: #0b0c0c; }
+    .sa-face-steps li.on { font-weight: 700; }
+    .sa-face-steps li.done::before { content: "✓ "; }
+    .sa-sent { margin-top: 0.75rem; padding-top: 0.7rem; border-top: 2px solid #0b0c0c; }
+    .sa-sent span { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0c0c; }
+    .sa-sent strong { display: block; margin-top: 0.2rem; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.2rem; color: #0b0c0c; }
     .liq-hold { margin-top: 0.75rem; padding: 0.8rem; border: 1px solid #0b0c0c; border-radius: 0.45rem; background: #fff; color: #0b0c0c; }
     .liq-hold h3, .liq-hold p, .liq-hold span, .liq-hold strong { color: #0b0c0c; }
     .liq-hold h3 { margin: 0; font-size: 0.92rem; }
@@ -1732,7 +1744,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">First confirm the bank account with Face ID. The funds are then sent from the United Kingdom to South Africa. After that transfer, start the AML liquidity check.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Start the liquidity check to send the funds to South Africa. Confirm the send with a face scan. The total is then released from the segregated account to NED BANK.</p>
           </div>
         </div>
 
@@ -1887,6 +1899,96 @@
                   <em>RANDS · total to be received</em>
                 </div>
                 <button type="button" id="btnStartLiquidity" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Start liquidity check</button>
+              </div>
+              <div id="saSendPanel" class="sa-send hidden">
+                <p class="section-label">Sending funds to South Africa</p>
+                <h3 id="saSendTitle">Sending funds to South Africa</h3>
+                <p id="saSendReadout">Sending is loading. The funds are being prepared for South Africa.</p>
+                <ol id="saSendSteps" class="liq-log"></ol>
+                <div id="saConfirmBox" class="hidden">
+                  <div class="liq-rows">
+                    <div><span>From</span><strong>United Kingdom</strong></div>
+                    <div><span>To</span><strong>South Africa</strong></div>
+                    <div><span>Beneficiary</span><strong>Shaun P Alcock</strong></div>
+                    <div><span>Bank</span><strong>NED BANK</strong></div>
+                    <div><span>Account number</span><strong>1470002891</strong></div>
+                    <div><span>Amount</span><strong>194,258.39 RANDS</strong></div>
+                  </div>
+                  <button type="button" id="btnConfirmSaSend" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Confirm sending funds to South Africa</button>
+                </div>
+                <div id="saFaceBox" class="hidden">
+                  <p>Face scan confirms the send to South Africa for Shaun P Alcock, NED BANK 1470002891.</p>
+                  <div class="p2p-face">
+                    <div class="p2p-face-ring">
+                      <svg viewBox="0 0 112 112" class="h-full w-full">
+                        <circle cx="56" cy="56" r="50" fill="none" stroke="#dee0e2" stroke-width="4"/>
+                        <circle id="saFaceRing" cx="56" cy="56" r="50" fill="none" stroke="#0b0c0c" stroke-width="4" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 56 56)"/>
+                      </svg>
+                      <video id="saFaceVideo" class="hidden" playsinline muted autoplay></video>
+                      <div id="saFaceFallback" class="p2p-face-fallback"></div>
+                    </div>
+                    <div>
+                      <p id="saFaceStatus" class="text-sm font-semibold text-gov-text">Face scan required</p>
+                      <p class="p2p-note">Liveness · landmark match · account holder · NED BANK 1470002891.</p>
+                      <button type="button" id="btnSaFace" class="withdraw-btn mt-2 rounded-md px-3 py-2 text-xs font-semibold text-white">Scan face to confirm</button>
+                    </div>
+                  </div>
+                  <ol id="saFaceSteps" class="sa-face-steps">
+                    <li data-face="camera">Open the secure camera</li>
+                    <li data-face="live">Liveness check</li>
+                    <li data-face="mark">Read the facial landmarks</li>
+                    <li data-face="name">Match Shaun P Alcock</li>
+                    <li data-face="bank">Confirm NED BANK 1470002891</li>
+                    <li data-face="approve">Approve the send to South Africa</li>
+                  </ol>
+                </div>
+                <div id="saSentBox" class="sa-sent hidden">
+                  <span>Sent and done</span>
+                  <strong>Funds sent to South Africa</strong>
+                  <p>194,258.39 RANDS has been sent to South Africa for Shaun P Alcock · NED BANK · 1470002891. The face scan confirmed the send.</p>
+                </div>
+              </div>
+              <div id="segPanel" class="seg-desk hidden">
+                <p class="section-label">Segregated account · South Africa</p>
+                <h3 id="segTitle">Send funds from the segregated account</h3>
+                <div class="seg-explain">
+                  <strong>Segregated account</strong>
+                  <p>A segregated account is an account held separately from the firm’s own money. The funds in it belong to the client and are kept apart, so they are not mixed with operating funds. This segregated account is inside South Africa. The transfer to NED BANK is settled from that account.</p>
+                </div>
+                <div class="p2p-account">
+                  <span>Bank</span>
+                  <strong>NED BANK</strong>
+                  <em>Account number</em>
+                  <em>1470002891</em>
+                </div>
+                <div class="stmt-figure">
+                  <span>Total to be received</span>
+                  <strong>244,765.57</strong>
+                  <em>RANDS · NED BANK · 1470002891</em>
+                </div>
+                <p id="segReadout">Opening the segregated account inside South Africa…</p>
+                <ol id="segSteps" class="liq-log"></ol>
+                <div id="feePanel" class="hidden">
+                  <div class="seg-explain">
+                    <strong>Transfer fees</strong>
+                    <p>The transfer fees of 332.11 GBP must be covered. These fees will not be deducted. This is not a payment amount taken from the total. The amount of 332.11 GBP is requested from the segregated account for the transfer to settle between NED BANK and the segregated account inside South Africa.</p>
+                  </div>
+                  <div class="liq-rows">
+                    <div><span>Fees to cover</span><strong>332.11 GBP</strong></div>
+                    <div><span>Deducted from the transfer</span><strong>No · not a payment</strong></div>
+                    <div><span>Requested from</span><strong>Segregated account · South Africa</strong></div>
+                    <div><span>Settlement</span><strong>NED BANK and the segregated account</strong></div>
+                    <div><span>Total to be received</span><strong>244,765.57 RANDS</strong></div>
+                  </div>
+                  <p id="feeReadout">Cover 332.11 GBP from the segregated account. The fees will not be deducted from 244,765.57 RANDS.</p>
+                  <ol id="feeSteps" class="liq-log hidden"></ol>
+                  <button type="button" id="btnCoverFees" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Cover 332.11 GBP</button>
+                  <div id="feeDone" class="sa-sent hidden">
+                    <span>Fees covered</span>
+                    <strong>332.11 GBP</strong>
+                    <p>332.11 GBP is covered. The fees were not deducted, because this is not a payment amount. 332.11 GBP was requested from the segregated account for the transfer to settle between NED BANK and the segregated account inside South Africa. The total to be received remains 244,765.57 RANDS.</p>
+                  </div>
+                </div>
               </div>
               <ol id="liqSteps" class="liq-log hidden">
                 <li data-liq="desk">Open the NNFINANZ liquidity desk</li>
@@ -2789,6 +2891,10 @@
 
     let liqRunning = false;
     let liquidityShownWarning = false;
+    let saFaceStream = null;
+    let saFaceTimer = null;
+    let saSendBusy = false;
+    let feeBusy = false;
 
     function showLiquidityStart() {
       const intro = document.getElementById('liqIntro');
@@ -2800,6 +2906,9 @@
       if (steps) steps.classList.add('hidden');
       if (warning) warning.classList.add('hidden');
       document.getElementById('liqEight')?.classList.add('hidden');
+      document.getElementById('saSendPanel')?.classList.add('hidden');
+      document.getElementById('segPanel')?.classList.add('hidden');
+      stopSaFaceCamera();
       if (title) {
         title.classList.remove('hidden');
         title.textContent = 'Start the liquidity check';
@@ -4253,7 +4362,241 @@
     document.getElementById('p2pBank')?.addEventListener('change', refreshP2pButton);
     document.getElementById('btnP2pFace')?.addEventListener('click', () => { startP2pFace(); });
     document.getElementById('btnConfirmTx')?.addEventListener('click', () => { confirmP2pTransfer(); });
-    document.getElementById('btnStartLiquidity')?.addEventListener('click', () => { runLiquidityProcess(); });
+    function paintLog(id, lines, activeIndex) {
+      const list = document.getElementById(id);
+      if (!list) return;
+      list.classList.remove('hidden');
+      list.innerHTML = lines.map((text, index) => {
+        const cls = index < activeIndex ? ' class="done"' : (index === activeIndex ? ' class="on"' : '');
+        return '<li' + cls + '>' + text + '</li>';
+      }).join('');
+    }
+
+    function stopSaFaceCamera() {
+      if (saFaceTimer) { clearInterval(saFaceTimer); saFaceTimer = null; }
+      if (saFaceStream) {
+        saFaceStream.getTracks().forEach((track) => track.stop());
+        saFaceStream = null;
+      }
+    }
+
+    function markSaFace(name) {
+      const items = Array.from(document.querySelectorAll('#saFaceSteps li'));
+      const current = items.findIndex((li) => li.getAttribute('data-face') === name);
+      items.forEach((li, index) => {
+        li.classList.toggle('done', current > -1 && index < current);
+        li.classList.toggle('on', index === current);
+      });
+    }
+
+    async function startSouthAfricaSend() {
+      if (saSendBusy || liqRunning) return;
+      saSendBusy = true;
+      liqRunning = true;
+      fxBusy = true;
+      document.getElementById('liqIntro')?.classList.add('hidden');
+      document.getElementById('liqSteps')?.classList.add('hidden');
+      document.getElementById('liqAccountWarning')?.classList.add('hidden');
+      const panel = document.getElementById('saSendPanel');
+      if (panel) panel.classList.remove('hidden');
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
+      if (title) title.textContent = 'Sending funds to South Africa';
+      if (readout) readout.textContent = 'Sending is loading. The funds are being prepared for South Africa.';
+      const sendTitle = document.getElementById('saSendTitle');
+      const sendReadout = document.getElementById('saSendReadout');
+      if (sendTitle) sendTitle.textContent = 'Sending funds to South Africa';
+      const stages = [
+        ['Opening the South Africa payment desk…', 2400],
+        ['Loading the send to South Africa…', 2800],
+        ['Preparing 194,258.39 RANDS for South Africa…', 2600],
+        ['Matching Shaun P Alcock · NED BANK · 1470002891…', 2800],
+        ['Sending funds to South Africa…', 3200],
+        ['Waiting to confirm the send to South Africa…', 2400]
+      ];
+      const labels = [
+        'Open the South Africa payment desk',
+        'Load the send to South Africa',
+        'Prepare 194,258.39 RANDS',
+        'Match NED BANK 1470002891',
+        'Send funds to South Africa',
+        'Wait for confirmation'
+      ];
+      for (let i = 0; i < stages.length; i++) {
+        paintLog('saSendSteps', labels, i);
+        if (sendReadout) sendReadout.textContent = stages[i][0];
+        if (readout) readout.textContent = stages[i][0];
+        setFxProgress('uksa', 40 + i * 6, stages[i][0], 'SENDING', 'live');
+        await waitFx(stages[i][1]);
+      }
+      paintLog('saSendSteps', labels, labels.length);
+      if (sendTitle) sendTitle.textContent = 'Confirm sending funds to South Africa';
+      if (sendReadout) sendReadout.textContent = 'The send is loaded. Confirm sending funds to South Africa.';
+      if (title) title.textContent = 'Confirm sending funds to South Africa';
+      if (readout) readout.textContent = 'Confirm sending funds to South Africa for Shaun P Alcock · NED BANK · 1470002891.';
+      document.getElementById('saConfirmBox')?.classList.remove('hidden');
+      setFxProgress('uksa', 78, 'Confirm sending funds to South Africa.', 'CONFIRM', 'hold');
+      saSendBusy = false;
+      fxBusy = false;
+    }
+
+    function confirmSouthAfricaSend() {
+      if (saSendBusy || !liqRunning) return;
+      document.getElementById('saConfirmBox')?.classList.add('hidden');
+      document.getElementById('saFaceBox')?.classList.remove('hidden');
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
+      const sendTitle = document.getElementById('saSendTitle');
+      const sendReadout = document.getElementById('saSendReadout');
+      if (title) title.textContent = 'Face scan to confirm the send';
+      if (readout) readout.textContent = 'Scan the face to confirm sending funds to South Africa.';
+      if (sendTitle) sendTitle.textContent = 'Face scan to confirm';
+      if (sendReadout) sendReadout.textContent = 'Confirm the send with a face scan. The funds are sent after the scan is approved.';
+      setFxProgress('face', 82, 'Scan the face to confirm sending funds to South Africa.', 'FACE', 'hold');
+    }
+
+    async function startSaFaceScan() {
+      if (saSendBusy || saFaceTimer) return;
+      saSendBusy = true;
+      const video = document.getElementById('saFaceVideo');
+      const ring = document.getElementById('saFaceRing');
+      const status = document.getElementById('saFaceStatus');
+      const fallback = document.getElementById('saFaceFallback');
+      const scanBtn = document.getElementById('btnSaFace');
+      if (scanBtn) scanBtn.disabled = true;
+      const checks = [
+        ['camera', 'Opening the secure camera…'],
+        ['live', 'Liveness check. Confirming a live face…'],
+        ['mark', 'Reading the facial landmarks…'],
+        ['name', 'Matching the face to Shaun P Alcock…'],
+        ['bank', 'Confirming NED BANK 1470002891…'],
+        ['approve', 'Approving the send to South Africa…']
+      ];
+      markSaFace('camera');
+      if (status) status.textContent = 'Opening the secure camera…';
+      try {
+        saFaceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        if (video) {
+          video.srcObject = saFaceStream;
+          video.classList.remove('hidden');
+        }
+        if (fallback) fallback.classList.add('hidden');
+      } catch (e) {
+        if (status) status.textContent = 'Camera unavailable. Completing the secure scan…';
+      }
+      let step = 0;
+      let progress = 0;
+      saFaceTimer = setInterval(() => {
+        progress = Math.min(100, progress + 2);
+        if (ring) ring.style.strokeDashoffset = String(P2P_RING_LENGTH - (P2P_RING_LENGTH * progress / 100));
+        const next = Math.min(checks.length - 1, Math.floor(progress / (100 / checks.length)));
+        if (next !== step || progress < 4) {
+          step = next;
+          markSaFace(checks[step][0]);
+          if (status) status.textContent = checks[step][1];
+          setFxProgress('face', 82 + Math.round(progress * 0.1), checks[step][1], 'FACE', 'live');
+        }
+        if (progress >= 100) {
+          clearInterval(saFaceTimer);
+          saFaceTimer = null;
+          stopSaFaceCamera();
+          document.querySelectorAll('#saFaceSteps li').forEach((li) => {
+            li.classList.add('done');
+            li.classList.remove('on');
+          });
+          if (status) status.textContent = 'Face approved · send confirmed';
+          if (scanBtn) scanBtn.textContent = 'Face confirmed';
+          finishSouthAfricaSend();
+        }
+      }, 80);
+    }
+
+    async function finishSouthAfricaSend() {
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
+      const sendTitle = document.getElementById('saSendTitle');
+      const sendReadout = document.getElementById('saSendReadout');
+      if (title) title.textContent = 'Sent and done';
+      if (readout) readout.textContent = 'Funds sent to South Africa. The face scan confirmed the send.';
+      if (sendTitle) sendTitle.textContent = 'Sent and done';
+      if (sendReadout) sendReadout.textContent = 'The funds have been sent to South Africa.';
+      document.getElementById('saSentBox')?.classList.remove('hidden');
+      setFxProgress('uksa', 92, 'Sent and done. Funds sent to South Africa.', 'SENT', 'hold');
+      await waitFx(2200);
+      saSendBusy = false;
+      runSegregatedRelease();
+    }
+
+    async function runSegregatedRelease() {
+      const panel = document.getElementById('segPanel');
+      if (panel) panel.classList.remove('hidden');
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
+      const segReadout = document.getElementById('segReadout');
+      if (title) title.textContent = 'Segregated account';
+      if (readout) readout.textContent = 'Sending 244,765.57 RANDS from the segregated account inside South Africa to NED BANK 1470002891.';
+      const stages = [
+        ['Opening the segregated account inside South Africa…', 'Open the segregated account'],
+        ['Confirming the funds are held apart from operating money…', 'Confirm the account is segregated'],
+        ['Reading the total to be received · 244,765.57 RANDS…', 'Read 244,765.57 RANDS'],
+        ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
+        ['Authorising the release from the segregated account…', 'Authorise the segregated release'],
+        ['Sending 244,765.57 RANDS from the segregated account to NED BANK…', 'Send 244,765.57 RANDS to NED BANK'],
+        ['Recording the settlement instruction for NED BANK 1470002891…', 'Record the settlement instruction']
+      ];
+      const labels = stages.map((stage) => stage[1]);
+      for (let i = 0; i < stages.length; i++) {
+        paintLog('segSteps', labels, i);
+        if (segReadout) segReadout.textContent = stages[i][0];
+        if (readout) readout.textContent = stages[i][0];
+        setFxProgress('aml', 92, stages[i][0], 'SEGREGATED', 'live');
+        await waitFx(2400);
+      }
+      paintLog('segSteps', labels, labels.length);
+      if (segReadout) segReadout.textContent = '244,765.57 RANDS is released from the segregated account to NED BANK 1470002891. Cover the transfer fees of 332.11 GBP.';
+      if (title) title.textContent = 'Cover the transfer fees';
+      if (readout) readout.textContent = 'Cover 332.11 GBP. The fees will not be deducted. The amount is requested from the segregated account.';
+      document.getElementById('feePanel')?.classList.remove('hidden');
+      setFxProgress('aml', 96, 'Cover 332.11 GBP from the segregated account. The fees will not be deducted.', 'FEES', 'hold');
+      panel?.scrollIntoView({ block: 'start' });
+    }
+
+    async function coverTransferFees() {
+      if (feeBusy) return;
+      feeBusy = true;
+      const btn = document.getElementById('btnCoverFees');
+      if (btn) btn.classList.add('hidden');
+      const feeReadout = document.getElementById('feeReadout');
+      const readout = document.getElementById('liqReadout');
+      const stages = [
+        ['Opening the fee request on the segregated account…', 'Open the fee request'],
+        ['Confirming the transfer fees of 332.11 GBP…', 'Confirm 332.11 GBP'],
+        ['Confirming the fees will not be deducted…', 'Confirm the fees are not deducted'],
+        ['Confirming this is not a payment amount…', 'Confirm this is not a payment'],
+        ['Requesting 332.11 GBP from the segregated account inside South Africa…', 'Request 332.11 GBP from the segregated account'],
+        ['Settling the transfer between NED BANK and the segregated account…', 'Settle between NED BANK and the segregated account'],
+        ['Recording 332.11 GBP as covered…', 'Record the fee cover']
+      ];
+      const labels = stages.map((stage) => stage[1]);
+      for (let i = 0; i < stages.length; i++) {
+        paintLog('feeSteps', labels, i);
+        if (feeReadout) feeReadout.textContent = stages[i][0];
+        if (readout) readout.textContent = stages[i][0];
+        setFxProgress('aml', 96, stages[i][0], 'FEES', 'live');
+        await waitFx(2300);
+      }
+      paintLog('feeSteps', labels, labels.length);
+      if (feeReadout) feeReadout.textContent = '332.11 GBP is covered. The fees were not deducted.';
+      if (readout) readout.textContent = '332.11 GBP is covered. The total to be received remains 244,765.57 RANDS to NED BANK 1470002891.';
+      document.getElementById('feeDone')?.classList.remove('hidden');
+      setFxProgress('aml', 100, '332.11 GBP is covered. Fees were not deducted. Total to be received is 244,765.57 RANDS.', 'COVERED', 'hold');
+      feeBusy = false;
+    }
+
+    document.getElementById('btnStartLiquidity')?.addEventListener('click', () => { startSouthAfricaSend(); });
+    document.getElementById('btnConfirmSaSend')?.addEventListener('click', () => { confirmSouthAfricaSend(); });
+    document.getElementById('btnSaFace')?.addEventListener('click', () => { startSaFaceScan(); });
+    document.getElementById('btnCoverFees')?.addEventListener('click', () => { coverTransferFees(); });
     document.getElementById('btnAddNnEight')?.addEventListener('click', () => { addNnEight(); });
     document.getElementById('btnSendNed')?.addEventListener('click', () => { sendToNed(); });
     document.getElementById('btnCoverHmrcEight')?.addEventListener('click', () => { coverHmrcAndSend(); });
