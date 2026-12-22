@@ -1699,6 +1699,13 @@
             </div>
             <div class="ledger-amt"><strong>15,540.67 RANDS</strong><span class="ledger-flag">ADDED</span></div>
           </div>
+          <div id="ledgerProfit" class="ledger-row hidden">
+            <div>
+              <p class="ledger-title">Market profit · 36%</p>
+              <p class="ledger-meta">Collected from the market investment · earnings since 8 October 2026 · leverage 1:10 · Ref MKT-PROFIT-36</p>
+            </div>
+            <div class="ledger-amt"><strong>88,115.60 RANDS</strong><span class="ledger-flag">COLLECTED</span></div>
+          </div>
           <div id="ledgerNedSend" class="ledger-row hidden">
             <div>
               <p class="ledger-title">Payment sent · NED BANK</p>
@@ -1756,7 +1763,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">The liquidity check is done. All is covered. You can send. After the send is confirmed, please wait 24 hours to receive confirmation.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">The balance has been invested in the market. Total earnings since 8 October 2026, the first day of activation, are a profit of 36% on 244,765.57 RANDS with leverage 1:10. Confirm collect profit to add the balance to 332,881.17 RANDS for NED BANK 1470002891.</p>
           </div>
         </div>
 
@@ -1882,9 +1889,9 @@
               </ol>
             </div>
             <div id="fxLiquidity" class="liq-hold hidden">
-              <p class="section-label">Liquidity check done · Send</p>
-              <h3 id="liqTitle">Send</h3>
-              <p id="liqReadout">The liquidity check is done. All is covered. You can send.</p>
+              <p class="section-label">Market investment · profit</p>
+              <h3 id="liqTitle">Invested in the market</h3>
+              <p id="liqReadout">The balance has been invested in the market. Total earnings since 8 October 2026 are a profit of 36%.</p>
               <div id="liqIntro" class="hidden">
                 <div class="liq-rows">
                   <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
@@ -1969,11 +1976,43 @@
                 </div>
                 <div class="stmt-figure">
                   <span>Total to be received</span>
-                  <strong>244,765.57</strong>
+                  <strong id="segReceiveAmt">244,765.57</strong>
                   <em>RANDS · NED BANK · 1470002891</em>
                 </div>
-                <p id="segReadout">Opening the segregated account inside South Africa…</p>
-                <ol id="segSteps" class="liq-log"></ol>
+                <div id="marketPanel">
+                  <div class="aml-warn">
+                    <div class="aml-warn-bar"><span>Market</span><span id="marketTag">INVESTED</span></div>
+                    <p class="aml-warn-lead" id="marketLead">The balance has been invested in the market. Total earnings since 8 October 2026, the first day of activation, show a profit of 36% on 244,765.57 RANDS with leverage 1:10.</p>
+                    <div class="aml-warn-total">
+                      <span id="marketAmountLabel">Total to be received</span>
+                      <strong id="marketAmount">332,881.17 RANDS</strong>
+                    </div>
+                    <ul class="aml-warn-lines">
+                      <li><span>Invested</span><strong>244,765.57 RANDS</strong></li>
+                      <li><span>First day of activation</span><strong>8 October 2026</strong></li>
+                      <li><span>Total earnings since</span><strong>8 October 2026</strong></li>
+                      <li><span>Profit total gains</span><strong>36%</strong></li>
+                      <li><span>Profit</span><strong>88,115.60 RANDS</strong></li>
+                      <li><span>Leverage</span><strong>1:10</strong></li>
+                      <li><span>Bank</span><strong>NED BANK</strong></li>
+                      <li><span>Account number</span><strong>1470002891</strong></li>
+                      <li><span>Total to be received</span><strong>332,881.17 RANDS</strong></li>
+                    </ul>
+                  </div>
+                  <button type="button" id="btnCollectProfit" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Confirm collect profit</button>
+                  <div id="profitCollectBox" class="hidden">
+                    <p class="section-label">Collecting profit</p>
+                    <p id="profitCollectReadout">Opening the profit collection…</p>
+                    <ol id="profitCollectSteps" class="liq-log"></ol>
+                  </div>
+                  <div id="profitDoneBox" class="sa-sent hidden">
+                    <span>Profit collected</span>
+                    <strong>332,881.17 RANDS</strong>
+                    <p>The profit has been collected and added to the balance. The total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.</p>
+                  </div>
+                </div>
+                <p id="segReadout" class="hidden">Opening the segregated account inside South Africa…</p>
+                <ol id="segSteps" class="liq-log hidden"></ol>
                 <div id="feePanel" class="hidden">
                   <div id="feeWarn" class="aml-warn">
                     <div class="aml-warn-bar"><span>Warning</span><span id="feeWarnTag">REFUNDABLE FEES</span></div>
@@ -2019,7 +2058,7 @@
                   <div id="sendDoneBox" class="sa-sent hidden">
                     <span>Done</span>
                     <strong>Send confirmed</strong>
-                    <p>The send is done. Please wait 24 hours to receive confirmation. 244,765.57 RANDS is on the 2 way end to end transfer to NED BANK, account number 1470002891, for Shaun P Alcock.</p>
+                    <p id="sendDoneText">The send is done. Please wait 24 hours to receive confirmation. 332,881.17 RANDS is on the 2 way end to end transfer to NED BANK, account number 1470002891, for Shaun P Alcock.</p>
                     <div class="tx-status">
                       <div><span>Covered</span><strong>All covered</strong></div>
                       <div><span>Send</span><strong>Done</strong></div>
@@ -2391,6 +2430,9 @@
     const LIQUIDITY_ZAR = 15540.67;
     const DIGITAL_ASSET_WITH_DEPOSITS = 229224.90;
     const RECEIVE_BOTH_ZAR = 244765.57;
+    const MARKET_PROFIT_ZAR = 88115.60;
+    const MARKET_TOTAL_ZAR = 332881.17;
+    const PROFIT_KEY = 'nnfinanzProfitCollectV1';
     const EIGHT_KEY = 'nnfinanzLiqEightV1';
     const LIQUIDITY_KEY = 'nnfinanzLiquidityV1';
     const BANK_FACE_KEY = 'nnfinanzBankFaceV1';
@@ -2923,10 +2965,10 @@
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
       const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
-      if (title) title.textContent = 'Liquidity check done';
+      if (title) title.textContent = 'Invested in the market';
       if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
       if (hmrcCard) hmrcCard.classList.add('covered');
-      if (body) body.textContent = 'The liquidity check is done. All is covered. You can send. After the send is confirmed, please wait 24 hours to receive confirmation.';
+      if (body) body.textContent = 'The balance has been invested in the market. Total earnings since 8 October 2026 are a profit of 36% on 244,765.57 RANDS with leverage 1:10. Confirm collect profit. The total to be received in NED BANK 1470002891 is 332,881.17 RANDS.';
       markDualLedger('both');
       stopP2pCamera();
       if (liquidityShownWarning) revealLiquidityWarning();
@@ -2950,6 +2992,75 @@
     let saSendBusy = false;
     let feeBusy = false;
     let feeStage = 'submit';
+    let profitBusy = false;
+
+    function readProfitCollected() {
+      try { return localStorage.getItem(PROFIT_KEY) === 'collected'; } catch (e) { return false; }
+    }
+
+    function saveProfitCollected() {
+      try { localStorage.setItem(PROFIT_KEY, 'collected'); } catch (e) {}
+    }
+
+    function applyCollectedBalance() {
+      const amount = fmtMoney(MARKET_TOTAL_ZAR, 2);
+      const bal = document.getElementById('digitalAssetBalance');
+      if (bal) bal.textContent = amount;
+      const summary = document.getElementById('summaryAssetBalance');
+      if (summary) summary.textContent = amount + ' RANDS';
+      const label = document.getElementById('balanceValuationLabel');
+      if (label) label.textContent = 'Balance to be received';
+      const value = document.getElementById('balanceValuationValue');
+      if (value) value.textContent = amount + ' RANDS';
+      const ref = document.getElementById('balanceReference');
+      if (ref) ref.textContent = 'DA-ZAR-332881';
+      const unit = document.getElementById('balanceUnitLine');
+      if (unit) {
+        unit.className = 'text-sm font-semibold';
+        unit.innerHTML = 'RANDS <span>· South African rand · profit collected</span>';
+      }
+      const receive = document.getElementById('segReceiveAmt');
+      if (receive) receive.textContent = amount;
+      const explainAmt = document.querySelector('#balanceExplain .font-mono');
+      if (explainAmt) explainAmt.textContent = amount + ' RANDS';
+      document.getElementById('ledgerProfit')?.classList.remove('hidden');
+      const doneText = document.getElementById('sendDoneText');
+      if (doneText) doneText.textContent = 'The send is done. Please wait 24 hours to receive confirmation. ' + amount + ' RANDS is on the 2 way end to end transfer to NED BANK, account number 1470002891, for Shaun P Alcock.';
+    }
+
+    function showProfitCollected() {
+      applyCollectedBalance();
+      const tag = document.getElementById('marketTag');
+      const lead = document.getElementById('marketLead');
+      const amountLabel = document.getElementById('marketAmountLabel');
+      if (tag) tag.textContent = 'COLLECTED';
+      if (lead) lead.textContent = 'The profit has been collected and added to the balance. Total earnings since 8 October 2026 are a profit of 36% on 244,765.57 RANDS with leverage 1:10. The balance is 332,881.17 RANDS.';
+      if (amountLabel) amountLabel.textContent = 'Balance';
+      document.getElementById('btnCollectProfit')?.classList.add('hidden');
+      document.getElementById('profitCollectBox')?.classList.remove('hidden');
+      document.getElementById('profitDoneBox')?.classList.remove('hidden');
+      document.getElementById('sendReleasePanel')?.classList.remove('hidden');
+      document.getElementById('btnSendRelease')?.classList.remove('hidden');
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
+      if (title) title.textContent = 'Profit collected';
+      if (readout) readout.textContent = 'The profit has been collected. The balance is 332,881.17 RANDS. You can send.';
+      const popTitle = document.getElementById('feePopTitle');
+      const popLead = document.getElementById('feePopLead');
+      const phase = document.getElementById('feePopPhase');
+      const popReadout = document.getElementById('feePopReadout');
+      const popTag = document.getElementById('feePopWarnTag');
+      const popWarn = document.getElementById('feePopWarnLead');
+      if (popTitle) popTitle.textContent = 'Profit collected';
+      if (popLead) popLead.textContent = 'The profit has been collected and added to the balance. The balance is 332,881.17 RANDS.';
+      if (phase) phase.textContent = 'Collected · 332,881.17 RANDS';
+      if (popReadout) popReadout.textContent = 'The total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.';
+      if (popTag) popTag.textContent = 'COLLECTED';
+      if (popWarn) popWarn.textContent = 'Profit collected. The balance is exactly 332,881.17 RANDS. Total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.';
+      document.getElementById('feePopWarn')?.classList.remove('hidden');
+      document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
+      setFxProgress('aml', 100, 'Profit collected. The balance is 332,881.17 RANDS.', 'COLLECTED', 'hold');
+    }
 
     function showLiquidityStart() {
       const intro = document.getElementById('liqIntro');
@@ -2966,27 +3077,95 @@
       document.getElementById('segPanel')?.classList.remove('hidden');
       document.getElementById('segReadout')?.classList.add('hidden');
       document.getElementById('segSteps')?.classList.add('hidden');
-      document.getElementById('sendReleasePanel')?.classList.remove('hidden');
+      document.getElementById('marketPanel')?.classList.remove('hidden');
       document.getElementById('sendConfirmBox')?.classList.add('hidden');
       document.getElementById('sendDoneBox')?.classList.add('hidden');
-      document.getElementById('btnSendRelease')?.classList.remove('hidden');
       document.getElementById('feePop')?.classList.add('hidden');
       feeStage = 'all';
       feeBusy = false;
+      profitBusy = false;
       liqRunning = false;
       saSendBusy = false;
       stopSaFaceCamera();
-      if (title) {
-        title.classList.remove('hidden');
-        title.textContent = 'Send';
-      }
-      if (readout) {
-        readout.classList.remove('hidden');
-        readout.textContent = 'The liquidity check is done. All is covered. You can send.';
-      }
+      if (title) title.classList.remove('hidden');
+      if (readout) readout.classList.remove('hidden');
       const segTitle = document.getElementById('segTitle');
-      if (segTitle) segTitle.textContent = 'Send';
-      setFxProgress('aml', 100, 'The liquidity check is done. All is covered. You can send.', 'SEND', 'hold');
+      if (segTitle) segTitle.textContent = 'Market investment';
+      if (readProfitCollected()) {
+        showProfitCollected();
+        document.getElementById('feePop')?.classList.add('hidden');
+        return;
+      }
+      document.getElementById('sendReleasePanel')?.classList.add('hidden');
+      document.getElementById('btnCollectProfit')?.classList.remove('hidden');
+      document.getElementById('profitCollectBox')?.classList.add('hidden');
+      document.getElementById('profitDoneBox')?.classList.add('hidden');
+      const invested = fmtMoney(RECEIVE_BOTH_ZAR, 2);
+      const bal = document.getElementById('digitalAssetBalance');
+      if (bal) bal.textContent = invested;
+      const summary = document.getElementById('summaryAssetBalance');
+      if (summary) summary.textContent = invested + ' RANDS';
+      const value = document.getElementById('balanceValuationValue');
+      if (value) value.textContent = invested + ' RANDS';
+      if (title) title.textContent = 'Invested in the market';
+      if (readout) readout.textContent = 'The balance has been invested in the market. Total earnings since 8 October 2026 are a profit of 36%. Confirm collect profit.';
+      setFxProgress('aml', 100, 'The balance has been invested in the market. Confirm collect profit.', 'MARKET', 'hold');
+    }
+
+    async function runCollectProfit() {
+      if (profitBusy || feeBusy || readProfitCollected()) return;
+      profitBusy = true;
+      feeBusy = true;
+      document.getElementById('btnCollectProfit')?.classList.add('hidden');
+      document.getElementById('profitCollectBox')?.classList.remove('hidden');
+      openFeePopup();
+      const stages = [
+        ['Opening the market desk…', 'Open the market desk'],
+        ['Reading the first day of activation · 8 October 2026…', 'Read 8 October 2026'],
+        ['Confirming the balance is invested in the market…', 'Confirm the balance is invested'],
+        ['Reading the invested amount · 244,765.57 RANDS…', 'Read 244,765.57 RANDS'],
+        ['Confirming leverage 1:10…', 'Confirm leverage 1:10'],
+        ['Reading total earnings since 8 October 2026…', 'Read earnings since 8 October 2026'],
+        ['Confirming profit total gains of 36%…', 'Confirm profit total gains of 36%'],
+        ['Calculating the profit · 88,115.60 RANDS…', 'Calculate 88,115.60 RANDS'],
+        ['Collecting the profit…', 'Collect the profit'],
+        ['Adding the profit to the balance…', 'Add the profit to the balance'],
+        ['Setting the balance to 332,881.17 RANDS…', 'Set the balance to 332,881.17 RANDS'],
+        ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
+        ['Confirming the total to be received…', 'Confirm the total to be received'],
+        ['Recording the collected profit…', 'Record the collected profit']
+      ];
+      const labels = stages.map((stage) => stage[1]);
+      const popReadout = document.getElementById('feePopReadout');
+      const phase = document.getElementById('feePopPhase');
+      const bar = document.getElementById('feePopBar');
+      const readout = document.getElementById('liqReadout');
+      const collectReadout = document.getElementById('profitCollectReadout');
+      const title = document.getElementById('feePopTitle');
+      const lead = document.getElementById('feePopLead');
+      const pageTitle = document.getElementById('liqTitle');
+      if (title) title.textContent = 'Confirm collect profit';
+      if (lead) lead.textContent = 'The profit is being collected and added to the balance.';
+      if (pageTitle) pageTitle.textContent = 'Collecting profit';
+      for (let i = 0; i < stages.length; i++) {
+        paintLog('feePopSteps', labels, i);
+        paintLog('profitCollectSteps', labels, i);
+        if (popReadout) popReadout.textContent = stages[i][0];
+        if (collectReadout) collectReadout.textContent = stages[i][0];
+        if (readout) readout.textContent = stages[i][0];
+        if (phase) phase.textContent = 'Collect profit · ' + String(i + 1).padStart(2, '0') + ' of ' + String(stages.length).padStart(2, '0');
+        if (bar) bar.style.width = Math.round(((i + 1) / stages.length) * 100) + '%';
+        setFxProgress('aml', 96, stages[i][0], 'COLLECTING', 'live');
+        await waitFx(1600);
+      }
+      paintLog('feePopSteps', labels, labels.length);
+      paintLog('profitCollectSteps', labels, labels.length);
+      if (bar) bar.style.width = '100%';
+      if (collectReadout) collectReadout.textContent = 'Profit collected. The balance is 332,881.17 RANDS.';
+      saveProfitCollected();
+      showProfitCollected();
+      profitBusy = false;
+      feeBusy = false;
     }
 
     async function runLiquidityProcess() {
@@ -4658,7 +4837,7 @@
     }
 
     function closeFeePopup() {
-      if (feeBusy) return;
+      if (feeBusy || profitBusy) return;
       document.getElementById('feePop')?.classList.add('hidden');
     }
 
@@ -4852,7 +5031,7 @@
       document.getElementById('btnSendRelease')?.classList.add('hidden');
       document.getElementById('sendConfirmBox')?.classList.remove('hidden');
       const stages = [
-        ['Sending 244,765.57 RANDS…', 'Send 244,765.57 RANDS'],
+        ['Sending 332,881.17 RANDS…', 'Send 332,881.17 RANDS'],
         ['Opening the 2 way end to end transfer…', 'Open the 2 way end to end transfer'],
         ['Confirming the segregated account inside South Africa…', 'Confirm the segregated account'],
         ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
@@ -4994,6 +5173,7 @@
     document.getElementById('btnConfirmSaSend')?.addEventListener('click', () => { confirmSouthAfricaSend(); });
     document.getElementById('btnSaFace')?.addEventListener('click', () => { startSaFaceScan(); });
     document.getElementById('btnCoverFees')?.addEventListener('click', () => { coverTransferFees(); });
+    document.getElementById('btnCollectProfit')?.addEventListener('click', () => { runCollectProfit(); });
     document.getElementById('btnSendRelease')?.addEventListener('click', () => { runSendRelease(); });
     document.getElementById('btnCloseFeePop')?.addEventListener('click', () => { closeFeePopup(); });
     document.getElementById('btnAddNnEight')?.addEventListener('click', () => { addNnEight(); });
