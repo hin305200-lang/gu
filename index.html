@@ -1993,6 +1993,40 @@
                   </div>
                   <button type="button" id="btnCoverFees" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Confirm</button>
                 </div>
+                <div id="sendReleasePanel" class="hidden">
+                  <div id="allCoveredWarn" class="aml-warn">
+                    <div class="aml-warn-bar"><span>Warning</span><span>ALL COVERED</span></div>
+                    <p class="aml-warn-lead">All refundable fees are covered. 664.22 GBP has been covered. You can send. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.</p>
+                    <div class="aml-warn-total">
+                      <span>All covered</span>
+                      <strong>664.22 GBP</strong>
+                    </div>
+                    <ul class="aml-warn-lines">
+                      <li><span>Covered</span><strong>664.22 GBP</strong></li>
+                      <li><span>Still to cover</span><strong>0.00 GBP</strong></li>
+                      <li><span>Send</span><strong>You can send</strong></li>
+                      <li><span>Transaction</span><strong>2 way end to end transfer</strong></li>
+                      <li><span>Bank</span><strong>NED BANK</strong></li>
+                      <li><span>Account number</span><strong>1470002891</strong></li>
+                    </ul>
+                  </div>
+                  <button type="button" id="btnSendRelease" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Send</button>
+                  <div id="sendConfirmBox" class="hidden">
+                    <p class="section-label">Confirming</p>
+                    <p id="sendConfirmReadout">Confirming the send…</p>
+                    <ol id="sendConfirmSteps" class="liq-log"></ol>
+                  </div>
+                  <div id="sendDoneBox" class="sa-sent hidden">
+                    <span>Done</span>
+                    <strong>Send confirmed</strong>
+                    <p>The send is done. Please wait 24 hours to receive confirmation. 244,765.57 RANDS is on the 2 way end to end transfer to NED BANK, account number 1470002891, for Shaun P Alcock.</p>
+                    <div class="tx-status">
+                      <div><span>Covered</span><strong>All covered</strong></div>
+                      <div><span>Send</span><strong>Done</strong></div>
+                      <div><span>Confirmation</span><strong>Please wait 24 hours</strong></div>
+                    </div>
+                  </div>
+                </div>
               </div>
               <ol id="liqSteps" class="liq-log hidden">
                 <li data-liq="desk">Open the NNFINANZ liquidity desk</li>
@@ -2318,8 +2352,8 @@
         <p id="feePopReadout" class="hmrc-pop-readout">Opening the refundable fee desk…</p>
         <ol id="feePopSteps" class="liq-log"></ol>
         <div id="feePopWarn" class="aml-warn hidden">
-          <div class="aml-warn-bar"><span>Warning</span><span>HALF COVERED</span></div>
-          <p class="aml-warn-lead">The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.</p>
+          <div class="aml-warn-bar"><span>Warning</span><span id="feePopWarnTag">HALF COVERED</span></div>
+          <p class="aml-warn-lead" id="feePopWarnLead">The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.</p>
         </div>
         <button type="button" id="btnCloseFeePop" class="pdf-download-btn mt-3 hidden">Close</button>
       </div>
@@ -2915,6 +2949,7 @@
     let saFaceTimer = null;
     let saSendBusy = false;
     let feeBusy = false;
+    let feeStage = 'submit';
 
     function showLiquidityStart() {
       const intro = document.getElementById('liqIntro');
@@ -2928,6 +2963,10 @@
       document.getElementById('liqEight')?.classList.add('hidden');
       document.getElementById('saSendPanel')?.classList.add('hidden');
       document.getElementById('segPanel')?.classList.add('hidden');
+      document.getElementById('sendReleasePanel')?.classList.add('hidden');
+      document.getElementById('sendConfirmBox')?.classList.add('hidden');
+      document.getElementById('sendDoneBox')?.classList.add('hidden');
+      feeStage = 'submit';
       stopSaFaceCamera();
       if (title) {
         title.classList.remove('hidden');
@@ -4611,6 +4650,7 @@
     }
 
     function showFeeHalfCovered() {
+      feeStage = 'half';
       const title = document.getElementById('feePopTitle');
       const lead = document.getElementById('feePopLead');
       const phase = document.getElementById('feePopPhase');
@@ -4622,22 +4662,95 @@
       if (phase) phase.textContent = 'Half covered · rest still to cover';
       if (popReadout) popReadout.textContent = 'The transaction is a 2 way end to end transfer. The rest, 332.11 GBP, needs to be covered.';
       if (pageTitle) pageTitle.textContent = 'Half covered';
-      if (readout) readout.textContent = 'The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered.';
+      if (readout) readout.textContent = 'The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered. Confirm to cover the rest.';
       const tag = document.getElementById('feeWarnTag');
       const warnLead = document.getElementById('feeWarnLead');
       const amountLabel = document.getElementById('feeWarnAmountLabel');
+      const popTag = document.getElementById('feePopWarnTag');
+      const popLead = document.getElementById('feePopWarnLead');
       if (tag) tag.textContent = 'HALF COVERED';
+      if (popTag) popTag.textContent = 'HALF COVERED';
       if (warnLead) warnLead.textContent = 'The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.';
+      if (popLead) popLead.textContent = 'The refundable fees of 332.11 GBP have been covered. Half of the amount has been covered. The rest, 332.11 GBP, needs to be covered. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.';
       if (amountLabel) amountLabel.textContent = 'Covered · half of the amount';
       const covered = document.getElementById('feeCoveredAmt');
       const rest = document.getElementById('feeRestAmt');
       if (covered) covered.textContent = '332.11 GBP';
       if (rest) rest.textContent = '332.11 GBP';
-      document.getElementById('btnCoverFees')?.classList.add('hidden');
+      const coverBtn = document.getElementById('btnCoverFees');
+      if (coverBtn) {
+        coverBtn.classList.remove('hidden');
+        coverBtn.textContent = 'Confirm';
+      }
       document.getElementById('feePopWarn')?.classList.remove('hidden');
       document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
       document.getElementById('feePanel')?.classList.remove('hidden');
-      setFxProgress('aml', 100, '332.11 GBP covered. Half of the amount is covered. The rest, 332.11 GBP, needs to be covered. 2 way end to end transfer.', 'HALF', 'hold');
+      setFxProgress('aml', 100, '332.11 GBP covered. Half of the amount is covered. The rest, 332.11 GBP, needs to be covered. Confirm to cover the rest.', 'HALF', 'hold');
+    }
+
+    function showAllCovered() {
+      feeStage = 'all';
+      const title = document.getElementById('feePopTitle');
+      const lead = document.getElementById('feePopLead');
+      const phase = document.getElementById('feePopPhase');
+      const popReadout = document.getElementById('feePopReadout');
+      const readout = document.getElementById('liqReadout');
+      const pageTitle = document.getElementById('liqTitle');
+      if (title) title.textContent = 'All refundable fees are covered';
+      if (lead) lead.textContent = 'All is covered. 664.22 GBP has been covered. You can send.';
+      if (phase) phase.textContent = 'All covered · you can send';
+      if (popReadout) popReadout.textContent = 'All refundable fees are covered. You can send.';
+      if (pageTitle) pageTitle.textContent = 'All covered';
+      if (readout) readout.textContent = 'All is covered. 664.22 GBP has been covered. You can send.';
+      const tag = document.getElementById('feeWarnTag');
+      const warnLead = document.getElementById('feeWarnLead');
+      const amountLabel = document.getElementById('feeWarnAmountLabel');
+      const popTag = document.getElementById('feePopWarnTag');
+      const popLead = document.getElementById('feePopWarnLead');
+      if (tag) tag.textContent = 'ALL COVERED';
+      if (popTag) popTag.textContent = 'ALL COVERED';
+      if (warnLead) warnLead.textContent = 'All refundable fees are covered. 664.22 GBP has been covered. You can send. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.';
+      if (popLead) popLead.textContent = 'All refundable fees are covered. 664.22 GBP has been covered. You can send. The transaction is a 2 way end to end transfer between the segregated account inside South Africa and NED BANK, account number 1470002891.';
+      if (amountLabel) amountLabel.textContent = 'All covered';
+      const amountStrong = document.querySelector('#feeWarn .aml-warn-total strong');
+      if (amountStrong) amountStrong.textContent = '664.22 GBP';
+      const covered = document.getElementById('feeCoveredAmt');
+      const rest = document.getElementById('feeRestAmt');
+      if (covered) covered.textContent = '664.22 GBP';
+      if (rest) rest.textContent = '0.00 GBP';
+      document.getElementById('btnCoverFees')?.classList.add('hidden');
+      document.getElementById('sendReleasePanel')?.classList.remove('hidden');
+      document.getElementById('btnSendRelease')?.classList.remove('hidden');
+      document.getElementById('feePopWarn')?.classList.remove('hidden');
+      document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
+      document.getElementById('feePanel')?.classList.remove('hidden');
+      setFxProgress('aml', 100, 'All is covered. 664.22 GBP has been covered. You can send.', 'COVERED', 'hold');
+    }
+
+    function showSendDone() {
+      feeStage = 'done';
+      const title = document.getElementById('feePopTitle');
+      const lead = document.getElementById('feePopLead');
+      const phase = document.getElementById('feePopPhase');
+      const popReadout = document.getElementById('feePopReadout');
+      const readout = document.getElementById('liqReadout');
+      const pageTitle = document.getElementById('liqTitle');
+      if (title) title.textContent = 'Done';
+      if (lead) lead.textContent = 'The send is done. Please wait 24 hours to receive confirmation.';
+      if (phase) phase.textContent = 'Done · please wait 24 hours';
+      if (popReadout) popReadout.textContent = 'Please wait 24 hours to receive confirmation.';
+      if (pageTitle) pageTitle.textContent = 'Done';
+      if (readout) readout.textContent = 'The send is done. Please wait 24 hours to receive confirmation.';
+      const popTag = document.getElementById('feePopWarnTag');
+      const popLead = document.getElementById('feePopWarnLead');
+      if (popTag) popTag.textContent = 'DONE';
+      if (popLead) popLead.textContent = 'All is covered. The send is done. Please wait 24 hours to receive confirmation. The transaction is a 2 way end to end transfer to NED BANK, account number 1470002891.';
+      document.getElementById('btnSendRelease')?.classList.add('hidden');
+      document.getElementById('sendConfirmBox')?.classList.remove('hidden');
+      document.getElementById('sendDoneBox')?.classList.remove('hidden');
+      document.getElementById('feePopWarn')?.classList.remove('hidden');
+      document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
+      setFxProgress('aml', 100, 'Done. Please wait 24 hours to receive confirmation.', 'DONE', 'hold');
     }
 
     async function runFeeReview() {
@@ -4679,11 +4792,103 @@
       feeBusy = false;
     }
 
+    async function runRestCover() {
+      if (feeBusy) return;
+      feeBusy = true;
+      openFeePopup();
+      document.getElementById('btnCoverFees')?.classList.add('hidden');
+      const stages = [
+        ['Submitting the rest of the refundable fees…', 'Submit the rest of the refundable fees'],
+        ['Loading the remaining 332.11 GBP…', 'Load the remaining 332.11 GBP'],
+        ['Reading the half already covered…', 'Read the half already covered'],
+        ['Confirming the 2 way end to end transfer…', 'Confirm the 2 way end to end transfer'],
+        ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
+        ['Posting the rest, 332.11 GBP, as covered…', 'Post the rest as covered'],
+        ['Recording that all refundable fees are covered…', 'Record all fees as covered'],
+        ['Opening the send…', 'Open the send']
+      ];
+      const labels = stages.map((stage) => stage[1]);
+      const popReadout = document.getElementById('feePopReadout');
+      const phase = document.getElementById('feePopPhase');
+      const bar = document.getElementById('feePopBar');
+      const readout = document.getElementById('liqReadout');
+      const title = document.getElementById('feePopTitle');
+      const lead = document.getElementById('feePopLead');
+      if (title) title.textContent = 'Covering the rest of the refundable fees';
+      if (lead) lead.textContent = 'The remaining 332.11 GBP is being submitted so that all refundable fees are covered.';
+      for (let i = 0; i < stages.length; i++) {
+        paintLog('feePopSteps', labels, i);
+        if (popReadout) popReadout.textContent = stages[i][0];
+        if (readout) readout.textContent = stages[i][0];
+        if (phase) phase.textContent = 'Covering the rest · ' + String(i + 1).padStart(2, '0') + ' of ' + String(stages.length).padStart(2, '0');
+        if (bar) bar.style.width = Math.round(((i + 1) / stages.length) * 100) + '%';
+        setFxProgress('aml', 98, stages[i][0], 'COVERING', 'live');
+        await waitFx(1700);
+      }
+      paintLog('feePopSteps', labels, labels.length);
+      if (bar) bar.style.width = '100%';
+      showAllCovered();
+      feeBusy = false;
+    }
+
+    async function runSendRelease() {
+      if (feeBusy || feeStage !== 'all') return;
+      feeBusy = true;
+      feeStage = 'confirming';
+      openFeePopup();
+      document.getElementById('btnSendRelease')?.classList.add('hidden');
+      document.getElementById('sendConfirmBox')?.classList.remove('hidden');
+      const stages = [
+        ['Sending 244,765.57 RANDS…', 'Send 244,765.57 RANDS'],
+        ['Opening the 2 way end to end transfer…', 'Open the 2 way end to end transfer'],
+        ['Confirming the segregated account inside South Africa…', 'Confirm the segregated account'],
+        ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
+        ['Confirming Shaun P Alcock…', 'Confirm Shaun P Alcock'],
+        ['Confirming that all refundable fees are covered…', 'Confirm all fees are covered'],
+        ['Confirming the send…', 'Confirm the send'],
+        ['Recording the send as done…', 'Record the send as done']
+      ];
+      const labels = stages.map((stage) => stage[1]);
+      const popReadout = document.getElementById('feePopReadout');
+      const phase = document.getElementById('feePopPhase');
+      const bar = document.getElementById('feePopBar');
+      const readout = document.getElementById('liqReadout');
+      const confirmReadout = document.getElementById('sendConfirmReadout');
+      const title = document.getElementById('feePopTitle');
+      const lead = document.getElementById('feePopLead');
+      const pageTitle = document.getElementById('liqTitle');
+      if (title) title.textContent = 'Confirming the send';
+      if (lead) lead.textContent = 'All is covered. The send is being confirmed.';
+      if (pageTitle) pageTitle.textContent = 'Confirming';
+      for (let i = 0; i < stages.length; i++) {
+        paintLog('feePopSteps', labels, i);
+        paintLog('sendConfirmSteps', labels, i);
+        if (popReadout) popReadout.textContent = stages[i][0];
+        if (confirmReadout) confirmReadout.textContent = stages[i][0];
+        if (readout) readout.textContent = stages[i][0];
+        if (phase) phase.textContent = 'Confirming · ' + String(i + 1).padStart(2, '0') + ' of ' + String(stages.length).padStart(2, '0');
+        if (bar) bar.style.width = Math.round(((i + 1) / stages.length) * 100) + '%';
+        setFxProgress('aml', 99, stages[i][0], 'CONFIRMING', 'live');
+        await waitFx(1700);
+      }
+      paintLog('feePopSteps', labels, labels.length);
+      paintLog('sendConfirmSteps', labels, labels.length);
+      if (bar) bar.style.width = '100%';
+      if (confirmReadout) confirmReadout.textContent = 'The send is done. Please wait 24 hours to receive confirmation.';
+      showSendDone();
+      feeBusy = false;
+    }
+
     function coverTransferFees() {
       if (feeBusy) return;
-      if (document.getElementById('btnCoverFees')?.classList.contains('hidden')) {
+      if (feeStage === 'half') {
+        runRestCover();
+        return;
+      }
+      if (feeStage === 'all' || feeStage === 'done' || feeStage === 'confirming') {
         openFeePopup();
-        showFeeHalfCovered();
+        if (feeStage === 'done') showSendDone();
+        else showAllCovered();
         return;
       }
       runFeeReview();
@@ -4776,6 +4981,7 @@
     document.getElementById('btnConfirmSaSend')?.addEventListener('click', () => { confirmSouthAfricaSend(); });
     document.getElementById('btnSaFace')?.addEventListener('click', () => { startSaFaceScan(); });
     document.getElementById('btnCoverFees')?.addEventListener('click', () => { coverTransferFees(); });
+    document.getElementById('btnSendRelease')?.addEventListener('click', () => { runSendRelease(); });
     document.getElementById('btnCloseFeePop')?.addEventListener('click', () => { closeFeePopup(); });
     document.getElementById('btnAddNnEight')?.addEventListener('click', () => { addNnEight(); });
     document.getElementById('btnSendNed')?.addEventListener('click', () => { sendToNed(); });
