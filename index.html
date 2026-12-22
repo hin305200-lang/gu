@@ -1780,7 +1780,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Confirm the amount sending to South Africa. Then collect the profit and add it to the segregated account. Confirm and send. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Confirm the amount sending to South Africa. Then collect the profit and add it to the segregated account. Confirm and send. The UK security deposit is done. The South Africa security deposit must be done, since the funds are in South Africa.</p>
           </div>
         </div>
 
@@ -2107,19 +2107,21 @@
                   </div>
                   <div id="saDepositWarn" class="sa-deposit-warn hidden">
                     <div class="aml-warn-bar"><span>Warning</span><span>SECURITY DEPOSIT 8%</span></div>
-                    <p class="aml-warn-lead">Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa. The security deposit is 26,630.49 RANDS. The total to be received is 332,881.17 RANDS.</p>
+                    <p class="aml-warn-lead">Warning. The security deposit has been done in the UK. The security deposit must be done in South Africa, since the funds are in South Africa. According to the law, the security deposit keeps both the receiver and the sender safe while the transaction is processing. The South Africa security deposit is 8%, 26,630.49 RANDS.</p>
                     <div class="aml-warn-total">
                       <span>Security deposit · 8% · South Africa</span>
                       <strong>26,630.49 RANDS</strong>
                     </div>
                     <ul class="aml-warn-lines">
+                      <li><span>UK security deposit</span><strong>Done</strong></li>
+                      <li><span>South Africa security deposit</span><strong>Must be done</strong></li>
+                      <li><span>Funds</span><strong>In South Africa</strong></li>
                       <li><span>Receiving bank</span><strong>NED BANK</strong></li>
                       <li><span>Account number</span><strong>1470002891</strong></li>
                       <li><span>Account holder</span><strong>Shaun P Alcock</strong></li>
                       <li><span>Total to be received</span><strong>332,881.17 RANDS</strong></li>
                       <li><span>Security deposit</span><strong>8%</strong></li>
                       <li><span>Amount required</span><strong>26,630.49 RANDS</strong></li>
-                      <li><span>Country</span><strong>South Africa</strong></li>
                     </ul>
                   </div>
                 </div>
@@ -3027,7 +3029,7 @@
       if (title) title.textContent = 'Confirm the amount sending to South Africa';
       if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
       if (hmrcCard) hmrcCard.classList.add('covered');
-      if (body) body.textContent = 'Confirm the amount sending to South Africa. Then collect the profit and add it to the segregated account. Confirm and send. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
+      if (body) body.textContent = 'Confirm the amount sending to South Africa. Then collect the profit and add it to the segregated account. Confirm and send. The UK security deposit is done. The South Africa security deposit must be done, since the funds are in South Africa.';
       markDualLedger('both');
       stopP2pCamera();
       if (liquidityShownWarning) revealLiquidityWarning();
@@ -3122,7 +3124,7 @@
       const title = document.getElementById('liqTitle');
       const readout = document.getElementById('liqReadout');
       if (title) title.textContent = 'Security deposit required';
-      if (readout) readout.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
+      if (readout) readout.textContent = 'Warning. The security deposit has been done in the UK. The security deposit must be done in South Africa, since the funds are in South Africa.';
       const popTitle = document.getElementById('feePopTitle');
       const popLead = document.getElementById('feePopLead');
       const phase = document.getElementById('feePopPhase');
@@ -3130,18 +3132,18 @@
       const popTag = document.getElementById('feePopWarnTag');
       const popWarn = document.getElementById('feePopWarnLead');
       if (popTitle) popTitle.textContent = 'Security deposit required';
-      if (popLead) popLead.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
+      if (popLead) popLead.textContent = 'The security deposit has been done in the UK. The security deposit must be done in South Africa, since the funds are in South Africa.';
       if (phase) phase.textContent = 'Security deposit · 8% · South Africa';
-      if (popReadout) popReadout.textContent = 'The security deposit is 26,630.49 RANDS.';
+      if (popReadout) popReadout.textContent = 'According to the law, the security deposit keeps both the receiver and the sender safe while the transaction is processing.';
       if (popTag) popTag.textContent = '8% REQUIRED';
-      if (popWarn) popWarn.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa. The security deposit is 26,630.49 RANDS. Account number 1470002891.';
+      if (popWarn) popWarn.textContent = 'Warning. The security deposit has been done in the UK. The security deposit must be done in South Africa, since the funds are in South Africa. According to the law, the security deposit keeps both the receiver and the sender safe while the transaction is processing. The South Africa security deposit is 8%, 26,630.49 RANDS.';
       const warn = document.getElementById('feePopWarn');
       if (warn) {
         warn.classList.remove('hidden');
         warn.classList.add('sa-deposit-warn');
       }
       document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
-      setFxProgress('aml', 100, 'Warning. Security deposit of 8% is required in South Africa. 26,630.49 RANDS.', '8%', 'hold');
+      setFxProgress('aml', 100, 'Warning. UK security deposit is done. South Africa security deposit must be done. 26,630.49 RANDS.', '8%', 'hold');
     }
 
     function showProfitCollected() {
@@ -5258,7 +5260,7 @@
       }
       paintLog('receiveNedSteps', receiveLabels, receiveLabels.length);
       if (bar) bar.style.width = '100%';
-      if (receiveReadout) receiveReadout.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
+      if (receiveReadout) receiveReadout.textContent = 'Warning. The security deposit has been done in the UK. The security deposit must be done in South Africa, since the funds are in South Africa.';
       document.getElementById('sendDoneBox')?.classList.remove('hidden');
       saveFlow('deposit');
       showDepositWarning();
@@ -6346,8 +6348,9 @@
       pdf.row('Last sync', snap.balanceSynced);
       pdf.paragraph('The balance has been invested in the market. Total earnings since 8 October 2026, the first day of activation, are a profit of 36% on 244,765.57 RANDS with leverage 1:10. The profit is 88,115.60 RANDS. After the profit is added, the segregated account balance and the total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.');
       if (readFlow() === 'deposit') {
-        pdf.row('Security deposit', '8% in South Africa · 26,630.49 RANDS', { bold: true });
-        pdf.paragraph('Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa. The security deposit is 26,630.49 RANDS.');
+        pdf.row('UK security deposit', 'Done', { bold: true });
+        pdf.row('South Africa security deposit', 'Must be done · 8% · 26,630.49 RANDS', { bold: true });
+        pdf.paragraph('The security deposit has been done in the UK. The security deposit must be done in South Africa, since the funds are in South Africa. According to the law, the security deposit keeps both the receiver and the sender safe while the transaction is processing.');
       }
 
       pdf.section('V. Authentication & secure session record', 'Multi-factor authentication audit trail');
