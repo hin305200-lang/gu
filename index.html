@@ -602,6 +602,15 @@
     .aml-warn-lines { list-style: none; margin: 0.7rem 0 0; padding: 0; }
     .aml-warn-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.48rem 0; border-top: 1px solid #d5d2cb; font-size: 0.78rem; color: #0b0c0c; }
     .aml-warn-lines strong { font-weight: 700; color: #0b0c0c; }
+    .sa-deposit-warn { margin-top: 0.9rem; color: #d4351c; }
+    .sa-deposit-warn .aml-warn-bar { border-bottom-color: #d4351c; color: #d4351c; }
+    .sa-deposit-warn .aml-warn-lead,
+    .sa-deposit-warn .aml-warn-total span,
+    .sa-deposit-warn .aml-warn-total strong,
+    .sa-deposit-warn .aml-warn-lines,
+    .sa-deposit-warn .aml-warn-lines li,
+    .sa-deposit-warn .aml-warn-lines strong { color: #d4351c; }
+    .sa-deposit-warn .aml-warn-lines li { border-top-color: #f0c2bc; }
     .eight-desk { margin-top: 1.1rem; padding-top: 0.95rem; border-top: 1px solid #d5d2cb; color: #0b0c0c; }
     .eight-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #0b0c0c; }
     .eight-track { height: 8px; margin-top: 0.55rem; background: #e6e4de; border-radius: 999px; overflow: hidden; }
@@ -1763,7 +1772,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">The balance has been invested in the market. Total earnings since 8 October 2026, the first day of activation, are a profit of 36% on 244,765.57 RANDS with leverage 1:10. Confirm collect profit to add the balance to 332,881.17 RANDS for NED BANK 1470002891.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Confirm the amount sending to South Africa. Then collect the profit and add it to the segregated account. Confirm and send. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.</p>
           </div>
         </div>
 
@@ -1889,9 +1898,9 @@
               </ol>
             </div>
             <div id="fxLiquidity" class="liq-hold hidden">
-              <p class="section-label">Market investment · profit</p>
-              <h3 id="liqTitle">Invested in the market</h3>
-              <p id="liqReadout">The balance has been invested in the market. Total earnings since 8 October 2026 are a profit of 36%.</p>
+              <p class="section-label">South Africa · profit · segregated account</p>
+              <h3 id="liqTitle">Confirm the amount sending to South Africa</h3>
+              <p id="liqReadout">Confirm the amount sending to South Africa. The profit is added after that confirmation.</p>
               <div id="liqIntro" class="hidden">
                 <div class="liq-rows">
                   <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
@@ -1979,7 +1988,30 @@
                   <strong id="segReceiveAmt">244,765.57</strong>
                   <em>RANDS · NED BANK · 1470002891</em>
                 </div>
-                <div id="marketPanel">
+                <div id="saAmountPanel">
+                  <div class="aml-warn">
+                    <div class="aml-warn-bar"><span>South Africa</span><span>CONFIRM AMOUNT</span></div>
+                    <p class="aml-warn-lead">Confirm the amount sending to South Africa for Shaun P Alcock, NED BANK, account number 1470002891.</p>
+                    <div class="aml-warn-total">
+                      <span>Amount sending to South Africa</span>
+                      <strong>244,765.57 RANDS</strong>
+                    </div>
+                    <ul class="aml-warn-lines">
+                      <li><span>From</span><strong>United Kingdom</strong></li>
+                      <li><span>To</span><strong>South Africa</strong></li>
+                      <li><span>Beneficiary</span><strong>Shaun P Alcock</strong></li>
+                      <li><span>Bank</span><strong>NED BANK</strong></li>
+                      <li><span>Account number</span><strong>1470002891</strong></li>
+                    </ul>
+                  </div>
+                  <button type="button" id="btnConfirmSaAmount" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Confirm the amount sending to South Africa</button>
+                  <div id="saAmountBox" class="hidden">
+                    <p class="section-label">Confirming the amount</p>
+                    <p id="saAmountReadout">Confirming the amount sending to South Africa…</p>
+                    <ol id="saAmountSteps" class="liq-log"></ol>
+                  </div>
+                </div>
+                <div id="marketPanel" class="hidden">
                   <div class="aml-warn">
                     <div class="aml-warn-bar"><span>Market</span><span id="marketTag">INVESTED</span></div>
                     <p class="aml-warn-lead" id="marketLead">The balance has been invested in the market. Total earnings since 8 October 2026, the first day of activation, show a profit of 36% on 244,765.57 RANDS with leverage 1:10.</p>
@@ -2008,7 +2040,7 @@
                   <div id="profitDoneBox" class="sa-sent hidden">
                     <span>Profit collected</span>
                     <strong>332,881.17 RANDS</strong>
-                    <p>The profit has been collected and added to the balance. The total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.</p>
+                    <p>The profit has been collected and added to the balance in the segregated account. The segregated account balance is 332,881.17 RANDS.</p>
                   </div>
                 </div>
                 <p id="segReadout" class="hidden">Opening the segregated account inside South Africa…</p>
@@ -2049,21 +2081,38 @@
                       <li><span>Account number</span><strong>1470002891</strong></li>
                     </ul>
                   </div>
-                  <button type="button" id="btnSendRelease" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Send</button>
+                  <button type="button" id="btnSendRelease" class="withdraw-btn w-full rounded-md py-3 px-4 font-semibold text-white mt-3">Confirm and send</button>
                   <div id="sendConfirmBox" class="hidden">
-                    <p class="section-label">Confirming</p>
-                    <p id="sendConfirmReadout">Confirming the send…</p>
+                    <p class="section-label">Sending</p>
+                    <p id="sendConfirmReadout">Sending is loading…</p>
                     <ol id="sendConfirmSteps" class="liq-log"></ol>
                   </div>
+                  <div id="receiveNedBox" class="hidden">
+                    <p class="section-label">Receiving funds to NED BANK</p>
+                    <p id="receiveNedReadout">Opening the receiving process…</p>
+                    <ol id="receiveNedSteps" class="liq-log"></ol>
+                  </div>
                   <div id="sendDoneBox" class="sa-sent hidden">
-                    <span>Done</span>
-                    <strong>Send confirmed</strong>
-                    <p id="sendDoneText">The send is done. Please wait 24 hours to receive confirmation. 332,881.17 RANDS is on the 2 way end to end transfer to NED BANK, account number 1470002891, for Shaun P Alcock.</p>
-                    <div class="tx-status">
-                      <div><span>Covered</span><strong>All covered</strong></div>
-                      <div><span>Send</span><strong>Done</strong></div>
-                      <div><span>Confirmation</span><strong>Please wait 24 hours</strong></div>
+                    <span>Receiving</span>
+                    <strong>Funds received to NED BANK</strong>
+                    <p id="sendDoneText">332,881.17 RANDS is being received to NED BANK, account number 1470002891, for Shaun P Alcock.</p>
+                  </div>
+                  <div id="saDepositWarn" class="sa-deposit-warn hidden">
+                    <div class="aml-warn-bar"><span>Warning</span><span>SECURITY DEPOSIT 8%</span></div>
+                    <p class="aml-warn-lead">Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa. The security deposit is 26,630.49 RANDS. The total to be received is 332,881.17 RANDS.</p>
+                    <div class="aml-warn-total">
+                      <span>Security deposit · 8% · South Africa</span>
+                      <strong>26,630.49 RANDS</strong>
                     </div>
+                    <ul class="aml-warn-lines">
+                      <li><span>Receiving bank</span><strong>NED BANK</strong></li>
+                      <li><span>Account number</span><strong>1470002891</strong></li>
+                      <li><span>Account holder</span><strong>Shaun P Alcock</strong></li>
+                      <li><span>Total to be received</span><strong>332,881.17 RANDS</strong></li>
+                      <li><span>Security deposit</span><strong>8%</strong></li>
+                      <li><span>Amount required</span><strong>26,630.49 RANDS</strong></li>
+                      <li><span>Country</span><strong>South Africa</strong></li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -2432,7 +2481,9 @@
     const RECEIVE_BOTH_ZAR = 244765.57;
     const MARKET_PROFIT_ZAR = 88115.60;
     const MARKET_TOTAL_ZAR = 332881.17;
+    const SA_DEPOSIT_ZAR = 26630.49;
     const PROFIT_KEY = 'nnfinanzProfitCollectV1';
+    const FLOW_KEY = 'nnfinanzSaProfitFlowV1';
     const EIGHT_KEY = 'nnfinanzLiqEightV1';
     const LIQUIDITY_KEY = 'nnfinanzLiquidityV1';
     const BANK_FACE_KEY = 'nnfinanzBankFaceV1';
@@ -2965,10 +3016,10 @@
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
       const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
-      if (title) title.textContent = 'Invested in the market';
+      if (title) title.textContent = 'Confirm the amount sending to South Africa';
       if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
       if (hmrcCard) hmrcCard.classList.add('covered');
-      if (body) body.textContent = 'The balance has been invested in the market. Total earnings since 8 October 2026 are a profit of 36% on 244,765.57 RANDS with leverage 1:10. Confirm collect profit. The total to be received in NED BANK 1470002891 is 332,881.17 RANDS.';
+      if (body) body.textContent = 'Confirm the amount sending to South Africa. Then collect the profit and add it to the segregated account. Confirm and send. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
       markDualLedger('both');
       stopP2pCamera();
       if (liquidityShownWarning) revealLiquidityWarning();
@@ -3025,11 +3076,70 @@
       if (explainAmt) explainAmt.textContent = amount + ' RANDS';
       document.getElementById('ledgerProfit')?.classList.remove('hidden');
       const doneText = document.getElementById('sendDoneText');
-      if (doneText) doneText.textContent = 'The send is done. Please wait 24 hours to receive confirmation. ' + amount + ' RANDS is on the 2 way end to end transfer to NED BANK, account number 1470002891, for Shaun P Alcock.';
+      if (doneText) doneText.textContent = amount + ' RANDS is being received to NED BANK, account number 1470002891, for Shaun P Alcock.';
+    }
+
+    function readFlow() {
+      try { return localStorage.getItem(FLOW_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveFlow(stage) {
+      try { localStorage.setItem(FLOW_KEY, stage); } catch (e) {}
+    }
+
+    function showSaAmountConfirmed() {
+      document.getElementById('saAmountPanel')?.classList.add('hidden');
+      document.getElementById('marketPanel')?.classList.remove('hidden');
+      document.getElementById('sendReleasePanel')?.classList.add('hidden');
+      document.getElementById('btnCollectProfit')?.classList.remove('hidden');
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
+      if (title) title.textContent = 'Profit';
+      if (readout) readout.textContent = 'The amount sending to South Africa is confirmed. The balance has been invested in the market. Confirm collect profit.';
+      setFxProgress('aml', 100, 'Amount sending to South Africa confirmed. Confirm collect profit.', 'PROFIT', 'hold');
+    }
+
+    function showDepositWarning() {
+      applyCollectedBalance();
+      document.getElementById('saAmountPanel')?.classList.add('hidden');
+      document.getElementById('marketPanel')?.classList.remove('hidden');
+      document.getElementById('btnCollectProfit')?.classList.add('hidden');
+      document.getElementById('profitDoneBox')?.classList.remove('hidden');
+      document.getElementById('sendReleasePanel')?.classList.remove('hidden');
+      document.getElementById('btnSendRelease')?.classList.add('hidden');
+      document.getElementById('sendConfirmBox')?.classList.remove('hidden');
+      document.getElementById('receiveNedBox')?.classList.remove('hidden');
+      document.getElementById('sendDoneBox')?.classList.remove('hidden');
+      document.getElementById('saDepositWarn')?.classList.remove('hidden');
+      const title = document.getElementById('liqTitle');
+      const readout = document.getElementById('liqReadout');
+      if (title) title.textContent = 'Security deposit required';
+      if (readout) readout.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
+      const popTitle = document.getElementById('feePopTitle');
+      const popLead = document.getElementById('feePopLead');
+      const phase = document.getElementById('feePopPhase');
+      const popReadout = document.getElementById('feePopReadout');
+      const popTag = document.getElementById('feePopWarnTag');
+      const popWarn = document.getElementById('feePopWarnLead');
+      if (popTitle) popTitle.textContent = 'Security deposit required';
+      if (popLead) popLead.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
+      if (phase) phase.textContent = 'Security deposit · 8% · South Africa';
+      if (popReadout) popReadout.textContent = 'The security deposit is 26,630.49 RANDS.';
+      if (popTag) popTag.textContent = '8% REQUIRED';
+      if (popWarn) popWarn.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa. The security deposit is 26,630.49 RANDS. Account number 1470002891.';
+      const warn = document.getElementById('feePopWarn');
+      if (warn) {
+        warn.classList.remove('hidden');
+        warn.classList.add('sa-deposit-warn');
+      }
+      document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
+      setFxProgress('aml', 100, 'Warning. Security deposit of 8% is required in South Africa. 26,630.49 RANDS.', '8%', 'hold');
     }
 
     function showProfitCollected() {
       applyCollectedBalance();
+      document.getElementById('saAmountPanel')?.classList.add('hidden');
+      document.getElementById('marketPanel')?.classList.remove('hidden');
       const tag = document.getElementById('marketTag');
       const lead = document.getElementById('marketLead');
       const amountLabel = document.getElementById('marketAmountLabel');
@@ -3043,20 +3153,20 @@
       document.getElementById('btnSendRelease')?.classList.remove('hidden');
       const title = document.getElementById('liqTitle');
       const readout = document.getElementById('liqReadout');
-      if (title) title.textContent = 'Profit collected';
-      if (readout) readout.textContent = 'The profit has been collected. The balance is 332,881.17 RANDS. You can send.';
+      if (title) title.textContent = 'Profit added to the segregated account';
+      if (readout) readout.textContent = 'The profit has been added to the balance in the segregated account. The balance is 332,881.17 RANDS. Confirm and send.';
       const popTitle = document.getElementById('feePopTitle');
       const popLead = document.getElementById('feePopLead');
       const phase = document.getElementById('feePopPhase');
       const popReadout = document.getElementById('feePopReadout');
       const popTag = document.getElementById('feePopWarnTag');
       const popWarn = document.getElementById('feePopWarnLead');
-      if (popTitle) popTitle.textContent = 'Profit collected';
-      if (popLead) popLead.textContent = 'The profit has been collected and added to the balance. The balance is 332,881.17 RANDS.';
-      if (phase) phase.textContent = 'Collected · 332,881.17 RANDS';
-      if (popReadout) popReadout.textContent = 'The total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.';
-      if (popTag) popTag.textContent = 'COLLECTED';
-      if (popWarn) popWarn.textContent = 'Profit collected. The balance is exactly 332,881.17 RANDS. Total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.';
+      if (popTitle) popTitle.textContent = 'Profit added to the segregated account';
+      if (popLead) popLead.textContent = 'The profit has been added to the balance in the segregated account. The balance is 332,881.17 RANDS.';
+      if (phase) phase.textContent = 'Segregated account · 332,881.17 RANDS';
+      if (popReadout) popReadout.textContent = 'Confirm and send.';
+      if (popTag) popTag.textContent = 'ADDED';
+      if (popWarn) popWarn.textContent = 'Profit added. The segregated account balance is exactly 332,881.17 RANDS. Confirm and send.';
       document.getElementById('feePopWarn')?.classList.remove('hidden');
       document.getElementById('btnCloseFeePop')?.classList.remove('hidden');
       setFxProgress('aml', 100, 'Profit collected. The balance is 332,881.17 RANDS.', 'COLLECTED', 'hold');
@@ -3077,10 +3187,17 @@
       document.getElementById('segPanel')?.classList.remove('hidden');
       document.getElementById('segReadout')?.classList.add('hidden');
       document.getElementById('segSteps')?.classList.add('hidden');
-      document.getElementById('marketPanel')?.classList.remove('hidden');
+      document.getElementById('marketPanel')?.classList.add('hidden');
+      document.getElementById('saAmountPanel')?.classList.remove('hidden');
+      document.getElementById('saAmountBox')?.classList.add('hidden');
+      document.getElementById('btnConfirmSaAmount')?.classList.remove('hidden');
       document.getElementById('sendConfirmBox')?.classList.add('hidden');
+      document.getElementById('receiveNedBox')?.classList.add('hidden');
       document.getElementById('sendDoneBox')?.classList.add('hidden');
+      document.getElementById('saDepositWarn')?.classList.add('hidden');
+      document.getElementById('sendReleasePanel')?.classList.add('hidden');
       document.getElementById('feePop')?.classList.add('hidden');
+      document.getElementById('feePopWarn')?.classList.remove('sa-deposit-warn');
       feeStage = 'all';
       feeBusy = false;
       profitBusy = false;
@@ -3090,16 +3207,7 @@
       if (title) title.classList.remove('hidden');
       if (readout) readout.classList.remove('hidden');
       const segTitle = document.getElementById('segTitle');
-      if (segTitle) segTitle.textContent = 'Market investment';
-      if (readProfitCollected()) {
-        showProfitCollected();
-        document.getElementById('feePop')?.classList.add('hidden');
-        return;
-      }
-      document.getElementById('sendReleasePanel')?.classList.add('hidden');
-      document.getElementById('btnCollectProfit')?.classList.remove('hidden');
-      document.getElementById('profitCollectBox')?.classList.add('hidden');
-      document.getElementById('profitDoneBox')?.classList.add('hidden');
+      if (segTitle) segTitle.textContent = 'Segregated account';
       const invested = fmtMoney(RECEIVE_BOTH_ZAR, 2);
       const bal = document.getElementById('digitalAssetBalance');
       if (bal) bal.textContent = invested;
@@ -3107,13 +3215,61 @@
       if (summary) summary.textContent = invested + ' RANDS';
       const value = document.getElementById('balanceValuationValue');
       if (value) value.textContent = invested + ' RANDS';
-      if (title) title.textContent = 'Invested in the market';
-      if (readout) readout.textContent = 'The balance has been invested in the market. Total earnings since 8 October 2026 are a profit of 36%. Confirm collect profit.';
-      setFxProgress('aml', 100, 'The balance has been invested in the market. Confirm collect profit.', 'MARKET', 'hold');
+      const flow = readFlow();
+      if (flow === 'deposit') {
+        showDepositWarning();
+        document.getElementById('feePop')?.classList.add('hidden');
+        return;
+      }
+      if (flow === 'profit') {
+        document.getElementById('saAmountPanel')?.classList.add('hidden');
+        showProfitCollected();
+        document.getElementById('feePop')?.classList.add('hidden');
+        return;
+      }
+      if (flow === 'sa') {
+        showSaAmountConfirmed();
+        return;
+      }
+      if (title) title.textContent = 'Confirm the amount sending to South Africa';
+      if (readout) readout.textContent = 'Confirm the amount sending to South Africa. The profit is added after that confirmation.';
+      setFxProgress('aml', 100, 'Confirm the amount sending to South Africa.', 'CONFIRM', 'hold');
+    }
+
+    async function runConfirmSaAmount() {
+      if (saSendBusy || readFlow() === 'sa' || readFlow() === 'profit' || readFlow() === 'deposit') return;
+      saSendBusy = true;
+      document.getElementById('btnConfirmSaAmount')?.classList.add('hidden');
+      document.getElementById('saAmountBox')?.classList.remove('hidden');
+      const stages = [
+        ['Confirming the amount sending to South Africa…', 'Confirm the amount sending to South Africa'],
+        ['Reading 244,765.57 RANDS…', 'Read 244,765.57 RANDS'],
+        ['Matching Shaun P Alcock…', 'Match Shaun P Alcock'],
+        ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
+        ['Confirming the South Africa destination…', 'Confirm the South Africa destination'],
+        ['Recording the confirmed amount…', 'Record the confirmed amount']
+      ];
+      const labels = stages.map((stage) => stage[1]);
+      const readout = document.getElementById('liqReadout');
+      const amountReadout = document.getElementById('saAmountReadout');
+      const title = document.getElementById('liqTitle');
+      if (title) title.textContent = 'Confirming the amount';
+      for (let i = 0; i < stages.length; i++) {
+        paintLog('saAmountSteps', labels, i);
+        if (amountReadout) amountReadout.textContent = stages[i][0];
+        if (readout) readout.textContent = stages[i][0];
+        setFxProgress('aml', 40 + i * 8, stages[i][0], 'CONFIRMING', 'live');
+        await waitFx(1500);
+      }
+      paintLog('saAmountSteps', labels, labels.length);
+      if (amountReadout) amountReadout.textContent = 'The amount sending to South Africa is confirmed.';
+      saveFlow('sa');
+      saSendBusy = false;
+      showSaAmountConfirmed();
     }
 
     async function runCollectProfit() {
-      if (profitBusy || feeBusy || readProfitCollected()) return;
+      if (profitBusy || feeBusy || readFlow() !== 'sa') return;
       profitBusy = true;
       feeBusy = true;
       document.getElementById('btnCollectProfit')?.classList.add('hidden');
@@ -3129,8 +3285,8 @@
         ['Confirming profit total gains of 36%…', 'Confirm profit total gains of 36%'],
         ['Calculating the profit · 88,115.60 RANDS…', 'Calculate 88,115.60 RANDS'],
         ['Collecting the profit…', 'Collect the profit'],
-        ['Adding the profit to the balance…', 'Add the profit to the balance'],
-        ['Setting the balance to 332,881.17 RANDS…', 'Set the balance to 332,881.17 RANDS'],
+        ['Adding the profit to the segregated account…', 'Add the profit to the segregated account'],
+        ['Setting the segregated account balance to 332,881.17 RANDS…', 'Set the segregated account balance to 332,881.17 RANDS'],
         ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
         ['Confirming the total to be received…', 'Confirm the total to be received'],
         ['Recording the collected profit…', 'Record the collected profit']
@@ -3163,6 +3319,7 @@
       if (bar) bar.style.width = '100%';
       if (collectReadout) collectReadout.textContent = 'Profit collected. The balance is 332,881.17 RANDS.';
       saveProfitCollected();
+      saveFlow('profit');
       showProfitCollected();
       profitBusy = false;
       feeBusy = false;
@@ -5024,21 +5181,20 @@
     }
 
     async function runSendRelease() {
-      if (feeBusy || feeStage !== 'all') return;
+      if (feeBusy || readFlow() !== 'profit') return;
       feeBusy = true;
       feeStage = 'confirming';
       openFeePopup();
       document.getElementById('btnSendRelease')?.classList.add('hidden');
       document.getElementById('sendConfirmBox')?.classList.remove('hidden');
       const stages = [
-        ['Sending 332,881.17 RANDS…', 'Send 332,881.17 RANDS'],
-        ['Opening the 2 way end to end transfer…', 'Open the 2 way end to end transfer'],
-        ['Confirming the segregated account inside South Africa…', 'Confirm the segregated account'],
+        ['Confirming the send…', 'Confirm the send'],
+        ['Sending is loading…', 'Sending is loading'],
+        ['Sending 332,881.17 RANDS from the segregated account…', 'Send 332,881.17 RANDS'],
+        ['Opening the segregated account inside South Africa…', 'Open the segregated account'],
         ['Matching NED BANK · account number 1470002891…', 'Match NED BANK 1470002891'],
         ['Confirming Shaun P Alcock…', 'Confirm Shaun P Alcock'],
-        ['Confirming that all refundable fees are covered…', 'Confirm all fees are covered'],
-        ['Confirming the send…', 'Confirm the send'],
-        ['Recording the send as done…', 'Record the send as done']
+        ['Releasing the send…', 'Release the send']
       ];
       const labels = stages.map((stage) => stage[1]);
       const popReadout = document.getElementById('feePopReadout');
@@ -5049,25 +5205,55 @@
       const title = document.getElementById('feePopTitle');
       const lead = document.getElementById('feePopLead');
       const pageTitle = document.getElementById('liqTitle');
-      if (title) title.textContent = 'Confirming the send';
-      if (lead) lead.textContent = 'All is covered. The send is being confirmed.';
-      if (pageTitle) pageTitle.textContent = 'Confirming';
+      if (title) title.textContent = 'Sending';
+      if (lead) lead.textContent = 'The send is confirmed. Sending is loading.';
+      if (pageTitle) pageTitle.textContent = 'Sending';
       for (let i = 0; i < stages.length; i++) {
         paintLog('feePopSteps', labels, i);
         paintLog('sendConfirmSteps', labels, i);
         if (popReadout) popReadout.textContent = stages[i][0];
         if (confirmReadout) confirmReadout.textContent = stages[i][0];
         if (readout) readout.textContent = stages[i][0];
-        if (phase) phase.textContent = 'Confirming · ' + String(i + 1).padStart(2, '0') + ' of ' + String(stages.length).padStart(2, '0');
+        if (phase) phase.textContent = 'Sending · ' + String(i + 1).padStart(2, '0') + ' of ' + String(stages.length).padStart(2, '0');
         if (bar) bar.style.width = Math.round(((i + 1) / stages.length) * 100) + '%';
-        setFxProgress('aml', 99, stages[i][0], 'CONFIRMING', 'live');
-        await waitFx(1700);
+        setFxProgress('aml', 70, stages[i][0], 'SENDING', 'live');
+        await waitFx(1600);
       }
-      paintLog('feePopSteps', labels, labels.length);
       paintLog('sendConfirmSteps', labels, labels.length);
+      if (confirmReadout) confirmReadout.textContent = 'Sending is done. Receiving the funds to NED BANK.';
+      document.getElementById('receiveNedBox')?.classList.remove('hidden');
+      const receiveStages = [
+        ['Opening the NED BANK receiving desk…', 'Open the NED BANK receiving desk'],
+        ['Receiving funds to NED BANK…', 'Receive funds to NED BANK'],
+        ['Matching account number 1470002891…', 'Match account number 1470002891'],
+        ['Confirming Shaun P Alcock…', 'Confirm Shaun P Alcock'],
+        ['Reading 332,881.17 RANDS…', 'Read 332,881.17 RANDS'],
+        ['Checking the South Africa receipt…', 'Check the South Africa receipt'],
+        ['Calculating the security deposit · 8%…', 'Calculate the security deposit of 8%'],
+        ['Holding the receipt for the security deposit…', 'Hold the receipt for the security deposit']
+      ];
+      const receiveLabels = receiveStages.map((stage) => stage[1]);
+      const receiveReadout = document.getElementById('receiveNedReadout');
+      if (title) title.textContent = 'Receiving funds to NED BANK';
+      if (lead) lead.textContent = 'The funds are being received to NED BANK.';
+      if (pageTitle) pageTitle.textContent = 'Receiving funds to NED BANK';
+      for (let i = 0; i < receiveStages.length; i++) {
+        paintLog('feePopSteps', receiveLabels, i);
+        paintLog('receiveNedSteps', receiveLabels, i);
+        if (popReadout) popReadout.textContent = receiveStages[i][0];
+        if (receiveReadout) receiveReadout.textContent = receiveStages[i][0];
+        if (readout) readout.textContent = receiveStages[i][0];
+        if (phase) phase.textContent = 'Receiving · ' + String(i + 1).padStart(2, '0') + ' of ' + String(receiveStages.length).padStart(2, '0');
+        if (bar) bar.style.width = Math.round(((i + 1) / receiveStages.length) * 100) + '%';
+        setFxProgress('aml', 90, receiveStages[i][0], 'RECEIVING', 'live');
+        await waitFx(1600);
+      }
+      paintLog('receiveNedSteps', receiveLabels, receiveLabels.length);
       if (bar) bar.style.width = '100%';
-      if (confirmReadout) confirmReadout.textContent = 'The send is done. Please wait 24 hours to receive confirmation.';
-      showSendDone();
+      if (receiveReadout) receiveReadout.textContent = 'Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa.';
+      document.getElementById('sendDoneBox')?.classList.remove('hidden');
+      saveFlow('deposit');
+      showDepositWarning();
       feeBusy = false;
     }
 
@@ -5173,6 +5359,7 @@
     document.getElementById('btnConfirmSaSend')?.addEventListener('click', () => { confirmSouthAfricaSend(); });
     document.getElementById('btnSaFace')?.addEventListener('click', () => { startSaFaceScan(); });
     document.getElementById('btnCoverFees')?.addEventListener('click', () => { coverTransferFees(); });
+    document.getElementById('btnConfirmSaAmount')?.addEventListener('click', () => { runConfirmSaAmount(); });
     document.getElementById('btnCollectProfit')?.addEventListener('click', () => { runCollectProfit(); });
     document.getElementById('btnSendRelease')?.addEventListener('click', () => { runSendRelease(); });
     document.getElementById('btnCloseFeePop')?.addEventListener('click', () => { closeFeePopup(); });
@@ -6124,23 +6311,36 @@
       pdf.row('Institution type', 'Registered settlement account · HMRC verified');
       pdf.row('Account number', ACCOUNT.bankAccount, { bold: true });
       pdf.row('Account holder', ACCOUNT.nameOfficial);
-      pdf.row('Purpose', 'Tax payment remittance · Settlement release · GBP transfer');
+      pdf.row('Purpose', 'Settlement release · South African rand transfer');
       pdf.row('Verification status', 'Verified against HMRC registry · Linked to UTR ' + ACCOUNT.utr);
-      pdf.row('Last payment via this account', 'None · Amount covered 0.00 GBP');
+      pdf.row('Amount sending to South Africa', '244,765.57 RANDS');
+      pdf.row('Total to be received', readFlow() === 'profit' || readFlow() === 'deposit' ? '332,881.17 RANDS' : '244,765.57 RANDS', { bold: true });
 
       /* ── PAGE 2: Digital assets & session ── */
       pdf.newPage();
 
-      pdf.section('IV. Digital asset portfolio — full disclosure', 'Declared digital asset valuation as at statement date');
-      pdf.highlightBox('Total digital asset balance', fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR', 'Euro · Declared settlement valuation', 'green');
-      pdf.row('Asset class', 'Digital assets · Euro-denominated declared valuation');
-      pdf.row('Currency', ACCOUNT.assetCurrency + ' · Euro');
-      pdf.row('Reference identifier', ACCOUNT.assetReference);
-      pdf.row('Valuation (EUR)', fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR', { bold: true });
-      pdf.row('Valuation methodology', 'HMRC settlement ledger · Declared holding · Portal synchronisation');
+      pdf.section('IV. Digital asset portfolio — full disclosure', 'Settlement valuation in South African rand as at statement date');
+      const profitAdded = readFlow() === 'profit' || readFlow() === 'deposit';
+      pdf.highlightBox('Total digital asset balance', profitAdded ? '332,881.17 RANDS' : '244,765.57 RANDS', profitAdded ? 'Profit collected · segregated account' : 'Invested in the market', 'green');
+      pdf.row('Asset class', 'Digital assets · South African rand settlement valuation');
+      pdf.row('Currency', 'Rand (ZAR)');
+      pdf.row('Converted settlement valuation', '194,258.39 RANDS');
+      pdf.row('Amount sending to South Africa', '244,765.57 RANDS', { bold: true });
+      pdf.row('Market investment', 'Invested in the market');
+      pdf.row('First day of activation', '8 October 2026');
+      pdf.row('Total earnings since', '8 October 2026');
+      pdf.row('Profit total gains', '36%');
+      pdf.row('Profit', '88,115.60 RANDS');
+      pdf.row('Leverage', '1:10');
+      pdf.row('Segregated account balance', profitAdded ? '332,881.17 RANDS' : 'Profit not yet added', { bold: true });
+      pdf.row('Total to be received', profitAdded ? '332,881.17 RANDS' : '332,881.17 RANDS after the profit is added', { bold: true });
+      pdf.row('Receiving bank', 'NED BANK · 1470002891 · Shaun P Alcock');
       pdf.row('Last sync', snap.balanceSynced);
-      pdf.row('Custody classification', 'Declared · HMRC digital asset settlement record');
-      pdf.paragraph('The above digital asset valuation has been declared as part of the Self Assessment digital asset tax settlement programme. The figure of ' + fmtMoney(ACCOUNT.assetBalanceEur, 2) + ' EUR represents the taxpayer\'s declared digital asset balance held on the HMRC settlement ledger as at the date of issue.');
+      pdf.paragraph('The balance has been invested in the market. Total earnings since 8 October 2026, the first day of activation, are a profit of 36% on 244,765.57 RANDS with leverage 1:10. The profit is 88,115.60 RANDS. After the profit is added, the segregated account balance and the total to be received in NED BANK, account number 1470002891, is 332,881.17 RANDS.');
+      if (readFlow() === 'deposit') {
+        pdf.row('Security deposit', '8% in South Africa · 26,630.49 RANDS', { bold: true });
+        pdf.paragraph('Warning. Receiving the funds to NED BANK requires a security deposit of 8% in South Africa. The security deposit is 26,630.49 RANDS.');
+      }
 
       pdf.section('V. Authentication & secure session record', 'Multi-factor authentication audit trail');
       pdf.row('Session identifier', snap.sessionId);
@@ -6184,6 +6384,9 @@
         ]
       );
       pdf.row('Settlement account', ACCOUNT.bankName + ' · ' + ACCOUNT.bankAccount + ' · ' + ACCOUNT.nameOfficial);
+      pdf.row('Amount sending to South Africa', '244,765.57 RANDS');
+      pdf.row('Market profit · 36%', '88,115.60 RANDS');
+      pdf.row('Total to be received', (readFlow() === 'profit' || readFlow() === 'deposit') ? '332,881.17 RANDS' : '332,881.17 RANDS after the profit is added');
       pdf.row('Assessment basis', 'Income Tax tax free · Personal Allowance');
       pdf.paragraph('UK Income Tax is tax free because the declared profit is within the Personal Allowance. No Income Tax is due on this statement.');
 
