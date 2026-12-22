@@ -1756,7 +1756,7 @@
           <div class="flex-1 min-w-0">
             <p class="section-label">Withdrawal request</p>
             <p class="text-sm font-bold text-gov-text mt-0.5">Settlement release</p>
-            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">Start the liquidity check to send the funds to South Africa. Confirm the send with a face scan. The total is then released from the segregated account to NED BANK.</p>
+            <p class="text-[0.65rem] text-gov-muted mt-1 leading-relaxed">The liquidity check is done. All is covered. You can send. After the send is confirmed, please wait 24 hours to receive confirmation.</p>
           </div>
         </div>
 
@@ -1882,10 +1882,10 @@
               </ol>
             </div>
             <div id="fxLiquidity" class="liq-hold hidden">
-              <p class="section-label">Step 3 of 3 · AML · liquidity check · NNFINANZ</p>
-              <h3 id="liqTitle">Start the liquidity check</h3>
-              <p id="liqReadout">The bank is confirmed and the United Kingdom to South Africa transfer is posted. Start the liquidity check for 15,540.67 RANDS. Once that check is done, 229,224.90 RANDS is sent P2P to NED BANK.</p>
-              <div id="liqIntro">
+              <p class="section-label">Liquidity check done · Send</p>
+              <h3 id="liqTitle">Send</h3>
+              <p id="liqReadout">The liquidity check is done. All is covered. You can send.</p>
+              <div id="liqIntro" class="hidden">
                 <div class="liq-rows">
                   <div><span>Transfer sent</span><strong>194,258.39 RANDS</strong></div>
                   <div><span>NNFINANZ</span><strong>9,712.92 RANDS</strong></div>
@@ -2923,10 +2923,10 @@
       const body = document.getElementById('fxResultBody');
       const hmrcLabel = document.getElementById('hmrcCardLabel');
       const hmrcCard = hmrcLabel && hmrcLabel.closest('.sd-card');
-      if (title) title.textContent = 'Liquidity check';
+      if (title) title.textContent = 'Liquidity check done';
       if (hmrcLabel) hmrcLabel.textContent = 'HMRC · 5% covered';
       if (hmrcCard) hmrcCard.classList.add('covered');
-      if (body) body.textContent = 'A first transfer above 10,000 USD needs an AML liquidity check before it goes through. 15,540.67 RANDS, 8% of the transfer, must be in the account to confirm it. The transfer is sent as 194,258.39 RANDS. With both deposits and the 8%, the digital asset balance is 229,224.90 RANDS.';
+      if (body) body.textContent = 'The liquidity check is done. All is covered. You can send. After the send is confirmed, please wait 24 hours to receive confirmation.';
       markDualLedger('both');
       stopP2pCamera();
       if (liquidityShownWarning) revealLiquidityWarning();
@@ -2957,23 +2957,36 @@
       const warning = document.getElementById('liqAccountWarning');
       const title = document.getElementById('liqTitle');
       const readout = document.getElementById('liqReadout');
-      if (intro) intro.classList.remove('hidden');
+      if (intro) intro.classList.add('hidden');
       if (steps) steps.classList.add('hidden');
       if (warning) warning.classList.add('hidden');
       document.getElementById('liqEight')?.classList.add('hidden');
       document.getElementById('saSendPanel')?.classList.add('hidden');
-      document.getElementById('segPanel')?.classList.add('hidden');
-      document.getElementById('sendReleasePanel')?.classList.add('hidden');
+      document.getElementById('feePanel')?.classList.add('hidden');
+      document.getElementById('segPanel')?.classList.remove('hidden');
+      document.getElementById('segReadout')?.classList.add('hidden');
+      document.getElementById('segSteps')?.classList.add('hidden');
+      document.getElementById('sendReleasePanel')?.classList.remove('hidden');
       document.getElementById('sendConfirmBox')?.classList.add('hidden');
       document.getElementById('sendDoneBox')?.classList.add('hidden');
-      feeStage = 'submit';
+      document.getElementById('btnSendRelease')?.classList.remove('hidden');
+      document.getElementById('feePop')?.classList.add('hidden');
+      feeStage = 'all';
+      feeBusy = false;
+      liqRunning = false;
+      saSendBusy = false;
       stopSaFaceCamera();
       if (title) {
         title.classList.remove('hidden');
-        title.textContent = 'Start the liquidity check';
+        title.textContent = 'Send';
       }
-      if (readout) readout.classList.remove('hidden');
-      setFxProgress('aml', 72, 'Press Start liquidity check. A first transfer above 10,000 USD must be checked before the funds go to South Africa.', 'AML', 'hold');
+      if (readout) {
+        readout.classList.remove('hidden');
+        readout.textContent = 'The liquidity check is done. All is covered. You can send.';
+      }
+      const segTitle = document.getElementById('segTitle');
+      if (segTitle) segTitle.textContent = 'Send';
+      setFxProgress('aml', 100, 'The liquidity check is done. All is covered. You can send.', 'SEND', 'hold');
     }
 
     async function runLiquidityProcess() {
