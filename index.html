@@ -3126,7 +3126,13 @@
       document.getElementById('feePopSteps')?.classList.add('hidden');
       document.getElementById('btnDownloadDepositPdf')?.classList.add('hidden');
       document.querySelector('.sd-points')?.classList.add('hidden');
+      document.querySelector('#segPanel .section-label')?.classList.add('hidden');
+      document.querySelector('#segPanel .seg-explain')?.classList.add('hidden');
+      document.querySelector('#segPanel .p2p-account')?.classList.add('hidden');
+      document.querySelector('#segPanel .stmt-figure')?.classList.add('hidden');
       document.getElementById('saDepositWarn')?.classList.remove('hidden');
+      const segTitle = document.getElementById('segTitle');
+      if (segTitle) segTitle.textContent = 'Security deposit · 8% · South Africa';
       const title = document.getElementById('liqTitle');
       const readout = document.getElementById('liqReadout');
       if (title) title.textContent = 'Security deposit · 8% · South Africa';
